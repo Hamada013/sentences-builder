@@ -292,3 +292,7 @@ body:not(.app-home-shell):not(.road-body) .suite-footer{display:none}
 [data-suite-menu]{display:none!important}
 /* Parent mode: parents never see accounts, reports or the plan. */
 body.speech-parent :is([data-suite-control="report"],[data-suite-control="profile"],[data-open-plan],[data-child-report]){display:none!important}
+
+/* 2026-12-01: no visible scroll bars (scrolling still works by touch, wheel and keyboard). */
+*{scrollbar-width:none}
+*::-webkit-scrollbar{display:none;width:0;height:0}

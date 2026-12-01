@@ -251,8 +251,8 @@
 }
 
 /* 2026-12-01: the whole-group test is its own clearly different button, last and set apart; nothing is chosen by default. */
-.subgroup-options [data-subgroup="all"] { order: 99; margin-top: 10px; border-style: dashed; border-width: 2px; background: #f0f9ff; color: #0c4a6e; font-weight: 800; }
-.subgroup-options [data-subgroup="all"][aria-pressed="true"] { border-style: solid; background: #0284c7; color: #fff; }
+.subgroup-options [data-subgroup="all"] { order: 99; grid-column: auto; border-style: dashed; }
+.subgroup-options [data-subgroup="all"][aria-pressed="true"] { border-style: solid; }
 
 /* 2026-12-01: the short card before the repeat round of missed sentences (same as كلمة). */
 .repeat-note{position:fixed;inset:0;z-index:950;display:grid;place-content:center;justify-items:center;gap:8px;padding:24px;background:#f0f9ffee;color:#0c4a6e;text-align:center;font-family:inherit}
