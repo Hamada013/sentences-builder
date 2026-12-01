@@ -3,8 +3,7 @@
  * ready plan for the account level: سهل→بداية, متوسط→متوسط, متقدم→متقدم), with sentences from that goal's groups.
  * - The account level sets the number of sentences a day: سهل 2, متوسط 4, متقدم 6. Every test and game of the day
  *   uses the same sentences (one automatic route in index.html).
- * - Learn day: repetition (3×) and the comprehension test, then extra games by age (birth date from the reports page):
- *   no birth date or under 3 → none, 3–4 → the missing card, 5+ → the missing card and the expression test.
+ * - Learn day: repetition (3×), the comprehension test, then the goal's games (age is never used).
  * - After every 4 learn days: a review day with the comprehension and expression tests only, on all their sentences.
  * - Sentences missed in a review come back as the next day («نعيد»).
  * Parents see the path and stars only (no goal text, no percentages). */
@@ -47,8 +46,8 @@
         const id = parent ? entry.child?.id : map[P.active()?.id], b = id && births[id];
         const ms = b ? Date.now() - Date.parse(b) : NaN; return Number.isFinite(ms) && ms > 0 ? ms / (365.25 * 864e5) : null;
     }
-    // No birth date yet: the short easy day (no extra games).
-    const gamesForAge = (games, age) => age == null || age < 3 ? [] : age < 5 ? games.slice(0, 1) : games;
+    // 2026-12-01: age never decides how much a child does: every road day has the goal's games.
+    const gamesForAge = games => games;
 
     function stations() {
         const saved = P.intervention(), level = P.level();
@@ -110,7 +109,21 @@
             ${day.wrong?.length ? `<p class="road-note">${day.type === 'review' ? 'هالجمل رجعت على الطريق:' : 'احتجنا مساعدة بـ'} ${day.wrong.map(key => { const [f, s, i] = key.split('/').map(Number); return escape(getAdvancedItemData(f, s, i)?.title); }).join('، ')}</p>` : '<p class="road-note good">كل الجمل تمام</p>'}`;
         sheet.showModal();
     }
+    // 2026-12-01: the parents' message after today's road day (share or copy), shown on top of the map.
+    function parentsCard(map, before, text) {
+        document.querySelector('.road-parents')?.remove();
+        const day = map.list.filter(d => d.done).at(-1); if (!day || String(day.done).slice(0, 10) !== new Date().toISOString().slice(0, 10)) return;
+        const message = text(day);
+        const card = document.createElement('section'); card.className = 'road-parents'; card.setAttribute('aria-label', 'رسالة الأهل');
+        card.innerHTML = '<h2>رسالة الأهل لليوم</h2><p></p><div><button type="button" data-share>مشاركة</button><button type="button" data-copy>نسخ</button></div>';
+        card.querySelector('p').textContent = message;
+        card.querySelector('[data-share]').onclick = () => navigator.share ? navigator.share({ text: message }).catch(() => {}) : window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
+        card.querySelector('[data-copy]').onclick = async event => { try { await navigator.clipboard.writeText(message); event.target.textContent = 'نُسخ'; } catch {} };
+        before.before(card);
+    }
     function renderMap(map, list, next) {
+        parentsCard(map, $('#road-path'), day => { const name = P.active()?.name || '', titles = day.keys.map(key => { const [f, s, i] = key.split('/').map(Number); return getAdvancedItemData(f, s, i)?.title; }).filter(Boolean);
+            return `مرحباً! اليوم تدرّب ${name} على هالجمل: ${titles.join('، ')}.\nبالبيت: قولوا جملة منهم وقت اللعب، واستنّوا شوي حتى يعيدها ${name}. شجّعوه على كل محاولة.`; });
         const host = $('#road-path'); host.replaceChildren();
         const future = []; let learns = 0;
         for (let i = map.list.length - 1; i >= 0 && map.list[i].type !== 'review'; i--) if (map.list[i].type === 'learn' && map.list[i].done) learns++;
@@ -142,7 +155,7 @@
             host.append(node);
         });
         $('#road-empty').hidden = !!days.length;
-        requestAnimationFrame(() => host.querySelector('.road-day.now')?.scrollIntoView({ block: 'center', behavior: reduced() ? 'auto' : 'smooth' }));
+        requestAnimationFrame(() => document.querySelector('.road-parents') ? scrollTo(0, 0) : host.querySelector('.road-day.now')?.scrollIntoView({ block: 'center', behavior: reduced() ? 'auto' : 'smooth' }));
     }
     function render() {
         if (!P.active()) { $('#road-empty').textContent = 'اختر الطفل أولاً.'; $('#road-empty').hidden = false; return; }
