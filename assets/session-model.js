@@ -17,15 +17,24 @@
     // Automatic plan: repetition → comprehension → failed sentences repeated → games box → the chosen
     // practice game (missing word) and/or the expressive tests. `games` is set by the box; before it,
     // every later stage is listed so stage numbers stay stable.
-    function stages(sentences, games = null) {
+    // options.testsOnly: the road map's review day (comprehension and expression tests only).
+    // options.road: a road-map day decides its games itself, so there is no games box ('choose').
+    function stages(sentences, games = null, options = {}) {
         const all = sentences.map((_, index) => index), illustrated = all.filter(index => sentences[index].imgPath);
         const chosen = id => !games || games.includes(id);
+        if (options.testsOnly) return [
+            { id: 'receptive-advanced', domain: 'receptive', presentation: 'advanced', kind: 'assessment', indices: illustrated },
+            { id: 'receptive-slots', domain: 'receptive', presentation: 'slots', kind: 'assessment', indices: all },
+            { id: 'expressive-advanced', domain: 'expressive', presentation: 'advanced', kind: 'assessment', indices: illustrated },
+            { id: 'expressive-slots', domain: 'expressive', presentation: 'slots', kind: 'assessment', indices: all }
+        ].filter(stage => stage.indices.length);
         return [
-            { id: 'repetition', kind: 'practice', indices: all, repeats: 5 },
+            // 2026-12-01: 3 repeats (was 5), shorter for young children.
+            { id: 'repetition', kind: 'practice', indices: all, repeats: 3 },
             { id: 'receptive-advanced', domain: 'receptive', presentation: 'advanced', kind: 'assessment', indices: illustrated },
             { id: 'receptive-slots', domain: 'receptive', presentation: 'slots', kind: 'assessment', indices: all },
             { id: 'review', kind: 'practice', indices: all },
-            { id: 'choose', kind: 'practice', indices: [0] },
+            ...(options.road ? [] : [{ id: 'choose', kind: 'practice', indices: [0] }]),
             ...(chosen('missing') ? [{ id: 'missing', kind: 'practice', indices: all }] : []),
             ...(chosen('expressive') ? [
                 { id: 'expressive-advanced', domain: 'expressive', presentation: 'advanced', kind: 'assessment', indices: illustrated },

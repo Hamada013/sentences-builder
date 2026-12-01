@@ -27,6 +27,8 @@
     <link rel="stylesheet" href="assets/child-progress.css">
     <link rel="stylesheet" href="assets/session.css">
     <link rel="stylesheet" href="assets/session-reports.css">
+    <link rel="stylesheet" href="assets/report-extras.css">
+    <script defer src="assets/report-extras.js"></script>
     <script src="assets/child-progress.js" defer></script>
     <script src="assets/data.js" defer></script>
     <script src="assets/grammar.js" defer></script>
@@ -272,6 +274,7 @@
 
 <dialog id="offline-dialog" class="offline-dialog" data-offline-dialog aria-labelledby="offline-title"><h2 id="offline-title">تنزيل</h2><section data-offline-card data-state="idle"><svg data-offline-complete hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m7.5 12 3 3 6-6"/></svg><button type="button" data-offline-download>تنزيل</button><p data-offline-status dir="ltr" role="status" aria-live="polite">0%</p><progress max="100" value="0" aria-label="تقدم التنزيل"></progress><p data-offline-error role="alert" hidden></p></section></dialog>
 <link rel="stylesheet" href="assets/suite-footer.css">
-<script defer src="assets/suite-footer.js" data-tabs='[{"label": "الأنشطة", "icon": "grid", "go": "[data-suite-control=\"activities\"]"}, {"label": "الألعاب", "icon": "games", "go": "#homeGameBtn", "keep": true}, {"label": "الطفل", "icon": "child", "go": "[data-suite-control=\"profile\"]", "parent": false}]'></script>
+<script defer src="assets/suite-footer.js" data-hide="[data-suite-menu]" data-tabs='[{"label": "الخريطة", "icon": "map", "href": "roadmap.html"}, {"label": "اليوم", "icon": "star", "href": "roadmap.html#today"}, {"label": "الألعاب", "icon": "games", "go": "#homeGameBtn", "keep": true}, {"label": "الطفل", "icon": "child", "go": "[data-suite-control=\"profile\"]", "parent": false}]'></script>
+<script>/* 2026-12-01: index.html#games (from the road map) opens the games. */window.addEventListener('load',()=>{if(location.hash==='#games'){history.replaceState(null,'',location.pathname);setTimeout(()=>document.getElementById('homeGameBtn')?.click(),300);}});</script>
 </body>
 </html>

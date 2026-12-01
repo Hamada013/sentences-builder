@@ -49,12 +49,14 @@ function openActivitySetup(mode) {
     navigateTo('activity');
     // The sentence length starts at the child's level (سهل 2 words, متوسط 4, متقدم 5); it can still be changed.
     const levelFolder = window.SenbProgress?.WORDS?.[window.SenbProgress.level?.()]?.[0] || null;
-    activity = { mode, mount: 'setup', folder: levelFolder, subgroup: null, gameSubgroups: [], presentation: 'advanced', trialsPerSubgroup: 3, repeatCount: 1, index: 0, results: [], completed: new Set(), busy: false, autoplay: false };
+    activity = { mode, mount: 'setup', folder: levelFolder, subgroup: undefined, gameSubgroups: [], presentation: 'advanced', trialsPerSubgroup: 3, repeatCount: 1, index: 0, results: [], completed: new Set(), busy: false, autoplay: false };
     renderActivitySetup();
 }
 function chooseActivityMode(mode) { activity.mode = mode; renderActivitySetup(); }
-function chooseActivityFolder(folder) { activity.folder = folder; activity.subgroup = null; activity.gameSubgroups = []; renderActivitySetup(); }
-function chooseActivitySubgroup(subgroup) { activity.subgroup = subgroup; renderActivitySetup(); }
+function chooseActivityFolder(folder) { activity.folder = folder; activity.subgroup = undefined; activity.gameSubgroups = []; renderActivitySetup(); }
+// 2026-12-01: a test never runs on the whole group by default: choose one subgroup or press «كل المجموعة».
+function chooseActivitySubgroup(subgroup) { activity.subgroup = subgroup === null ? 'all' : subgroup; renderActivitySetup(); }
+const chosenSubgroup = () => activity.subgroup === 'all' ? null : activity.subgroup;
 function chooseGameSubgroup(subgroup) {
     if (subgroup === null) activity.gameSubgroups = [];
     else {
@@ -108,27 +110,27 @@ function renderActivitySetup() {
     }
     const cat = ADVANCED_CATEGORIES.find(category => Number(category.folder) === a.folder);
     const assessment = a.mode === 'comprehension' || a.mode === 'expressive';
-    const ready = a.folder && (a.mode !== 'repetition' || a.subgroup);
+    const ready = a.folder && (a.mode === 'repetition' || assessment ? a.subgroup !== undefined && (a.mode !== 'repetition' || a.subgroup !== 'all') : true);
     activityRoot().innerHTML = `<div class="activity-top"><h2 id="activityHeading">${ACTIVITY_NAMES[a.mode]}</h2></div>
         <section class="activity-field"><h3>اختر طول الجملة</h3><div class="word-count-options">${[2, 3, 4, 5, 6].map(folder => activityButton(`${folder}<span> كلمات</span>`, `chooseActivityFolder(${folder})`, folder === a.folder, `data-folder="${folder}"`)).join('')}</div></section>
-        ${(a.mode === 'repetition' || assessment) && cat ? `<section class="activity-field"><h3>اختر المجموعة الفرعية</h3><div class="subgroup-options">${assessment ? activityButton('كل المجموعات', 'chooseActivitySubgroup(null)', a.subgroup === null, 'data-subgroup="all"') : ''}${cat.subcategories.map(sub => activityButton(`${sub.id}. ${htmlText(sub.name)}`, `chooseActivitySubgroup(${sub.id})`, sub.id === a.subgroup, `data-subgroup="${sub.id}"`)).join('')}</div></section>` : ''}
+        ${(a.mode === 'repetition' || assessment) && cat ? `<section class="activity-field"><h3>اختر المجموعة الفرعية</h3><div class="subgroup-options">${assessment ? activityButton(`كل المجموعة · ${a.folder} ${a.folder === 2 ? 'كلمتان' : 'كلمات'} · 8 مجموعات`, 'chooseActivitySubgroup(null)', a.subgroup === 'all', 'data-subgroup="all"') : ''}${cat.subcategories.map(sub => activityButton(`${sub.id}. ${htmlText(sub.name)}`, `chooseActivitySubgroup(${sub.id})`, sub.id === a.subgroup, `data-subgroup="${sub.id}"`)).join('')}</div></section>` : ''}
         ${a.mode === 'game' && cat ? `<section class="activity-field"><h3>اختر كل المجموعة أو مجموعات فرعية متعددة</h3><div class="subgroup-options">${activityButton('كل المجموعات', 'chooseGameSubgroup(null)', !a.gameSubgroups.length, 'data-game-subgroup="all"')}${cat.subcategories.map(sub => activityButton(`${sub.id}. ${htmlText(sub.name)}`, `chooseGameSubgroup(${sub.id})`, a.gameSubgroups.includes(sub.id), `data-game-subgroup="${sub.id}"`)).join('')}</div></section>` : ''}
         ${assessment && a.folder ? `<section class="activity-field"><h3>كيف تريد عرض الخيارات؟</h3><div class="presentation-options">${activityButton('الصور المتكاملة', "chooseTestPresentation('advanced')", a.presentation === 'advanced', 'data-presentation="advanced"')}${activityButton('بطاقات الكلمات', "chooseTestPresentation('slots')", a.presentation === 'slots', 'data-presentation="slots"')}</div></section>` : ''}
         ${assessment && a.folder ? `<section class="activity-field"><h3 id="assessmentTrialsHeading">عدد المحاولات لكل مجموعة فرعية</h3><div class="assessment-trial-options" role="group" aria-labelledby="assessmentTrialsHeading">${[3, 4, 5, 6, 7, 8, 9, 10].map(count => activityButton(count, `chooseAssessmentTrials(${count})`, a.trialsPerSubgroup === count, `data-trial-count="${count}"`)).join('')}</div></section>` : ''}
-        ${assessment ? `<p class="activity-intro" id="assessmentTrialInfo">${a.trialsPerSubgroup} محاولات عشوائية ${a.subgroup ? 'من المجموعة الفرعية المختارة' : `لكل مجموعة فرعية · 8 مجموعات · ${a.trialsPerSubgroup * 8} محاولة`}</p>` : ''}
+        ${assessment ? `<p class="activity-intro" id="assessmentTrialInfo">${a.trialsPerSubgroup} محاولات عشوائية ${a.subgroup !== 'all' ? 'من المجموعة الفرعية المختارة' : `لكل مجموعة فرعية · 8 مجموعات · ${a.trialsPerSubgroup * 8} محاولة`}</p>` : ''}
         ${a.mode === 'game' ? '<p class="activity-intro">اختر البطاقة، واسحبها إلى الخانة الناقصة. يمكنك أيضاً اختيارها باللمس ثم لمس الخانة.</p>' : ''}
         <div class="activity-controls"><button id="startActivityBtn" class="activity-primary" onclick="startActivity()" ${ready ? '' : 'disabled'}>ابدأ</button></div>`;
 }
 function startActivity() {
     if (!activity.folder || (activity.mode === 'repetition' && !activity.subgroup)) return;
     stopActivityPlayback();
-    Object.assign(activity, { mount: 'session', index: 0, results: [], completed: new Set(), phase: 'ready', testStartedAt: new Date(), progressLogged: false });
+    Object.assign(activity, { mount: 'session', index: 0, results: [], completed: new Set(), phase: 'ready', testStartedAt: new Date(), progressLogged: false, repeating: false });
     if (activity.mode === 'repetition') activity.sentences = SENBActivities.sentences(activity.folder, activity.subgroup);
     else if (activity.mode === 'game') {
         activity.bag = SENBActivities.gameBag(activity.folder, Math.random, activity.gameSubgroups);
         activity.round = SENBActivities.gameRound(activity.bag[0]);
     } else {
-        activity.plan = SENBActivities.testPlan(activity.folder, activity.presentation, Math.random, activity.subgroup, activity.trialsPerSubgroup);
+        activity.plan = SENBActivities.testPlan(activity.folder, activity.presentation, Math.random, chosenSubgroup(), activity.trialsPerSubgroup);
         activity.wordMarks = Array(activity.folder).fill(false);
     }
     renderActivity();
@@ -321,16 +323,33 @@ async function answerComprehension(index) {
     const trial = activity.plan[activity.index];
     activity.phase = 'recorded';
     activity.results.push({ subgroup: trial.target.subCatId, item: trial.target.itemNum, chosen: SENBActivities.key(trial.choices[index]), correct: SENBActivities.key(trial.choices[index]) === SENBActivities.key(trial.target) });
-    window.SessionHomework?.record({activity:'اختبار فهم الجمل',label:trial.target.title,entity:'sentence',kind:'assessment',domain:'receptive',correct:Number(activity.results.at(-1).correct),total:1});
+    if (!activity.repeating) window.SessionHomework?.record({activity:'اختبار فهم الجمل',label:trial.target.title,entity:'sentence',kind:'assessment',domain:'receptive',correct:Number(activity.results.at(-1).correct),total:1});
     document.querySelectorAll('.comprehension-option').forEach(button => { button.disabled = true; });
     document.querySelector(`[data-choice="${index}"]`).classList.add('answered');
     refreshProgress();
     activityStatus('تم تسجيل الإجابة.');
     const token = activityRunToken;
     if (!await activityDelay(400) || token !== activityRunToken) return;
-    if (++activity.index === activity.plan.length) return renderActivitySummary();
+    if (++activity.index === activity.plan.length) return finishComprehensionRound();
     renderActivity();
     playTestPrompt();
+}
+// 2026-12-01: missed sentences come back at once in a short unscored repeat round; the first result is the one that counts.
+function finishComprehensionRound() {
+    if (!activity.repeating) {
+        const missed = activity.plan.filter((_, index) => !activity.results[index]?.correct);
+        if (missed.length) {
+            Object.assign(activity, { firstResults: activity.results, firstPlan: activity.plan, repeating: true, results: [], index: 0,
+                plan: missed.map(trial => ({ target: trial.target, choices: SENBActivities.shuffle(trial.choices) })) });
+            const note = document.createElement('div'); note.className = 'repeat-note'; note.setAttribute('role', 'status');
+            note.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg><strong>نعيد الجمل مرة كمان</strong><span>بس الجمل اللي صعبت علينا</span>';
+            document.body.append(note);
+            const token = activityRunToken;
+            setTimeout(() => { note.remove(); if (token !== activityRunToken) return; renderActivity(); playTestPrompt(); }, 1800);
+            return;
+        }
+    } else Object.assign(activity, { results: activity.firstResults, plan: activity.firstPlan, repeating: false });
+    renderActivitySummary();
 }
 function renderExpressive(stage, sentence) {
     const display = activity.presentation === 'slots'

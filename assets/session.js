@@ -49,7 +49,7 @@
         }
         updateResume();
     }
-    function stage() { return M.stages(run.worked, run.games || null)[run.stageIndex]; }
+    function stage() { return M.stages(run.worked, run.games || null, { testsOnly: !!run.road?.testsOnly, road: !!run.road })[run.stageIndex]; }
     function sentence() { return run.phase === 'automation' ? run.worked[stage().indices[run.stagePosition]] : run.current; }
     function setProgress(value,max) { $('#senbSessionProgress').max = Math.max(1,max); $('#senbSessionProgress').value = value; }
     const originalNavigate = navigateTo;
@@ -179,7 +179,8 @@
     function log(source,kind,records,partial=false) {
         const id=`${run.id}-${source}-${run.logIndex++}`;
         const ended=new Date().toISOString();
-        P.logSession({id,date:ended,started:run.stageStartedAt||run.startedAt||ended,durationMs:Math.max(0,Date.parse(ended)-Date.parse(run.stageStartedAt||run.startedAt||ended)),source,kind,partial,records});run.sessionIds.push(id);return id;
+        P.logSession({id,date:ended,started:run.stageStartedAt||run.startedAt||ended,durationMs:Math.max(0,Date.parse(ended)-Date.parse(run.stageStartedAt||run.startedAt||ended)),source,kind,partial,records});run.sessionIds.push(id);
+        if(kind==='assessment'&&!partial)(run.assessed||=[]).push(...records.map(record=>({key:record.key,correct:record.correct>=record.total})));return id;
     }
     function beginDynamic(snapshot) {
         cancel();run.current=snapshot;fillTargetImages(snapshot);run.targetDisplayOrder=null;run.phase=run.mode==='test'?'countdown':'guide';run.guideIndex=0;run.practiced=[];run.targetIndex=0;run.dynamicRecords=[];run.targetWrong=false;run.pendingTransition=null;run.stageStartedAt=new Date().toISOString();run.currentStartedAt=run.stageStartedAt;
@@ -252,11 +253,12 @@
     automationPrompt.addEventListener('cancel',()=>{automationSelection=null;});
     automationPrompt.addEventListener('click',event=>{if(event.target!==automationPrompt)return;const r=automationPrompt.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom){automationPrompt.close();automationSelection=null;}});
     selectionPlay.onclick=()=>{const sentences=[...automationSelection.values()];closeAdvancedModal();startAutomation(sentences);};
-    function startAutomation(chosen = null) {
+    // road: { id, testsOnly, games } for a road-map day (2026-12-01); the day's games are decided by the road map.
+    function startAutomation(chosen = null, road = null) {
         const sentences=Array.isArray(chosen)?chosen:workplaceSentences();
         if(!sentences.length){showAudioStatus('أضف بطاقات للجملة أولاً.');return;}
         cancel();window.AppNavigation?.closeSettings();
-        run={id:`senb-${Date.now()}-${Math.random().toString(36).slice(2)}`,startedAt:new Date().toISOString(),worked:sentences,sessionIds:[],logIndex:0,phase:'automation-countdown',stageIndex:0,stagePosition:0,repeatIndex:0,stageRecords:[],trialWrong:false,stageStartedAt:new Date().toISOString()};
+        run={id:`senb-${Date.now()}-${Math.random().toString(36).slice(2)}`,startedAt:new Date().toISOString(),worked:sentences,sessionIds:[],logIndex:0,phase:'automation-countdown',stageIndex:0,stagePosition:0,repeatIndex:0,stageRecords:[],trialWrong:false,stageStartedAt:new Date().toISOString(),...(road?{road,games:road.games||[]}:{})};
         save();enter();render();
     }
     async function automationCountdown() {
@@ -399,12 +401,12 @@
     function showGamesBox() {
         if(!gamesBox){
             gamesBox=document.createElement('dialog');gamesBox.className='senb-games-box';gamesBox.dir='rtl';gamesBox.setAttribute('aria-labelledby','senbGamesTitle');
-            gamesBox.innerHTML='<h2 id="senbGamesTitle">نكمل بالألعاب؟</h2><div class="senb-games-list"><button type="button" data-game="missing" aria-pressed="true"><b>البطاقة الناقصة</b><small>الكلمة الناقصة في الجملة</small></button><button type="button" data-game="expressive" aria-pressed="true"><b>اختبار التعبير</b><small>الطفل يقول الجملة</small></button></div><footer class="suite-text-actions"><button type="button" data-games-go>يلا نكمل</button><button type="button" data-games-end>إنهاء</button></footer>';
+            gamesBox.innerHTML='<h2 id="senbGamesTitle">نكمل بالألعاب؟</h2><ol class="senb-games-list"><li style="--c:#0d9488"><span class="senb-game-num" aria-hidden="true">1</span><span class="senb-game-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="5" height="8" rx="1.5"/><rect x="9.5" y="8" width="5" height="8" rx="1.5" stroke-dasharray="2 2"/><rect x="16" y="8" width="5" height="8" rx="1.5"/></svg></span><span class="senb-game-name"><b>البطاقة الناقصة</b><small>الكلمة الناقصة في الجملة</small></span><button type="button" class="senb-game-switch" role="switch" data-game="missing" aria-pressed="true" aria-checked="true" aria-label="البطاقة الناقصة"><i></i></button></li><li style="--c:#db2777"><span class="senb-game-num" aria-hidden="true">2</span><span class="senb-game-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18l1.3-3.5A7.5 7.5 0 1 1 8.5 18z"/><path d="M9 11h6M9 14h4"/></svg></span><span class="senb-game-name"><b>اختبار التعبير</b><small>الطفل يقول الجملة</small></span><button type="button" class="senb-game-switch" role="switch" data-game="expressive" aria-pressed="true" aria-checked="true" aria-label="اختبار التعبير"><i></i></button></li></ol><footer class="senb-games-actions"><button type="button" data-games-go><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>يلا نكمل</button><button type="button" data-games-end>إنهاء</button></footer>';
             document.body.append(gamesBox);
-            gamesBox.querySelectorAll('[data-game]').forEach(button=>{button.onclick=()=>button.setAttribute('aria-pressed',String(button.getAttribute('aria-pressed')!=='true'));});
+            gamesBox.querySelectorAll('[data-game]').forEach(button=>{button.onclick=()=>{const on=button.getAttribute('aria-pressed')!=='true';button.setAttribute('aria-pressed',String(on));button.setAttribute('aria-checked',String(on));button.closest('li').classList.toggle('off',!on);};});
             gamesBox.addEventListener('cancel',event=>event.preventDefault());
         }
-        gamesBox.querySelectorAll('[data-game]').forEach(button=>button.setAttribute('aria-pressed','true'));
+        gamesBox.querySelectorAll('[data-game]').forEach(button=>{button.setAttribute('aria-pressed','true');button.setAttribute('aria-checked','true');button.closest('li').classList.remove('off');});
         gamesBox.querySelector('[data-games-go]').onclick=()=>{
             const games=[...gamesBox.querySelectorAll('[data-game][aria-pressed=true]')].map(button=>button.dataset.game);gamesBox.close();
             if(!games.length){run.games=[];complete();return;}
@@ -538,6 +540,12 @@
     }
     function complete() {
         window.SuiteMirror?.close();cancel();run.phase='finished';save();P.saveDraft(null);updateResume();
+        if(run.road){
+            // The road-map day is done: keep which sentences were missed in the tests, then back to the map.
+            const map=P.roadmap(),day=map.list.find(entry=>entry.id===run.road.id);
+            if(day){const wrong=new Set((run.assessed||[]).filter(r=>!r.correct).map(r=>r.key.replace(/^s:/,'')));day.done=new Date().toISOString();day.wrong=day.keys.filter(key=>wrong.has(key));if(day.type!=='review'&&day.station)map.plays[day.station]=(map.plays[day.station]||0)+1;P.saveRoadmap(map);}
+            location.href='roadmap.html';return;
+        }
         window.SenbSessionReports?.prepareLesson?.({sentences:run.worked,sessionIds:run.sessionIds});
         navigateTo('workplace');completion.showModal();
     }
@@ -581,4 +589,20 @@
     document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});window.addEventListener('pagehide',pause);window.addEventListener('senb-profile-open',pause);window.addEventListener('senb-profile-beforechange',()=>{pause();cancel();automationPrompt.close();if(automationSelection)closeAdvancedModal();automationSelection=null;});
     document.addEventListener('keydown',event=>{if(state.currentView==='session'&&event.key==='Escape'&&!document.querySelector('dialog[open]')){event.preventDefault();pause();}});
     window.SenbSession={start,startAutomation,pause,stop,state:()=>run,resume:()=>resume.click()};
+    // ---- Road-map day (2026-12-01): roadmap.html opens index.html?road=1; one tap (sound needs it), then the route. ----
+    function sentencesFromKeys(keys){
+        const saved=workplaceBoardSnapshot(),out=[];
+        try{for(const key of keys){const [folder,sub,item]=key.split('/').map(Number);const data=getAdvancedItemData(folder,sub,item);if(!data?.slots?.length)continue;loadAdvancedSentence(data);const s=getWorkplaceSentence();if(s?.slots?.length)out.push(s);}}
+        finally{Object.assign(state,saved);}
+        return out;
+    }
+    function startRoadDay(){
+        const map=P.roadmap(),day=map.list.at(-1);if(!day||day.done)return;
+        const sentences=sentencesFromKeys(day.keys);if(!sentences.length)return;
+        const go=document.createElement('button');go.type='button';go.className='senb-road-go';go.setAttribute('aria-label','يلا نبدأ');
+        go.innerHTML=`<span class="senb-road-go-art"><span class="senb-road-go-ring" aria-hidden="true"></span><img src="${document.querySelector('link[rel=apple-touch-icon]')?.href||'assets/icons/icon-192.png'}" alt=""></span><b>يلا نبدأ</b>`;
+        go.onclick=()=>{go.remove();startAutomation(sentences,{id:day.id,testsOnly:day.type==='review',games:day.games||[]});};
+        document.body.append(go);go.focus();
+    }
+    if(new URLSearchParams(location.search).has('road')){history.replaceState(null,'',location.pathname);if(document.readyState==='complete')startRoadDay();else window.addEventListener('load',startRoadDay,{once:true});}
 })();

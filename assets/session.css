@@ -86,3 +86,33 @@
 .senb-games-list button b{font-size:17px;color:#18394b}.senb-games-list button small{color:#5c7285}
 .senb-games-list button[aria-pressed=true]{border-color:#0284c7;background:#f0f9ff}
 .senb-games-list button[aria-pressed=false]{opacity:.55}
+
+/* Road-map day start (2026-12-01): one big tap with the therapist's logo (sound needs a tap after a page change). */
+.senb-road-go{position:fixed;inset:0;z-index:1200;display:grid;place-content:center;justify-items:center;gap:18px;border:0;background:radial-gradient(ellipse at top,#e0f2fe,#f8fafc 70%);font:inherit;color:#0c4a6e;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.senb-road-go img{position:relative;width:min(44vw,180px);height:min(44vw,180px);border-radius:50%;object-fit:cover;background:#fff;border:6px solid #fff;box-shadow:0 16px 40px #0f2a3a33}
+.senb-road-go b{font-size:28px;font-weight:900}
+.senb-road-go-art{position:relative;display:grid;place-items:center}.senb-road-go-ring{position:absolute;inset:0;border-radius:50%;border:4px solid #7dd3fc;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){.senb-road-go img{animation:senb-road-pop .6s cubic-bezier(.2,.9,.3,1.35) both,senb-road-breathe 2.8s .6s ease-in-out infinite}.senb-road-go-ring{animation:senb-road-ripple 2.4s ease-out infinite}}
+@keyframes senb-road-pop{from{transform:scale(.3);opacity:0}}
+@keyframes senb-road-breathe{50%{transform:scale(1.06)}}
+@keyframes senb-road-ripple{from{transform:scale(1);opacity:.9}to{transform:scale(1.6);opacity:0}}
+
+/* 2026-12-01: the games box as an ordered list (same look as كلمة). */
+.senb-games-box{font-family:Tajawal,system-ui,sans-serif}
+.senb-games-box h2{font-size:22px}
+ol.senb-games-list{margin:0 0 16px;padding:0;list-style:none}
+.senb-games-list li{display:flex;align-items:center;gap:10px;min-height:64px;padding:8px 10px;border-radius:18px;background:#f8fafc;border:2px solid #e2edf3;transition:opacity .2s,filter .2s}
+.senb-games-list li.off{opacity:.45;filter:grayscale(1)}
+.senb-game-num{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid var(--c);color:var(--c);font-weight:800;font-size:14px}
+.senb-game-icon{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:14px;background:var(--c);color:#fff}.senb-game-icon svg{width:26px;height:26px}
+.senb-game-name{flex:1;display:grid;line-height:1.35}.senb-game-name b{font-size:17px;color:#18394b}.senb-game-name small{font-size:13px;color:#64748b}
+.senb-games-list .senb-game-switch{flex:none;position:relative;width:56px;height:34px;padding:0;border:0;border-radius:999px;background:#cbd5e1;cursor:pointer;transition:background .2s;display:block}
+.senb-game-switch i{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0f2a3a40;transition:transform .2s}
+.senb-games-list .senb-game-switch[aria-pressed=true]{background:#16a34a;border:0}
+.senb-game-switch[aria-pressed=true] i{transform:translateX(-22px)}
+.senb-games-list .senb-game-switch[aria-pressed=false]{opacity:1}
+.senb-game-switch:focus-visible{outline:3px solid #0284c7;outline-offset:3px}
+.senb-games-actions{display:grid;gap:6px}
+.senb-games-actions [data-games-go]{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;border:0;border-radius:18px;background:#16a34a;color:#fff;font:900 20px Tajawal,system-ui,sans-serif;cursor:pointer;box-shadow:0 5px 0 #15803d}
+.senb-games-actions [data-games-go] svg{width:24px;height:24px;fill:currentColor}
+.senb-games-actions [data-games-end]{min-height:48px;border:0;background:none;color:#475569;font:700 16px Tajawal,system-ui,sans-serif;cursor:pointer}

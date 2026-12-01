@@ -249,3 +249,16 @@
     .session-expression-frame .senb-session-card.expression-card-playing,
     .workplace-word-frame .slot-card.expression-card-playing { animation: none; transform: none; }
 }
+
+/* 2026-12-01: the whole-group test is its own clearly different button, last and set apart; nothing is chosen by default. */
+.subgroup-options [data-subgroup="all"] { order: 99; margin-top: 10px; border-style: dashed; border-width: 2px; background: #f0f9ff; color: #0c4a6e; font-weight: 800; }
+.subgroup-options [data-subgroup="all"][aria-pressed="true"] { border-style: solid; background: #0284c7; color: #fff; }
+
+/* 2026-12-01: the short card before the repeat round of missed sentences (same as كلمة). */
+.repeat-note{position:fixed;inset:0;z-index:950;display:grid;place-content:center;justify-items:center;gap:8px;padding:24px;background:#f0f9ffee;color:#0c4a6e;text-align:center;font-family:inherit}
+.repeat-note svg{width:88px;height:88px;padding:18px;border-radius:32px;background:#fff;color:#0284c7;box-shadow:0 14px 34px #0284c733}
+.repeat-note strong{font-size:clamp(26px,7vw,40px)}
+.repeat-note span{font-size:20px;color:#35566b}
+@media (prefers-reduced-motion:no-preference){.repeat-note{animation:repeat-in .35s ease-out both}.repeat-note svg{animation:repeat-spin 1.2s .2s cubic-bezier(.4,0,.2,1) both}}
+@keyframes repeat-in{from{opacity:0}to{opacity:1}}
+@keyframes repeat-spin{from{transform:rotate(-180deg) scale(.6)}to{transform:none}}

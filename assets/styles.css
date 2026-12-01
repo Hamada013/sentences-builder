@@ -285,3 +285,10 @@ button:disabled { cursor: wait; }
 .workplace-word-frame:focus-visible,.workplace-metronome-frame:focus-visible,.workplace-metronome-circle:focus-visible {outline:3px solid #e7a83c;outline-offset:3px;}
 @media(max-width:480px){.workplace-content {--workplace-card-gap:4px;--workplace-frame-pad:6px;}.workplace-metronome-circle {width:44px;height:44px;}}
 @media(prefers-reduced-motion:reduce){.workplace-metronome-circle {transition:none;}.workplace-metronome-circle.lit {transform:none;}}
+
+/* 2026-12-01: the footer belongs to menu screens (home, road map); hidden in the workplace, activities and the route. */
+body:not(.app-home-shell):not(.road-body) .suite-footer{display:none}
+/* The old activities menu (three lines) is gone. */
+[data-suite-menu]{display:none!important}
+/* Parent mode: parents never see accounts, reports or the plan. */
+body.speech-parent :is([data-suite-control="report"],[data-suite-control="profile"],[data-open-plan],[data-child-report]){display:none!important}

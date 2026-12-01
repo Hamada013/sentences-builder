@@ -112,7 +112,9 @@
                     presentation: record.presentation === 'advanced' ? 'advanced' : 'slots',
                     correct: Math.min(total, Math.max(0, Math.floor(Number(record.correct) || 0))), total };
             });
-            const entry = { ...clone(session), id: String(session.id), date: session.date || new Date().toISOString(), kind: session.kind === 'assessment' ? 'assessment' : 'practice', partial: session.partial === true, records };
+            // 2026-12-01: who ran it (parents signed in with name + number, else the therapist), for the day-by-day report.
+            let by = session.by; if (!by) { let mode = null; try { mode = JSON.parse(root.localStorage?.getItem('speech-entry-v1'))?.mode; } catch {} by = mode === 'parent' ? 'parents' : 'therapist'; }
+            const entry = { ...clone(session), by, id: String(session.id), date: session.date || new Date().toISOString(), kind: session.kind === 'assessment' ? 'assessment' : 'practice', partial: session.partial === true, records };
             const index = saved.sessions.findIndex(prior => prior.id === entry.id);
             if (index >= 0 && (!saved.sessions[index].partial || entry.partial && attempted(entry) < attempted(saved.sessions[index]))) return clone(saved.sessions[index]);
             if (index < 0) saved.sessions.push(entry);
@@ -150,6 +152,8 @@
             draft: () => load('draft'), saveDraft: draft => save('draft', draft),
             lesson: () => load('lesson'), saveLesson: lesson => save('lesson', lesson),
             intervention: () => load('intervention'), saveIntervention: plan => save('intervention', plan),
+            // 2026-12-01: the road map's record (days, plays per station).
+            roadmap: () => load('roadmap') || { plays: {}, list: [] }, saveRoadmap: map => save('roadmap', map),
             sessions: () => clone(active()?.senb?.sessions || []),
             learned: (key, domain) => domains.includes(domain) && active()?.senb?.mastery?.[String(key)]?.[domain]?.passed === true,
             storageOK: () => storageOK
