@@ -1,0 +1,236 @@
+/* 2026-12-19: every practice page fits the screen without scrolling, and picture boxes take the size of their picture.
+ * Loaded last. Sizes use container units, so they follow the space that is really left on phones, iPads and computers. */
+:root{--scene:709/387}
+
+/* The hidden home footer no longer keeps an empty strip under the other pages. */
+html.suite-footer-on body:not(.app-home-shell):not(.road-body){padding-bottom:0}
+
+/* Workplace tools: one even row, every icon the same size (the automatic route icon had no size). */
+.suite-settings-panel button[title]>svg,.suite-settings-panel button[title]>span>svg{width:24px!important;height:24px!important;flex:none}
+.suite-settings-panel>#workplaceHeaderToolbar:not(.hidden){display:contents}
+.suite-settings-panel #workplaceHeaderToolbar>.h-6{display:none}
+.suite-settings-panel{max-width:880px;gap:6px}
+
+/* ---------- one sentence ---------- */
+#workplaceView{container-type:size;overflow:hidden;padding-block:8px max(8px,env(safe-area-inset-bottom,0px))}
+#workplaceView .split-workplaces{flex:none}
+.split-workplaces:not(.is-split) .workplace-content{--label:100px;--beats:0px;--across:calc((100cqw - 100px - 28px - (var(--word-count,2) - 1)*8px)/var(--word-count,2));--workplace-card-size:max(44px,min(230px,var(--across),calc(100cqh - 12px - var(--label) - var(--beats))));gap:8px;margin:0}
+.split-workplaces:not(.is-split) .workplace-content.has-beats{--beats:82px}
+.split-workplaces:not(.is-split) .workplace-content.has-advanced-image{--workplace-card-size:max(44px,min(150px,var(--across),20cqh));--picture:calc(100cqh - var(--workplace-card-size) - var(--label) - var(--beats) - 52px)}
+.workplace-content [id$=advancedCardContainer]{max-width:none;margin:0}
+.split-workplaces:not(.is-split) [id$=advancedImageStage]{width:min(100cqw,calc(max(90px,var(--picture,200px))*var(--scene) + 2*var(--nav-space)))}
+[id$=advancedImageStage] [id$=featuredCard]{aspect-ratio:var(--scene);padding:0!important}
+[id$=featuredCard]>div:has(>img){padding:0}
+[id$=featuredCard] img{object-fit:contain;filter:none}
+.workplace-content [id$=featuredTitle]{height:auto;font-size:18px;line-height:1.5}
+.split-workplaces:not(.is-split) [id$=workplaceWordStage]{width:min(100%,calc(var(--word-count)*var(--workplace-card-size) + (var(--word-count) - 1)*var(--workplace-card-gap) + 2*var(--workplace-frame-pad) + 4px + 2*var(--nav-space)))}
+.workplace-word-frame .slot-card{padding:0!important;border-radius:min(24px,20%)!important}
+.workplace-word-grid{row-gap:0}
+.slot-label{font-size:15px!important;min-height:22px;margin-top:2px!important}
+@media(max-height:500px) and (orientation:landscape){
+ /* Phones on their side: the picture beside the words. */
+ .split-workplaces:not(.is-split) .workplace-content.has-advanced-image{flex-direction:row;justify-content:center;gap:14px;--beats:0px;--across:calc((46cqw - 30px - (var(--word-count,2) - 1)*8px)/var(--word-count,2));--workplace-card-size:max(44px,min(130px,var(--across),calc(100cqh - 100px)));--picture:min(calc(100cqh - 44px),calc((54cqw - 120px)/1.832))}
+ .split-workplaces:not(.is-split) .workplace-content.has-advanced-image.has-beats{--workplace-card-size:max(44px,min(110px,var(--across),calc(100cqh - 180px)))}
+ .has-advanced-image [id$=advancedCardContainer]:not(.hidden){width:auto!important}
+ .has-advanced-image [id$=workplaceWordStage]{flex:none}
+}
+
+/* ---------- home ---------- */
+#homeView.app-home-main{overflow:hidden;container-type:size;padding-top:4px}
+#homeView .app-home-screen{flex:1 1 0;min-height:0;padding-block:0}
+#homeView .app-home-screen--four .app-home-logo{width:min(150px,17cqh);height:min(150px,17cqh);margin-bottom:min(8px,1cqh)}
+#homeView .app-home-title{font-size:clamp(24px,6cqh,40px);line-height:1.25;margin:0}
+#homeView .app-home-description{font-size:clamp(14px,2.6cqh,17px);line-height:1.5;margin:0 0 min(22px,2.4cqh)}
+#homeView .app-home-actions{gap:min(22px,2.6cqh)}
+#homeView .app-home-screen--four .app-home-action{min-height:min(190px,20cqh);padding:min(18px,1.6cqh) 10px;gap:min(10px,1cqh);font-size:clamp(16px,3.6cqh,25px);line-height:1.35}
+#homeView .app-home-screen--four .app-home-action-icon{width:min(56px,8.6cqh);height:min(56px,8.6cqh)}#homeView .app-home-screen--four .app-home-action-icon svg{width:min(46px,8cqh);height:min(46px,8cqh)}
+#homeView .suite-card{margin:min(14px,1.6cqh) auto;flex:none}
+@media(max-height:500px) and (min-width:600px){#homeView .app-home-description{display:none}#homeView .app-home-screen--four .app-home-logo{width:84px;height:84px}#homeView .app-home-screen--four .app-home-action{min-height:56px;font-size:17px}#homeView .app-home-screen--four .app-home-action-icon{width:28px;height:28px}#homeView .app-home-screen--four .app-home-action-icon svg{width:28px;height:28px}#homeView .app-home-screen{align-content:center;grid-template-rows:auto auto}}
+
+/* ---------- guided session and automatic route ---------- */
+.senb-session-view:not([hidden]){display:flex;flex-direction:column;overflow:hidden;padding:10px max(14px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));position:relative}
+.senb-session-view>*{flex:none}
+.senb-session-bar{width:100%;margin:0 auto}
+.senb-session-view progress{appearance:none;-webkit-appearance:none;width:min(100%,1100px);height:10px;margin:8px auto;border-radius:9px;overflow:hidden;background:#dbe8f0}
+.senb-session-view progress::-webkit-progress-bar{background:#dbe8f0;border-radius:9px}.senb-session-view progress::-webkit-progress-value{background:#22a381;border-radius:9px;transition:width .4s}.senb-session-view progress::-moz-progress-bar{background:#22a381;border-radius:9px}
+#sessionStatus{min-height:0}#sessionStatus:empty{display:none}
+#sessionBoard.senb-session-board{flex:1 1 0;min-height:0;width:100%;max-width:1200px;margin:0 auto;padding:0;container-type:size;align-content:center;justify-content:center;--g:14px}
+.senb-session-view #sessionActions{margin:6px auto 0}.senb-session-view #sessionActions:empty{display:none}
+/* Cards hug their picture: no padding, no white band. */
+.senb-session-board .senb-session-card{padding:0;border-width:3px}
+.senb-session-board .senb-session-card>img{object-fit:contain}
+.senb-session-board .session-advanced{aspect-ratio:var(--scene);max-width:none;max-height:none;width:min(calc(100cqw - 20px),calc((100cqh - 20px)*var(--scene)));margin:0;flex:none}
+/* The glow follows the card, not the whole board. */
+#sessionBoard.session-glow{animation:none;box-shadow:none}
+#sessionBoard.session-glow>:is(.senb-session-card,.session-word-row){animation:senb-blue-glow 1s ease-in-out infinite alternate;border-radius:26px}
+@media(prefers-reduced-motion:reduce){#sessionBoard.session-glow>:is(.senb-session-card,.session-word-row){animation:none;box-shadow:0 0 0 7px var(--glow-edge,#60a5fa)}}
+.senb-session-board .session-word-row{--s:min(250px,calc((100cqw - 24px - (var(--words,2) - 1)*var(--g))/var(--words,2)),calc(100cqh - 24px));display:grid;grid-template-columns:repeat(var(--words,2),var(--s));gap:var(--g);width:max-content;margin:0}
+.senb-session-board .session-word-row>:is(.senb-session-card,.session-gap){width:var(--s);height:var(--s);max-height:none;aspect-ratio:auto}
+/* Guided practice: picture above, words under it. */
+.senb-session-board.dynamic-board{flex-direction:column;flex-wrap:nowrap;gap:12px}
+.dynamic-board .session-target-words{flex-wrap:nowrap;width:auto;--n:4}
+.dynamic-board .session-target-words:has(>:last-child:nth-child(2)){--n:2}.dynamic-board .session-target-words:has(>:last-child:nth-child(3)){--n:3}.dynamic-board .session-target-words:has(>:last-child:nth-child(5)){--n:5}.dynamic-board .session-target-words:has(>:last-child:nth-child(6)){--n:6}
+.dynamic-board .session-target-words>.senb-session-card{--s:min(240px,calc((100cqw - 20px - (var(--n) - 1)*14px)/var(--n)),calc(100cqh - 20px));width:var(--s);height:var(--s);flex:none}
+.dynamic-board:has(.session-advanced) .session-target-words>.senb-session-card{--s:min(170px,calc((100cqw - 20px - (var(--n) - 1)*14px)/var(--n)),30cqh)}
+.senb-session-board.dynamic-board .session-advanced{width:min(calc(100cqw - 20px),calc((70cqh - 34px)*var(--scene)));max-height:none}
+/* Comprehension: four choices. */
+.senb-session-board.session-choice-grid{grid-template-columns:repeat(2,auto);gap:var(--g);--rows:2;--cols:2}
+.session-choice-grid:has(>:last-child:nth-child(2)){--rows:1!important}
+.session-choice-grid .session-sentence-choice{aspect-ratio:var(--scene);max-height:none;width:min(calc((100cqw - 12px)/var(--cols) - var(--g)),calc(((100cqh - 12px)/var(--rows) - var(--g))*var(--scene)))}
+.session-choice-grid .session-sentence-choice:has(.session-word-row){width:max-content;aspect-ratio:auto;padding:8px;background:#fff}
+.session-sentence-choice .session-word-row{--s:min(190px,calc(((100cqw - 12px)/var(--cols) - var(--g) - 24px - (var(--words,2) - 1)*6px)/var(--words,2)),calc((100cqh - 12px)/var(--rows) - var(--g) - 24px));gap:6px}
+.session-sentence-choice .session-word-row img{width:var(--s);height:var(--s);object-fit:contain;border-radius:14px}
+@media(max-aspect-ratio:3/5){.senb-session-board.session-choice-grid{grid-template-columns:auto;--rows:4;--cols:1}}
+/* Missing word. */
+.senb-session-board:has(.session-missing-options){flex-direction:column;flex-wrap:nowrap;gap:clamp(12px,5cqh,40px)}
+.senb-session-board:has(.session-missing-options) .session-word-row{--s:min(230px,calc((100cqw - 12px - (var(--words,2) - 1)*var(--g))/var(--words,2)),calc((100cqh - 46px)/2))}
+.session-missing-options{margin:0;gap:var(--g)}
+.session-missing-options .senb-session-card{--s:min(230px,calc((100cqw - 12px - 2*var(--g))/3),calc((100cqh - 46px)/2));width:var(--s);height:var(--s)}
+/* Expression. */
+.senb-session-board:has(.session-expression-marks){flex-direction:column;flex-wrap:nowrap;gap:12px}
+.session-expression-marks{width:auto;margin:0;gap:14px;flex:none;flex-wrap:nowrap}
+.session-word-mark{width:64px;height:64px;background:#fff;border-width:5px;flex:none}
+.session-word-mark:disabled{cursor:default}
+.senb-session-board .session-expression-frame{--s:min(250px,calc((100cqw - 40px - (var(--words,2) - 1)*var(--g))/var(--words,2)),calc(100cqh - 124px));padding:12px}
+.session-expression-marks.has-cards{--card:min(120px,calc((100cqw - 10px - (var(--words,2) - 1)*10px)/var(--words,2)),19cqh);gap:10px}
+.session-mark-column{display:flex;flex-direction:column;align-items:center;gap:6px}
+.session-built-word{display:block;width:var(--card);height:var(--card);border:3px dashed #cfdfe9;border-radius:18px;background:#ffffff80;overflow:hidden;transition:border-color .2s}
+.session-built-word img{display:block;width:100%;height:100%;object-fit:contain;opacity:0}
+.session-built-word.is-said{border:4px solid var(--said);background:#fff}.session-built-word.is-said img{opacity:1}
+.picture-expression .session-word-mark{width:52px;height:52px}
+.senb-session-board.picture-expression .session-advanced{width:min(calc(100cqw - 16px),calc((100cqh - min(120px,19cqh) - 88px)*var(--scene)))}
+:is(.session-expression-frame .senb-session-card,.expressive-word-cards .activity-slot).is-said{border-color:var(--said);box-shadow:0 0 0 5px color-mix(in srgb,var(--said) 45%,transparent)}
+#sessionExpressionNext{width:72px;height:56px}
+@media(max-height:500px) and (orientation:landscape){
+ .senb-session-active .app-header{display:none}
+ .senb-session-view:not([hidden]){padding-top:max(6px,env(safe-area-inset-top,0px))}.senb-session-view progress{margin:5px auto;height:7px}
+ .senb-session-board.picture-expression,.senb-session-board.dynamic-board:has(.session-advanced){flex-direction:row}
+ .senb-session-board.picture-expression .session-advanced,.senb-session-board.dynamic-board .session-advanced{width:min(52cqw,calc((100cqh - 16px)*var(--scene)))}
+ .session-expression-marks.has-cards{--card:min(90px,calc((46cqw - 20px - (var(--words,2) - 1)*8px)/var(--words,2)),calc(100cqh - 80px));gap:8px}.picture-expression .session-word-mark{width:44px;height:44px}
+ .dynamic-board:has(.session-advanced) .session-target-words{flex-wrap:wrap;max-width:44cqw}.dynamic-board:has(.session-advanced) .session-target-words>.senb-session-card{--s:min(120px,calc((44cqw - 28px)/min(var(--n),3)),calc((100cqh - 20px)/2))}
+ .senb-session-view:has(#sessionExpressionNext) #sessionBoard{width:calc(100% - 84px);margin-inline:84px 0}
+ .senb-session-view:has(#sessionExpressionNext) #sessionActions{position:absolute;inset-inline-start:14px;bottom:14px;margin:0}
+}
+/* The mirror shares the same space. */
+.senb-session-view>.mirror-split{flex:1 1 0;min-height:0;margin:0 auto;align-content:center;--mirror-reserve:250px}
+.mirror-card>#sessionBoard{width:100%!important;height:100%;border-radius:0}
+
+/* ---------- activities ---------- */
+.activity-view{container-type:size;padding-block:10px max(10px,env(safe-area-inset-bottom,0px))}
+.activity-content{padding-bottom:0}
+.activity-content:has(>.activity-field){min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.activity-content:has(>.activity-field)>:is(.activity-top,.activity-field,.activity-intro,.activity-controls){margin:0}
+.activity-field{padding:12px 14px}.activity-field h3{font-size:16px;margin-bottom:8px}
+.activity-choice{min-height:46px;padding:6px 8px;line-height:1.35}
+.activity-content:has(>.activity-field) #startActivityBtn{min-width:min(280px,60vw);min-height:54px;font-size:20px;border-radius:18px}
+.subgroup-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+.activity-slot,.comprehension-option,.activity-image-card{padding:0}
+.activity-image-card{aspect-ratio:var(--scene)}
+.activity-image-card img{inset:0;width:100%;height:100%;object-fit:contain}
+.activity-slot img,.comprehension-option>img,.comprehension-slots img,.game-choice img{object-fit:contain}
+.word-score-row .session-mark-column{--card:min(84px,11dvh)}
+@media(min-width:760px){.subgroup-options{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* Test setup has four questions: keep them on one screen. */
+#assessmentTrialInfo{display:none}
+.assessment-trial-options{grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+.presentation-options{display:grid;grid-template-columns:1fr 1fr}
+@media(max-width:600px){
+ .activity-content:has(>.activity-field:nth-of-type(4)){gap:7px}.activity-content:has(>.activity-field:nth-of-type(4))>.activity-field{padding:7px 10px}
+ .activity-content:has(>.activity-field:nth-of-type(4)) .activity-field h3{margin-bottom:4px}.activity-content:has(>.activity-field:nth-of-type(4)) .activity-choice{min-height:44px;font-size:14px;padding-block:2px}
+ .activity-content:has(>.activity-field:nth-of-type(4)) .subgroup-options{gap:5px}.assessment-trial-options{gap:3px}.assessment-trial-options .activity-choice{font-size:17px!important;padding:2px}
+}
+@media(orientation:landscape) and (max-height:760px){
+ .activity-content:has(>.activity-field:nth-of-type(4)){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-content:center;gap:10px}
+ .activity-content:has(>.activity-field:nth-of-type(4))>:is(.activity-top,.activity-controls){grid-column:1/-1}
+ .activity-content:has(>.activity-field:nth-of-type(4))>.activity-field{grid-column:1}
+ .activity-content:has(>.activity-field:nth-of-type(4))>.activity-field:nth-of-type(2){grid-column:2;grid-row:2/5}
+ .activity-content:has(>.activity-field:nth-of-type(4)) .subgroup-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* Repetition practice: the picture takes what is left after the cards and buttons. */
+.activity-content:has(#repetitionControls){height:100%;display:flex;flex-direction:column}
+.activity-content:has(#repetitionControls)>*{flex:none;margin-block:0}
+.activity-content:has(#repetitionControls) .activity-stars{margin:4px auto}
+.activity-content:has(#repetitionControls)>.activity-status{min-height:24px;line-height:24px}
+#activityStage:has(#repetitionControls){flex:1 1 0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+#activityStage:has(#repetitionControls)>*{margin:0}
+#activityStage:has(#repetitionControls) .activity-feature{width:100%;gap:2px;margin:0}
+#activityStage:has(#repetitionControls) .activity-image-card{width:min(100%,calc((100cqh - 470px)*var(--scene)))}
+#activityStage:has(#repetitionControls) .activity-slots{width:min(100%,calc(var(--slot-count)*140px))}
+#repetitionControls>*{margin:4px 0}
+@media(orientation:landscape){
+ #activityStage:has(#repetitionControls){display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:6px 22px;align-content:center;align-items:center}
+ #activityStage:has(#repetitionControls) .activity-feature{grid-row:1/3}
+ #activityStage:has(#repetitionControls) .activity-image-card{width:min(100%,calc((100cqh - 170px)*var(--scene)))}
+}
+/* Phones on their side: the choices sit beside each other, the title beside the start button. */
+@media(max-height:500px) and (orientation:landscape){
+ .activity-view{padding-top:4px}
+ .activity-content:has(>.activity-field){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)!important;align-content:center;gap:6px 10px!important}
+ .activity-content:has(>.activity-field)>.activity-top{grid-column:1!important;grid-row:1}
+ .activity-content:has(>.activity-field)>.activity-controls{grid-column:2!important;grid-row:1}
+ .activity-content:has(>.activity-field)>.activity-intro{display:none}
+ .activity-content:has(>.activity-field) #startActivityBtn{min-height:44px;padding:4px;width:100%}
+ .activity-top h2{font-size:19px}.activity-field{padding:7px!important}.activity-field h3{font-size:14px;margin-bottom:3px}
+ .activity-content .subgroup-options{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px}.activity-choice{min-height:44px;padding:2px 4px;font-size:13px;line-height:1.25}
+ .subgroup-options :is([data-game-subgroup=all],[data-subgroup=all]){grid-column:auto}
+ .word-count-options{gap:4px}.word-count-options .activity-choice{font-size:17px}.word-count-options .activity-choice span{font-size:11px}
+ .assessment-trial-options{gap:3px}.assessment-trial-options .activity-choice{font-size:15px;padding:0}
+ .comprehension-session .comprehension-grid{grid-template-columns:repeat(2,auto);justify-content:center;gap:8px}
+ .comprehension-session .comprehension-option{aspect-ratio:var(--scene);width:calc((100cqh - 62px)/2*var(--scene))}
+ .comprehension-session .activity-status{margin:2px 0}
+ .activity-content:has(#repetitionControls) .activity-top{margin:0}.activity-content:has(#repetitionControls) .activity-stars{margin:0 auto}.activity-content:has(#repetitionControls) .activity-star{font-size:12px;line-height:1.1}.activity-content:has(#repetitionControls)>.activity-progress-label{display:none}
+ .activity-content:has(#repetitionControls) .activity-title{display:flex;gap:12px;align-items:baseline}.activity-content:has(#repetitionControls) .activity-top p{margin:0}
+ #activityStage:has(#repetitionControls) .activity-image-card{width:min(100%,calc((100cqh - 130px)*var(--scene)))}
+ #activityStage:has(#repetitionControls) .activity-slot{max-width:72px}#activityStage:has(#repetitionControls) .activity-slot-dot{display:none}#activityStage:has(#repetitionControls) .activity-slot-wrap{gap:0}
+ .activity-content:has(#repetitionControls)>.activity-status{min-height:0;line-height:18px;font-size:12px}
+}
+/* Upright phones: arrows go under the picture or the words, so the cards get the full width. */
+@media(max-width:600px) and (orientation:portrait){
+ .split-workplaces:not(.is-split) .workplace-navigation-stage[data-navigation=true]{--nav-space:0px}
+ .split-workplaces:not(.is-split) .advanced-sentence-nav{position:static;height:auto!important;justify-content:center;gap:28px;padding-top:8px}
+ .advanced-sentence-nav button{width:56px;height:48px;flex-basis:56px}
+ .split-workplaces:not(.is-split) .workplace-content{--across:calc((100cqw - 18px - (var(--word-count,2) - 1)*4px)/var(--word-count,2));--label:150px}
+ .split-workplaces:not(.is-split) .workplace-content.has-advanced-image{--workplace-card-size:max(44px,min(130px,var(--across),20cqh))}
+}
+
+
+/* ---------- 2026-12-20: no picture is ever cut ---------- */
+.workplace-slot-image img{object-fit:contain!important}
+.word-score-dot:not(.marked){background:#fff}
+/* Comprehension: every choice has the exact shape of its picture. */
+.comprehension-session .comprehension-option:has(>img){aspect-ratio:var(--scene);height:auto}
+.comprehension-session .comprehension-slots img{aspect-ratio:1;height:auto;padding:0}
+@media(min-width:768px) and (min-height:600px){
+ .comprehension-session .comprehension-grid{container-type:size;grid-template-columns:repeat(2,auto);grid-template-rows:repeat(2,auto);place-content:center;gap:12px}
+ .comprehension-session .comprehension-option:has(>img){width:min(calc(50cqw - 6px),calc((50cqh - 6px)*var(--scene)))}
+ .comprehension-session .comprehension-option:has(.comprehension-slots){width:max-content;height:auto;padding:8px}
+ .comprehension-session .comprehension-slots{height:auto;width:auto;grid-template-columns:repeat(var(--slot-count),min(210px,calc((50cqw - 32px - (var(--slot-count) - 1)*5px)/var(--slot-count)),calc(50cqh - 32px)))}
+}
+/* Missing card and speaking test: the picture keeps its shape in the space that is left. */
+.fixed-session .activity-feature{container-type:size;justify-content:center}
+.fixed-session .activity-image-card{flex:none;height:auto;max-width:none;aspect-ratio:var(--scene);width:min(100cqw,calc((100cqh - 26px)*var(--scene)))}
+.game-session .game-slots{width:auto;max-width:100%;grid-template-columns:repeat(var(--slot-count),auto);justify-content:center;gap:12px}
+.game-session .game-slots .activity-slot{width:min(120px,13dvh,calc((100vw - 60px)/var(--slot-count) - 12px))}
+.fixed-session .game-choices{width:auto;grid-template-columns:repeat(3,auto);justify-content:center;gap:12px}
+.fixed-session .game-choice{padding:4px 8px}
+.fixed-session .game-choice img{width:min(110px,12dvh,26vw);height:auto;max-height:none;aspect-ratio:1}
+@media(max-height:500px) and (orientation:landscape){.game-session .game-slots .activity-slot{width:min(72px,20dvh,calc(46vw/var(--slot-count) - 12px))}.fixed-session .game-choice img{width:min(64px,17dvh)}}
+
+/* Short wide windows (a laptop): the picture beside the cards, so it is big. */
+@media(orientation:landscape) and (min-width:900px) and (min-height:501px) and (max-height:760px){
+ .fixed-session #activityStage:has(.activity-feature){grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:none;grid-auto-rows:auto;align-content:center;gap:12px 24px}
+ .fixed-session #activityStage>.activity-feature{container-type:normal;grid-column:1;grid-row:1/span 5;align-self:center}
+ .fixed-session #activityStage:has(.activity-feature)>:not(.activity-feature){grid-column:2}
+ .fixed-session .activity-image-card{width:min(100%,calc((100cqh - 150px)*var(--scene)))}
+}
+/* Upright phones: the four pictures under each other, as big as the screen allows. */
+@media(max-width:600px) and (orientation:portrait){
+ .comprehension-session .comprehension-grid:has(.comprehension-option>img){grid-template-columns:auto;justify-content:center}
+ .comprehension-session .comprehension-option:has(>img){width:min(100cqw - 8px,calc((100cqh - 80px)/4*var(--scene)))}
+}
+
+/* ---------- 2026-12-20: the helping hand ---------- */
+.watch-hand{position:fixed;z-index:96;width:clamp(56px,11vmin,96px);aspect-ratio:60/70;margin-left:-3.2vmin;pointer-events:none;filter:drop-shadow(0 6px 8px #22445a55);animation:watch-press .9s ease-in-out both}
+.watch-hand svg{display:block;width:100%;height:100%}
+@keyframes watch-press{0%{transform:translate(40%,70%);opacity:0}45%{transform:none;opacity:1}65%{transform:translateY(4%) scale(.86)}100%{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.watch-hand{animation:none}}

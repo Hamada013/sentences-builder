@@ -11,7 +11,7 @@ const server=http.createServer((req,res)=>{const file=path.resolve(root,'.'+deco
   const context=await browser.newContext({viewport:{width:1024,height:768},serviceWorkers:'block'});await context.route('https://**',route=>route.abort());
   await context.addInitScript(()=>{
    localStorage.setItem('sentences-builder-v1',JSON.stringify({schema:1,active:'animation',children:[{id:'animation',name:'علي',words:{},sessions:[]}]}));
-   window.clips=[];HTMLMediaElement.prototype.play=function(){if(window.denyClip){window.denyClip=false;return Promise.reject(new DOMException('Gesture','NotAllowedError'));}window.currentClip=this;clips.push({src:this.src,index:[...document.querySelectorAll('#slotsRow1 .slot-card')].findIndex(el=>el.classList.contains('expression-card-playing'))});return Promise.resolve();};HTMLMediaElement.prototype.pause=function(){};
+   window.clips=[];HTMLMediaElement.prototype.play=function(){if(/^data:|\/sounds\/prompts\//.test(this.src)){clearTimeout(this.qaTimer);this.qaTimer=setTimeout(()=>this.dispatchEvent(new Event('ended')),30);return Promise.resolve();}if(window.denyClip){window.denyClip=false;return Promise.reject(new DOMException('Gesture','NotAllowedError'));}window.currentClip=this;clips.push({src:this.src,index:[...document.querySelectorAll('#slotsRow1 .slot-card')].findIndex(el=>el.classList.contains('expression-card-playing'))});return Promise.resolve();};HTMLMediaElement.prototype.pause=function(){};
   });
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   const tool=async selector=>{if(!await page.locator(selector).isVisible())await page.locator('[data-suite-settings]:visible').click();await page.locator(selector).click();};
@@ -28,8 +28,8 @@ const server=http.createServer((req,res)=>{const file=path.resolve(root,'.'+deco
   assert.equal(visual.animation,'expression-card-speaking');assert.equal(visual.border,'rgb(25, 168, 128)');assert.notEqual(visual.transform,'none');assert.ok(visual.x>(await cards.last().boundingBox()).x,'The first word is on the right');
   await drain(expected);assert.deepEqual(await page.evaluate(()=>clips),expected);assert.equal(await frame.getAttribute('aria-busy'),'false');
   const single=expected.filter(clip=>clip.index===1);await page.evaluate(()=>clips=[]);await cards.nth(1).click();await drain(single);assert.deepEqual(await page.evaluate(()=>clips),single);
-  // One card interrupts the frame without its click bubbling into a new full sequence.
-  await page.evaluate(()=>clips=[]);await frame.focus();await page.keyboard.press('Enter');await page.waitForFunction(()=>clips.length===1);await cards.nth(2).click();await page.waitForFunction(()=>clips.length===2);assert.equal(await cards.first().getAttribute('aria-busy'),'false');assert.equal(await cards.nth(2).getAttribute('aria-busy'),'true');
+  // A second card does nothing while one is being said (2026-12-19).
+  await page.evaluate(()=>clips=[]);await frame.focus();await page.keyboard.press('Enter');await page.waitForFunction(()=>clips.length===1);await cards.nth(2).click();await page.waitForTimeout(150);assert.equal(await page.evaluate(()=>clips.length),1,'Another card waits while one is being said');assert.equal(await cards.first().getAttribute('aria-busy'),'true');
   await page.locator('#nextAdvancedSentence').click();assert.equal(await frame.locator('.expression-card-playing').count(),0);assert.equal(await frame.getAttribute('aria-busy'),'false');
   assert.equal(await page.locator('#advancedSentencePosition').count(),0);
   assert.equal(await page.locator('#advancedSentenceNav').evaluate(el=>el.parentElement.id),'advancedImageStage');
@@ -45,7 +45,8 @@ const server=http.createServer((req,res)=>{const file=path.resolve(root,'.'+deco
    });
    assert.equal(bounds.overflow,false);assert.ok(Math.abs(bounds.word.left-bounds.beat.left)<1);assert.ok(Math.abs(bounds.word.right-bounds.beat.right)<1);
    for(const [circle,card] of bounds.pairs){assert.ok(Math.abs(circle.cx-card.cx)<1,'Every circle is centered below its matching card');assert.ok(circle.top>=card.bottom);}
-   for(const button of bounds.buttons){assert.ok(Math.abs(button.cy-bounds.target.cy)<1,'Navigation is centered beside the visible image/frame');const visible=bounds.advanced?bounds.target:bounds.visible;assert.ok(button.right<=visible.left+1||button.left>=visible.right-1,`Navigation does not cover the image/frame: ${JSON.stringify(bounds)}`);}
+   // Upright phones put both arrows under the picture so it can use the full width (2026-12-19).
+   for(const button of bounds.buttons){if(button.top>=bounds.target.bottom-1)continue;assert.ok(Math.abs(button.cy-bounds.target.cy)<1,'Navigation is centered beside the visible image/frame');const visible=bounds.advanced?bounds.target:bounds.visible;assert.ok(button.right<=visible.left+1||button.left>=visible.right-1,`Navigation does not cover the image/frame: ${JSON.stringify(bounds)}`);}
   };
   for(const [width,height] of [[320,568],[390,844],[844,390],[768,1024],[1366,768]]){
    await page.setViewportSize({width,height});

@@ -23,7 +23,8 @@ let state = {
     advancedLearnedFilter: null
 };
 let activeWorkplace = 0;
-const workplaceId = id => (activeWorkplace ? 'second-' : '') + id;
+const WORKPLACE_PREFIXES = ['', 'second-', 'third-', 'fourth-'];
+const workplaceId = id => WORKPLACE_PREFIXES[activeWorkplace] + id;
 const workplaceElement = id => document.getElementById(workplaceId(id));
 let workplaceInitialized = false;
 let expandedAdvancedFolder = null;
@@ -115,6 +116,7 @@ function renderWorkplaceMetronome() {
     const words = state.row1Slots.slice(0, state.slotCount).filter(Boolean);
     frame.hidden = !words.length;
     workplaceElement('workplaceMetronomeContainer').classList.toggle('hidden', !state.showMetronome || !words.length);
+    frame.closest('.workplace-content').classList.toggle('has-beats', state.showMetronome && Boolean(words.length));
     frame.tabIndex = words.length ? 0 : -1;
     frame.setAttribute('aria-busy', 'false');
     let beatIndex=0;
@@ -231,7 +233,7 @@ function clearAllSlots() {
 function renderWorkplace({persist = true} = {}) {
     syncWorkplaceDeleteMode();
     if (workplaceMetronomePlaying || workplaceWordsPlaying) stopAllPlayback();
-    workplaceElement('workplaceWordStage').style.setProperty('--word-count',state.slotCount);
+    workplaceElement('workplaceWordStage').closest('.workplace-content').style.setProperty('--word-count',state.slotCount);
     workplaceElement('workplaceWordStage').closest('.workplace-content').classList.toggle('has-advanced-image',state.isAdvancedMode);
     syncToolbar();
     renderFeaturedCard();
@@ -785,6 +787,7 @@ function getWorkplaceSentence() {
 
 // Fixed playAudioFilePath to ensure strict synchrony by preventing overlapping double-resolves if a file fails to load
 function playAudioFilePath(path, fallbackSpeechText) {
+    playbackStartedAt = Date.now();
     const homeworkActivity=state.currentView==='activity'&&activity?ACTIVITY_NAMES[activity.mode]:'تدريب الكلمات والجمل';
     playbackRequestId++;
     // Stop a previous individual tap and settle its promise before reusing the element.
@@ -918,6 +921,22 @@ playbackAudio.crossOrigin = 'anonymous';
 playbackAudio.preload = 'auto';
 let finishActivePlayback = null;
 let playbackRequestId = 0;
+let playbackStartedAt = 0;
+// 2026-12-19: one card at a time. While a card is being said, pressing another card does nothing.
+// A recording that never starts stops counting after 12 seconds, so the cards cannot stay locked.
+function isCardSoundPlaying() {
+    if (finishActivePlayback) return Date.now() - playbackStartedAt < 12000;
+    return workplaceWordsPlaying || workplaceMetronomePlaying || state.isPlayingSequence;
+}
+const SOUND_CARDS = '.slot-card, .featured-16-9-card, .workplace-word-frame, .workplace-metronome-frame, .sentence-workplace, .activity-image-card, .activity-slot, .expressive-word-cards, .game-choice';
+function holdCardWhilePlaying(event) {
+    if (event.type === 'keydown' && !['Enter', ' '].includes(event.key)) return;
+    if (state.deleteMode || !isCardSoundPlaying() || !event.target.closest?.('#workplaceView, #activityView')) return;
+    const card = event.target.closest(SOUND_CARDS);
+    if (!card || event.target.closest('.slot-cover-toggle, .advanced-sentence-nav')) return;
+    event.preventDefault(); event.stopImmediatePropagation();
+}
+for (const type of ['click', 'keydown']) document.addEventListener(type, holdCardWhilePlaying, true);
 let sentencePlaybackToken = 0;
 let pickerRestoreFocus = null;
 

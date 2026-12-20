@@ -24,6 +24,7 @@ function cleanupGameDrag() {
 }
 function stopActivityPlayback() {
     activityRunToken++;
+    window.SenbFun?.endParty(); window.VocPrompts?.stop();
     for (const [timer, resolve] of activityTimers) { clearTimeout(timer); resolve(false); }
     activityTimers.clear();
     cleanupGameDrag();
@@ -355,20 +356,38 @@ function renderExpressive(stage, sentence) {
     const display = activity.presentation === 'slots'
         ? `<div class="activity-slots expressive-word-cards" role="group" tabindex="0" aria-label="استمع إلى كلمات الجملة من اليمين إلى اليسار" onclick="playExpressiveWordFrame()" onkeydown="if(event.target===this &amp;&amp; (event.key==='Enter' || event.key===' ')){event.preventDefault();playExpressiveWordFrame();}" style="--slot-count:${sentence.slots.length}">${sentence.slots.map((slot, index) => slotHTML(sentence, slot, index, `event.stopPropagation();playActivitySlot(${index})`, false)).join('')}</div>`
         : sentenceImageHTML(sentence, 'playActivitySentence()');
+    const picture = activity.presentation !== 'slots';
     stage.innerHTML = `${display}<p class="activity-intro">المس دائرة لكل كلمة قالها الطفل.</p>
-        <div class="word-score-row">${activity.wordMarks.map((marked, index) => `<button class="word-score-dot${marked ? ' marked' : ''}" style="--word-color:${getSlotColorConfig(index, activity.folder)}" aria-label="الكلمة ${index + 1}" aria-pressed="${marked}" onclick="toggleExpressiveWord(${index},this)">${index + 1}</button>`).join('')}</div>
+        <div class="word-score-row" style="--words:${sentence.slots.length}">${activity.wordMarks.map((marked, index) => `<span class="session-mark-column">${picture ? `<span class="session-built-word"><img src="${SENBActivities.imagePath(sentence.slots[index])}" alt=""></span>` : ''}<button class="word-score-dot${marked ? ' marked' : ''}" style="--word-color:${getSlotColorConfig(index, activity.folder)}" aria-label="الكلمة ${index + 1}" aria-pressed="${marked}" onclick="toggleExpressiveWord(${index},this)">${index + 1}</button></span>`).join('')}</div>
         <div class="activity-controls">${activityIconButton('expressiveNextBtn', activity.index === activity.plan.length - 1 ? 'عرض النتيجة' : 'التالي', 'next', 'nextExpressiveTrial()', true)}</div>`;
 }
 function toggleExpressiveWord(index, button) {
     activity.wordMarks[index] = !activity.wordMarks[index];
     button.classList.toggle('marked', activity.wordMarks[index]);
     button.setAttribute('aria-pressed', String(activity.wordMarks[index]));
+    // The circle flies to the card of its word (2026-12-19); in the picture test it opens that card.
+    const card = button.parentElement.querySelector('.session-built-word') || document.querySelectorAll('.expressive-word-cards .activity-slot')[index];
+    if (!card) return;
+    const color = getSlotColorConfig(index, activity.folder), marks = activity.wordMarks;
+    card.style.setProperty('--said', color);
+    if (!marks[index]) { card.classList.remove('is-said', 'fun-land'); return; }
+    SenbFun.fly(button, card, color, () => { if (activity.wordMarks === marks && marks[index]) card.classList.add('is-said', 'fun-land'); });
 }
 function nextExpressiveTrial() {
+    if (activity.moving) return;
     const sentence = currentActivitySentence();
     activity.results.push({ subgroup: sentence.subCatId, item: sentence.itemNum, words: activity.wordMarks.filter(Boolean).length, total: activity.folder, marks: [...activity.wordMarks] });
     window.SessionHomework?.record({activity:'اختبار التعبير بالجمل',label:sentence.title,entity:'sentence',kind:'assessment',domain:'expressive',correct:activity.wordMarks.filter(Boolean).length,total:activity.wordMarks.length});
     stopActivityPlayback();
+    if (activity.wordMarks.some(Boolean)) {
+        // Praise is heard to the end before the next picture.
+        const token = activityRunToken; activity.moving = true;
+        SenbFun.celebrate('praise').then(() => { activity.moving = false; if (token === activityRunToken && state.currentView === 'activity') moveExpressiveTrial(); });
+        return;
+    }
+    moveExpressiveTrial();
+}
+function moveExpressiveTrial() {
     if (++activity.index === activity.plan.length) return renderActivitySummary();
     activity.wordMarks = Array(activity.folder).fill(false);
     renderActivity();
@@ -446,7 +465,8 @@ function attemptGameChoice(index) {
         round.solved = true;
         renderActivity();
         activityStatus('أحسنت! اكتملت الجملة ★');
-        playActivitySlot(round.missingIndex);
+        // The word first, then the praise; the two never talk over each other.
+        playActivitySlot(round.missingIndex).then(() => { if (activity?.round === round && state.currentView === 'activity') return SenbFun.celebrate('praise'); });
     } else {
         activityStatus('حاول مرة أخرى، أو استمع إلى التلميح.');
         document.querySelector(`[data-game-choice="${index}"]`).classList.add('incorrect');

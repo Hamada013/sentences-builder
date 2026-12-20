@@ -1,18 +1,22 @@
+/* One board, or two to four boards of word cards in the middle of the screen (sizes come from split-workplace.js). */
 .split-workplaces{width:100%;min-height:0;margin-block:auto;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .sentence-workplace{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
 .sentence-workplace[hidden]{display:none}
-.sentence-workplace-controls{display:none}
-.split-workplaces.is-split{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;margin-block:8px}
-.is-split .sentence-workplace{padding:10px;border:2px solid #dceaf4;border-radius:24px;background:#fff}
-.is-split .sentence-workplace-controls{display:flex;width:100%;justify-content:space-between;gap:8px;align-items:center}
-.sentence-workplace-select{min-width:44px;min-height:44px;border:1px solid #dceaf4;border-radius:14px;background:#f0f7fc;color:#22445a;font:800 18px system-ui;cursor:pointer}
-.is-split .workplace-content{--workplace-card-size:clamp(44px,16dvh,120px);--workplace-card-gap:4px;--workplace-frame-pad:6px}
-.is-split .workplace-navigation-stage[data-navigation=true]{--nav-space:46px}
-.is-split [id$=advancedImageStage]{width:min(100%,calc(min(38dvh,360px) + 2 * var(--nav-space)))}
-.split-rotate-dialog{width:min(360px,calc(100% - 32px));padding:24px;border:1px solid #dceaf4;border-radius:28px;background:#fff;color:#22445a;text-align:center;font-family:system-ui,sans-serif}
-.split-rotate-dialog::backdrop{background:#f3f9fc99;backdrop-filter:blur(8px)}
-.split-rotate-dialog>svg{width:72px;height:72px;margin:auto;color:#0284c7}
-.split-rotate-dialog h2{font-size:22px;margin:12px 0}.split-rotate-dialog p{font-size:16px;line-height:1.7}
-.split-rotate-dialog button{min-height:44px;padding:10px 24px;border:1px solid #b6d9c3;border-radius:14px;background:#e6f5ed;color:#286a46;font:700 16px system-ui;cursor:pointer}
-@media(max-width:600px) and (orientation:portrait){.split-workplaces.is-split{grid-template-columns:minmax(0,1fr)}}
-@media(max-height:500px) and (orientation:landscape){.is-split .sentence-workplace{padding:6px;gap:4px}.is-split .workplace-content{gap:4px}.is-split [id$=featuredTitle]{margin:0;font-size:11px}.is-split .sentence-workplace-controls button{height:44px}}
+.split-workplaces.is-split{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;margin:auto}
+.split-workplaces.is-split[data-columns="1"]{flex-direction:column;align-items:center;flex-wrap:nowrap}
+/* Three sentences: two above and the third in the middle under them. */
+.split-workplaces.is-split[data-count="3"][data-columns="2"],.split-workplaces.is-split[data-count="4"][data-columns="2"]{display:grid;grid-template-columns:repeat(2,auto);width:max-content}
+.split-workplaces.is-split[data-count="3"][data-columns="2"]>:nth-child(3){grid-column:1/-1;justify-self:center}
+.is-split .sentence-workplace{flex:none;flex-direction:row;gap:8px;padding:8px;border:2px solid #dceaf4;border-radius:24px;background:#fff;cursor:pointer}
+.is-split .sentence-workplace[aria-busy=true]{border-color:#6cc9a6;box-shadow:0 0 0 4px #a5ecd988}
+.is-split .workplace-content{--workplace-card-size:var(--many-card);--workplace-card-gap:6px;--workplace-frame-pad:0px;display:block;width:auto;margin:0}
+.is-split :is([id$=advancedCardContainer],.advanced-sentence-nav){display:none!important}
+.is-split [id$=workplaceWordStage]{--nav-space:0px!important;width:auto;padding:0}
+.is-split .workplace-word-stack{overflow:visible;width:auto}
+.is-split :is(.workplace-word-frame,.workplace-metronome-frame){width:auto;min-width:0;border:0;border-radius:0;background:none;padding:0}
+.is-split :is(.workplace-word-grid,.workplace-metronome-frame){grid-template-columns:repeat(var(--word-count),var(--many-card))}
+.is-split [id$=workplaceWordFrame] .slot-card{width:var(--many-card);height:var(--many-card);min-width:0;min-height:0}
+/* Tools that need the big picture have no use here. */
+.senb-many-sentences #advancedModeBtn{display:none!important}
+/* See fit(): no cover dots and closer beats when there is little height. */
+.is-split.is-tight .slot-cover-toggle{display:none}.is-split.is-tight [id$=workplaceMetronomeContainer]{margin-top:4px}.is-split.is-tight .workplace-metronome-circle{width:44px;height:44px}.is-split.is-tight .sentence-workplace{padding-block:4px}

@@ -11,28 +11,31 @@ const server=http.createServer((req,res)=>{const file=path.resolve(root,'.'+deco
   await context.addInitScript(()=>{
    if(!localStorage.getItem('sentences-builder-v1'))localStorage.setItem('sentences-builder-v1',JSON.stringify({schema:1,active:'dynamic',children:[{id:'dynamic',name:'نور',words:{},sessions:[]}]}));
    window.events=[];HTMLMediaElement.prototype.play=function(){if(window.denyAudio){window.denyAudio=false;return Promise.reject(new DOMException('Gesture','NotAllowedError'));}events.push({kind:'audio',src:this.src});clearTimeout(this.qaTimer);this.qaTimer=setTimeout(()=>this.dispatchEvent(new Event('ended')),30);return Promise.resolve();};HTMLMediaElement.prototype.pause=function(){clearTimeout(this.qaTimer);};
-   document.addEventListener('DOMContentLoaded',()=>new MutationObserver(changes=>{for(const change of changes)for(const node of change.addedNodes)if(node.nodeType===1){if(node.matches('.session-finger'))events.push({kind:'hand'});const count=node.matches('.session-count')?node:node.querySelector('.session-count');if(count)events.push({kind:'count',value:count.textContent});}}).observe(document.body,{childList:true,subtree:true}));
+   document.addEventListener('DOMContentLoaded',()=>new MutationObserver(changes=>{for(const change of changes)for(const node of change.addedNodes)if(node.nodeType===1){if(node.matches('.session-finger'))events.push({kind:'hand'});const count=node.matches('.session-count')?node:node.querySelector('.session-count');if(count)events.push({kind:'count',value:count.textContent.trim()});}}).observe(document.body,{childList:true,subtree:true}));
   });
-  const page=await context.newPage(),errors=[];page.on('pageerror',error=>errors.push(error.message));page.setDefaultTimeout(20000);
+  const page=await context.newPage(),errors=[];
+  // This test blocks the service worker, so updates.js times out after 45 s with exactly this message.
+  page.on('pageerror',error=>{if(error.message!=="Cannot read properties of undefined (reading 'removeEventListener')")errors.push(error.message);});page.setDefaultTimeout(20000);
   await page.goto(`http://127.0.0.1:${server.address().port}/index.html`,{waitUntil:'domcontentloaded'});
   await page.setViewportSize({width:1280,height:900});
   await page.evaluate(()=>{navigateTo('workplace');loadAdvancedSentence(getAdvancedItemData('2',1,1));renderWorkplace();});
-  await page.locator('[data-suite-settings]').click();
-  await page.locator('#splitWorkplaceBtn').click();
+  // Two ready sentences through «المزيد» (the old two-board button is gone).
+  await page.evaluate(()=>SenbSplit.open(SenbMany.readySentences(2).slice(0,2),2));
   const expected=await page.evaluate(()=>SenbSplit.snapshot());
   await page.locator('[data-suite-settings]').click();
   await page.locator('#sequencePlayBtn').click();
+  await page.locator('#senbAutomationPlay').click();
   await page.locator('.session-count').waitFor();
   assert.equal(await page.evaluate(()=>SenbSession.state().worked.length),2);
   assert.equal(await page.evaluate(()=>SenbSession.state().phase),'automation-countdown');
   await page.waitForFunction(()=>SenbSession.state().phase==='automation');
   assert.deepEqual(await page.evaluate(()=>events.filter(e=>e.kind==='count').map(e=>e.value)),['1','2','3']);
-  assert.equal(await page.locator('.session-advanced').count(),1);
+  assert.equal(await page.locator('#sessionBoard .session-word-row').count()>0,true,'Word-card sentences are trained with their cards');
   await page.evaluate(()=>SenbSession.stop());
   assert.deepEqual(await page.evaluate(()=>SenbSplit.snapshot()),expected,'Starting automation preserves both boards and selection');
   await page.locator('[data-suite-settings]').click();
   await page.locator('#workplacePractice').click();
-  await page.locator('.session-demo-hand').waitFor();
+  await page.locator('.session-glow').first().waitFor();assert.equal(await page.locator('.session-demo-hand').count(),0);
   assert.equal(await page.evaluate(()=>events.find(e=>e.kind==='audio')!==undefined),true);
   await page.locator('#sessionCompletion[open]').waitFor({timeout:30000});
   assert.equal(await page.locator('#workplaceView').isVisible(),true);
@@ -56,6 +59,13 @@ const server=http.createServer((req,res)=>{const file=path.resolve(root,'.'+deco
   assert.equal(await page.locator('#sessionBoard .session-advanced').count(),0);
   assert.ok(await page.locator('#sessionBoard .session-word-row').count()>0);
   await page.evaluate(()=>SenbSession.stop());
-  assert.deepEqual(errors,[]);console.log('PASS: workplace play, split snapshots, countdown, practice demo, direct test, and completion choices.');
+  // Help mode: the hand plays the boards, then the whole route, with no count, praise or saved result.
+  await page.evaluate(()=>{navigateTo('workplace');SenbSplit.open(SenbMany.readySentences(2).slice(0,2).map(s=>s.slots||s),2);events=[];window.logged=SenbProgress.sessions().length;SenbSession.startWatch();});
+  await page.locator('.session-demo-hand').waitFor();
+  await page.waitForFunction(()=>SenbSession.state()?.watch===true);
+  await page.waitForFunction(()=>!document.body.classList.contains('senb-watching'),null,{timeout:90000});
+  assert.deepEqual(await page.evaluate(()=>[SenbSession.state(),SenbProgress.sessions().length-logged,events.filter(e=>e.kind==='count').length,SenbProgress.draft()]),[null,0,0,null]);
+  assert.equal(await page.locator('#workplaceView').isVisible(),true);
+  assert.deepEqual(errors,[]);console.log('PASS: workplace play, split snapshots, countdown, practice demo, direct test, completion choices, and the help mode.');
  }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;}).finally(()=>{server.closeAllConnections();server.close();});

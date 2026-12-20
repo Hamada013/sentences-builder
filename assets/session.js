@@ -3,10 +3,11 @@
     'use strict';
     const P = window.SenbProgress, M = window.SenbSessionModel;
     const $ = selector => document.querySelector(selector);
-    let run = null, token = 0, audioBusy = false;
+    let run = null, token = 0, audioBusy = false, watchIntro = false;
     const delays = new Map();
     const icons = {
         more: '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM17 14v6M14 17h6"/>',
+        hand: '<path d="M9 12V4.5a1.75 1.75 0 0 1 3.5 0V11m0-1.5a1.7 1.7 0 0 1 3.4 0V12m0-1a1.6 1.6 0 0 1 3.2 0v4.5A6 6 0 0 1 13 21.5c-2.4 0-3.8-1-5-2.8L4.700 14a1.700 1.700 0 0 1 2.700-2L9 13.8"/>',
         play: '<path d="m8 5 11 7-11 7z"/>', pause: '<path d="M8 5v14M16 5v14"/>',
         repeat: '<path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/>',
         route: '<circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 18h6a4 4 0 0 0 0-8h-2a4 4 0 0 1 0-8h6"/>',
@@ -36,11 +37,13 @@
     function wait(ms, ticket = token) { return new Promise(resolve => { const timer = setTimeout(() => { delays.delete(timer); resolve(ticket === token); },ms); delays.set(timer,resolve); }); }
     function cancel() {
         token++; for (const [timer,resolve] of delays) { clearTimeout(timer); resolve(false); } delays.clear();
-        stopAllPlayback(); audioBusy = false; curtain.hidden = true; completion.close();
+        stopAllPlayback(); window.VocPrompts?.stop(); audioBusy = false; curtain.hidden = true; completion.close(); SenbFun.endParty();
+        document.querySelectorAll('.fun-flying-dot').forEach(el=>el.remove());
         document.querySelectorAll('.session-demo-hand,.session-drag-copy').forEach(el=>el.remove());
         document.querySelectorAll('.session-beat.lit,.session-glow,.expression-card-playing').forEach(el=>el.classList.remove('lit','session-glow','expression-card-playing'));
     }
     function save() {
+        if (run?.watch) return; // Watching is not the child's work: nothing is saved or scored.
         if (run) {
             const records=rows=>rows.map(row=>({...row,label:row.title}));
             window.SessionHomework?.capture({id:`${run.id}:dynamic:${run.currentStartedAt||run.current?.key}`,activity:'اختبار الفهم في مساحة العمل',kind:'assessment',records:records(run.dynamicRecords||[])});
@@ -54,6 +57,9 @@
     function setProgress(value,max) { $('#senbSessionProgress').max = Math.max(1,max); $('#senbSessionProgress').value = value; }
     const originalNavigate = navigateTo;
     navigateTo = function(name) {
+        // Leaving the help mode ends it; there is nothing of the child's to keep.
+        if (watchIntro && name !== 'workplace' && name !== 'session') { cancel(); endWatch(); }
+        if (run?.watch && name !== 'session') { cancel(); run = null; endWatch(); }
         if (state.currentView === 'session' && name !== 'session' && run && !['finished','paused','selecting'].includes(run.phase)) pause();
         view.hidden = name !== 'session'; document.body.classList.toggle('senb-session-active',name === 'session');
         originalNavigate(name);
@@ -119,9 +125,18 @@
         if(run.mode==='practice')return finishStandalone();
         run.phase='countdown';save();void countdown();
     }
+    // A silent 1-2-3 (2026-12-20).
+    async function countIn(ticket) {
+        const chosen=SenbFun.countStyle();
+        for(const value of [1,2,3]){
+            curtain.innerHTML=SenbFun.countHTML(value,chosen);curtain.hidden=false;
+            if(!await wait(800,ticket))return false;
+        }
+        return true;
+    }
     async function countdown() {
         const ticket=token; $('#sessionReplay').hidden=true;
-        for (const value of [1,2,3]) { curtain.innerHTML=`<span class="session-count" data-count="${value}">${value}</span>`;curtain.hidden=false;if(!await wait(700,ticket))return; }
+        if(!await countIn(ticket))return;
         const words=run.targets.map((target,index)=>target.entity==='word'?index:null).filter(index=>index!==null);
         const shift=words.length>1?1+Math.floor(Math.random()*(words.length-1)):0;
         run.targetDisplayOrder=run.targets.map((target,index)=>target.entity==='word'?words[(words.indexOf(index)+shift)%words.length]:index);
@@ -155,8 +170,10 @@
     }
     async function flash(correct,ticket=token) {
         $('#sessionReplay').disabled=true;
-        curtain.innerHTML=`<span class="session-answer ${correct?'yes':'no'}">${svg(correct?'check':'close')}</span>`;curtain.hidden=false;
-        const completed=await wait(700,ticket);if(ticket===token){curtain.hidden=true;$('#sessionReplay').disabled=false;}return completed;
+        // Praise (or "again") is heard to the end before anything else moves.
+        curtain.innerHTML=SenbFun.answerHTML(correct,svg('check'),svg('repeat'));curtain.hidden=false;
+        await Promise.all([SenbFun.heard(correct?'praise':'retry'),wait(correct?1300:900,ticket)]);
+        const completed=ticket===token;if(completed){curtain.hidden=true;$('#sessionReplay').disabled=false;}return completed;
     }
     async function answerTarget(index) {
         if(run.phase!=='dynamic-test'||!run.answerReady||audioBusy)return;
@@ -177,6 +194,7 @@
         }else {save();render();}
     }
     function log(source,kind,records,partial=false) {
+        if(run.watch)return;
         const id=`${run.id}-${source}-${run.logIndex++}`;
         const ended=new Date().toISOString();
         P.logSession({id,date:ended,started:run.stageStartedAt||run.startedAt||ended,durationMs:Math.max(0,Date.parse(ended)-Date.parse(run.stageStartedAt||run.startedAt||ended)),source,kind,partial,records});run.sessionIds.push(id);
@@ -200,7 +218,7 @@
         const split=window.SenbSplit;
         if(!split?.enabled())return [getWorkplaceSentence()].filter(s=>s?.slots?.length);
         const selected=split.snapshot().active, sentences=[];
-        try { for(const index of [0,1]){split.activate(index);const s=getWorkplaceSentence();if(s?.slots?.length)sentences.push(s);} }
+        try { for(let index=0;index<split.count();index++){split.activate(index);const s=getWorkplaceSentence();if(s?.slots?.length)sentences.push(s);} }
         finally {split.activate(selected);}
         return sentences;
     }
@@ -263,7 +281,7 @@
     }
     async function automationCountdown() {
         const ticket=token;
-        for(const value of [1,2,3]){curtain.innerHTML=`<span class="session-count" data-count="${value}">${value}</span>`;curtain.hidden=false;if(!await wait(800,ticket))return;}
+        if(!await countIn(ticket))return;
         curtain.hidden=true;window.pickGlowColour?.();run.phase='automation';save();render();
     }
     function renderAnother() {
@@ -294,59 +312,48 @@
     }
     async function trialCountdown(ticket) {
         run.trialPhase='countdown';save();$('#sessionReplay').hidden=true;
-        for(const value of [1,2,3]){curtain.innerHTML=`<span class="session-count" data-count="${value}">${value}</span>`;curtain.hidden=false;if(!await wait(700,ticket))return false;}
+        // One count when a stage begins; the next sentences follow without it.
+        if(run.stagePosition===0&&!await countIn(ticket))return false;
         curtain.hidden=true;run.trialPhase='test';save();return true;
     }
-    async function demonstrateChoice(source,destination,ticket) {
-        const finger=document.createElement('span');finger.className='session-finger session-demo-hand';finger.setAttribute('aria-hidden','true');
+    // The hand belongs to the help mode only (2026-12-20). It presses one thing on the screen.
+    async function tap(target,ticket) {
+        if(!target)return true;
+        const box=target.getBoundingClientRect(),finger=document.createElement('span');finger.className='session-demo-hand watch-hand';finger.setAttribute('aria-hidden','true');
+        finger.style.left=`${box.left+box.width/2}px`;finger.style.top=`${box.top+box.height*.55}px`;
         finger.innerHTML='<svg viewBox="0 0 60 70"><path d="M22 39V9c0-8 10-8 10 0v21c4-8 11-3 11 2 5-5 12-1 12 5v14c0 11-9 17-20 17-7 0-11-4-15-10L8 41c-5-8 3-13 9-6l5 4Z" fill="white" stroke="#64748b" stroke-width="2"/></svg>';
-        source.append(finger);source.classList.add('session-glow');
-        if(!await wait(650,ticket))return false;
+        document.body.append(finger);
+        const pressed=await wait(900,ticket);finger.remove();return pressed;
+    }
+    async function demonstrateChoice(source,destination,ticket) {
+        source.classList.add('session-glow');
+        if(!run.watch){const shown=await wait(900,ticket);source.classList.remove('session-glow');return shown;}
+        if(!await tap(source,ticket))return false;
         if(destination){
             const from=source.getBoundingClientRect(),to=destination.getBoundingClientRect();
-            const copy=source.cloneNode(true);copy.setAttribute('aria-hidden','true');copy.tabIndex=-1;copy.removeAttribute('data-missing-choice');copy.className='senb-session-card session-drag-copy';copy.style.cssText=`left:${from.left}px;top:${from.top}px;width:${from.width}px;height:${from.height}px`;document.body.append(copy);finger.remove();
+            const copy=source.cloneNode(true);copy.setAttribute('aria-hidden','true');copy.tabIndex=-1;copy.removeAttribute('data-missing-choice');copy.className='senb-session-card session-drag-copy';copy.style.cssText=`left:${from.left}px;top:${from.top}px;width:${from.width}px;height:${from.height}px`;document.body.append(copy);
             if(!await wait(30,ticket))return false;
             copy.style.transform=`translate(${to.left+to.width/2-from.left-from.width/2}px,${to.top+to.height/2-from.top-from.height/2}px)`;
             if(!await wait(850,ticket))return false;
             destination.replaceChildren(image(source.querySelector('img').src,'البطاقة الناقصة'));destination.classList.add('session-glow');copy.remove();
-            if(!await wait(650,ticket))return false;
-            destination.textContent='؟';destination.classList.remove('session-glow');
-        }else if(!await wait(450,ticket))return false;
-        finger.remove();source.classList.remove('session-glow');return true;
+        }else markPracticed(source);
+        if(!await wait(900,ticket))return false;
+        source.classList.remove('session-glow');return true;
     }
     async function choiceFlow(kind) {
         if(audioBusy)return;
         const ticket=token,s=sentence();audioBusy=true;status('');run.answerReady=false;lockTrial(true);$('#sessionReplay').disabled=true;
+        if(!run.watch&&run.trialPhase!=='test'&&!await trialCountdown(ticket))return;
         const played=await segments(kind==='missing'?slotSegments(s,run.missing.index):wholeSegments(s),ticket);
         if(ticket!==token)return;
-        if(!played){audioBusy=false;$('#sessionReplay').disabled=false;return;}
-        if(run.trialPhase!=='test'){
+        if(!played){audioBusy=false;$('#sessionReplay').hidden=false;$('#sessionReplay').disabled=false;return;}
+        if(run.watch){
             const index=kind==='missing'?run.missing.choices.findIndex(slot=>M.wordKey(slot)===run.missing.wanted):run.currentChoices.findIndex(option=>M.sentenceKey(option)===M.sentenceKey(s));
             const source=$(`[data-${kind==='missing'?'missing':'sentence'}-choice="${index}"]`);
             if(!await demonstrateChoice(source,kind==='missing'?$('.session-gap'):null,ticket))return;
-            moveDemonstratedChoice(kind,index);
-            if(!await trialCountdown(ticket))return;
-            // Replay the prompt without the demonstration for the child's own turn.
-            if(!await segments(kind==='missing'?slotSegments(s,run.missing.index):wholeSegments(s),ticket)){
-                if(ticket===token){audioBusy=false;$('#sessionReplay').hidden=false;$('#sessionReplay').disabled=false;}return;
-            }
+            run.missing=null;nextTrial();return;
         }
-        if(ticket!==token)return;
         audioBusy=false;run.answerReady=true;$('#sessionReplay').hidden=false;$('#sessionReplay').disabled=false;lockTrial(false);status('');
-    }
-    function moveDemonstratedChoice(kind, targetIndex) {
-        const missing=kind==='missing',before=missing?run.missing.choices:run.currentChoices;
-        const after=M.shuffleAfterDemo(before,targetIndex),container=$(missing?'.session-missing-options':'#sessionBoard');
-        const nodes=[...container.querySelectorAll(missing?'[data-missing-choice]':'[data-sentence-choice]')];
-        after.forEach((option,index)=>{
-            const node=nodes[before.indexOf(option)];
-            node.dataset[missing?'missingChoice':'sentenceChoice']=index;
-            node.setAttribute('aria-label',`${missing?'البطاقة':'الخيار'} ${index+1}`);
-            if(missing)enableMissingDrag(node,index);else node.onclick=()=>void answerSentence(index);
-            container.append(node);
-        });
-        if(missing)run.missing.choices=after;else run.currentChoices=after;
-        save();
     }
     async function expressionModel(s,presentation,index) {
         if(audioBusy||run.expressionBusy)return;
@@ -369,6 +376,16 @@
                 if(!await wait(500,ticket))return;circle.classList.remove('lit');
             }
         }
+        if(run.watch){
+            // The hand presses every circle; each one flies to its card and the word is said.
+            for(const [i,mark] of [...$('#sessionBoard').querySelectorAll('.session-word-mark')].entries()){
+                if(!await tap(mark,ticket))return;
+                mark.mark();if(!await wait(700,ticket))return;
+                if(!await segments(slotSegments(s,i),ticket)){if(ticket===token){audioBusy=false;$('#sessionReplay').disabled=false;}return;}
+            }
+            if(await wait(900,ticket))nextTrial();
+            return;
+        }
         if(run.trialPhase!=='test'&&!await trialCountdown(ticket))return;
         if(ticket!==token)return;
         audioBusy=false;$('#sessionReplay').hidden=false;$('#sessionReplay').disabled=false;lockTrial(false);
@@ -386,7 +403,7 @@
             if(!(run.failedSentences||[]).includes(currentStage.indices[run.stagePosition])){nextTrial();return;}
             showSentence(s,s.presentation==='advanced'&&s.imgPath?'advanced':'slots',$('#sessionBoard'));status('نعيد الجملة');void reviewSentence();
         }
-        else if(currentStage.id==='choose'){showGamesBox();}
+        else if(currentStage.id==='choose'){if(run.watch)advanceStage();else showGamesBox();}
         else if(currentStage.id==='missing'){run.trialPhase ||= 'guide';renderMissing(s);void choiceFlow('missing');}
         else if(currentStage.domain==='receptive'){run.trialPhase ||= 'guide';renderComprehension(s,currentStage);}
         else {run.trialPhase ||= 'guide';renderExpression(s,currentStage);if(run.trialPhase!=='test')void expressionModel(s,currentStage.presentation);}
@@ -419,10 +436,14 @@
         if(audioBusy)return;const ticket=token,s=sentence();audioBusy=true;$('#sessionReplay').disabled=true;
         // Repetition plays only the whole (++) sentence, not its separate word cards.
         const list=wholeSegments(s);
+        if(run.watch&&!await tap($('#sessionBoard').firstElementChild,ticket))return;
         if(!await segments(list,ticket)){if(ticket===token){audioBusy=false;$('#sessionReplay').disabled=false;}return;}
         if(!await wait(350,ticket))return;audioBusy=false;run.repeatIndex++;
         if(run.repeatIndex>=(stage().repeats||5)){run.repeatIndex=0;log('repetition','practice',[]);run.stagePosition++;}
-        save();if(run.stagePosition===stage().indices.length)advanceStage();else render();
+        save();if(run.stagePosition===stage().indices.length)advanceStage();
+        // The same sentence again: keep its picture on the screen instead of drawing it anew (it used to blink).
+        else if(run.repeatIndex){const repeats=stage().repeats||5;setProgress(run.stagePosition*repeats+run.repeatIndex,stage().indices.length*repeats);status(`${run.repeatIndex+1} / ${repeats}`);void repetition();}
+        else render();
     }
     function renderMissing(s) {
         run.missing ||= makeMissing(s);const missing=run.missing;
@@ -462,8 +483,8 @@
     async function answerMissing(index) {
         if(audioBusy||!run.answerReady||run.trialPhase!=='test')return;run.answerReady=false;audioBusy=true;lockTrial(true);const ticket=token,correct=M.wordKey(run.missing.choices[index])===run.missing.wanted;
         if(!await flash(correct,ticket))return;audioBusy=false;
-        if(!correct){void window.VocPrompts?.retry();void choiceFlow('missing');return;}
-        void window.VocPrompts?.praise();log('missing','practice',[]);run.missing=null;nextTrial();
+        if(!correct){void choiceFlow('missing');return;}
+        log('missing','practice',[]);run.missing=null;nextTrial();
     }
     function choicesFor(s,presentation) {
         let pool=run.worked.filter(other=>other.key!==s.key);
@@ -509,8 +530,7 @@
         const ticket=token,s=sentence(),correct=M.sentenceKey(run.currentChoices[index])===M.sentenceKey(s);
         if(!correct){window.SessionHomework?.record({activity:'اختبار فهم الجمل',label:s.title,entity:'sentence',needsHelp:true});
             const sentenceIndex=stage().indices[run.stagePosition];if(!run.trialWrong&&!(run.failedSentences ||= []).includes(sentenceIndex))run.failedSentences.push(sentenceIndex);
-            run.trialWrong=true;save();void window.VocPrompts?.retry();if(await flash(false,ticket))void promptSentence();return;}
-        void window.VocPrompts?.praise();
+            run.trialWrong=true;save();if(await flash(false,ticket))void promptSentence();return;}
         const currentStage=stage();run.stageRecords.push(M.record(s,'receptive',currentStage.presentation,!run.trialWrong));run.pendingTransition='trial';save();
         if(await flash(true,ticket))nextTrial();
     }
@@ -518,16 +538,23 @@
         $('#sessionReplay').hidden=false;
         if(currentStage.presentation==='slots')expressionFrame(s,$('#sessionBoard'));else {showSentence(s,currentStage.presentation,$('#sessionBoard'));const scene=$('.session-advanced');if(scene){scene.disabled=false;scene.onclick=()=>{if(run.trialPhase==='test')void expressionModel(s,'advanced');};}}
         run.marks ||= s.slots.map(()=>false);
-        const marks=document.createElement('div');marks.className='session-expression-marks';
-        run.marks.forEach((marked,i)=>{const el=document.createElement('button');el.type='button';el.className='session-word-mark session-beat';el.setAttribute('aria-label',`قال الكلمة ${i+1}`);el.setAttribute('aria-pressed',String(marked));el.style.setProperty('--mark-color',getSlotColorConfig(i,s.slots.length));el.disabled=run.trialPhase!=='test';el.onclick=()=>{if(audioBusy||run.trialPhase!=='test')return;run.marks[i]=!run.marks[i];el.setAttribute('aria-pressed',String(run.marks[i]));save();};marks.append(el);});$('#sessionBoard').append(marks);
+        // 2026-12-19: a pressed circle flies to its word card. The picture test has no cards, so the circle opens one.
+        const picture=currentStage.presentation==='advanced'&&Boolean(s.imgPath),frameCards=picture?[]:[...$('#sessionBoard').querySelectorAll('.session-word-row .senb-session-card')];
+        const marks=document.createElement('div');marks.className=`session-expression-marks${picture?' has-cards':''}`;marks.style.setProperty('--words',s.slots.length);
+        if(picture)$('#sessionBoard').classList.add('picture-expression');
+        const showWord=(i,moved)=>{const target=picture?marks.children[i].firstChild:frameCards[i];if(!target)return;target.classList.toggle('is-said',run.marks[i]);target.classList.toggle('fun-land',moved&&run.marks[i]);target.style.setProperty('--said',getSlotColorConfig(i,s.slots.length));};
+        run.marks.forEach((marked,i)=>{const el=document.createElement('button');el.type='button';el.className='session-word-mark session-beat';el.setAttribute('aria-label',`قال الكلمة ${i+1}`);el.setAttribute('aria-pressed',String(marked));el.style.setProperty('--mark-color',getSlotColorConfig(i,s.slots.length));el.disabled=run.trialPhase!=='test';el.onclick=()=>{if(!audioBusy&&run.trialPhase==='test')el.mark();};el.mark=()=>{run.marks[i]=!run.marks[i];el.setAttribute('aria-pressed',String(run.marks[i]));save();const current=run.marks;
+                if(run.marks[i])SenbFun.fly(el,picture?marks.children[i].firstChild:frameCards[i],getSlotColorConfig(i,s.slots.length),()=>{if(run?.marks===current&&current[i])showWord(i,true);});else showWord(i,false);};
+            if(picture){const column=document.createElement('div'),word=document.createElement('span');column.className='session-mark-column';word.className='session-built-word';word.append(image(SENBActivities.imagePath(s.slots[i]),s.slotContexts?.[i]?.title||SENBActivities.slotTitle(s,s.slots[i],i)));column.append(word,el);marks.append(column);}else marks.append(el);});$('#sessionBoard').append(marks);
+        run.marks.forEach((said,i)=>{if(said)showWord(i,false);});
         $('#sessionActions').innerHTML=button('sessionExpressionNext','next','سجّل الاستجابة وتابع');
-        $('#sessionExpressionNext').disabled=run.trialPhase!=='test';
+        $('#sessionExpressionNext').disabled=run.trialPhase!=='test';$('#sessionExpressionNext').hidden=Boolean(run.watch);
         $('#sessionExpressionNext').onclick=async()=>{
             if(run.expressionBusy||audioBusy||run.trialPhase!=='test')return;run.expressionBusy=true;$('#sessionExpressionNext').disabled=true;const ticket=token;
             const marks=[...run.marks];run.stageRecords.push(M.record(s,'expressive',currentStage.presentation,marks.filter(Boolean).length,marks.length));
             s.slots.forEach((slot,i)=>run.stageRecords.push({key:M.wordKey(SENBActivities.normalizeSlot(slot)),title:s.slotContexts?.[i]?.title||SENBActivities.slotTitle(s,slot,i),entity:'word',domain:'expressive',presentation:currentStage.presentation,correct:Number(marks[i]),total:1}));
             run.pendingTransition='trial';save();
-            if(await wait(250,ticket)){run.expressionBusy=false;nextTrial();}
+            if(marks.some(Boolean)?await flash(true,ticket):await wait(250,ticket)){run.expressionBusy=false;nextTrial();}
         };
     }
     function nextTrial() {
@@ -539,14 +566,23 @@
         run.stageIndex++;run.trialPhase=null;run.answerReady=false;run.stagePosition=0;run.repeatIndex=0;run.stageRecords=[];run.missing=null;run.currentChoices=null;run.marks=null;run.trialWrong=false;run.stageStartedAt=new Date().toISOString();save();render();
     }
     function complete() {
+        if(run.watch){run.phase='finished';cancel();run=null;endWatch();navigateTo('workplace');return;}
         window.SuiteMirror?.close();cancel();run.phase='finished';save();P.saveDraft(null);updateResume();
+        // Saved before the party, so leaving early never loses the family lesson.
+        if(!run.road)window.SenbSessionReports?.prepareLesson?.({sentences:run.worked,sessionIds:run.sessionIds});
+        void finale();
+    }
+    async function finale() {
+        // A small party with «خلصنا! برافو عليك», heard to the end, before the next window.
+        const ticket=token;$('#sessionBoard').replaceChildren();$('#sessionActions').replaceChildren();
+        const party=SenbFun.celebrate('done-1',true);
         if(run.road){
             // The road-map day is done: keep which sentences were missed in the tests, then back to the map.
             const map=P.roadmap(),day=map.list.find(entry=>entry.id===run.road.id);
             if(day){const wrong=new Set((run.assessed||[]).filter(r=>!r.correct).map(r=>r.key.replace(/^s:/,'')));day.done=new Date().toISOString();day.wrong=day.keys.filter(key=>wrong.has(key));if(day.type!=='review'&&day.station)map.plays[day.station]=(map.plays[day.station]||0)+1;P.saveRoadmap(map);}
-            location.href='roadmap.html';return;
+            await party;if(ticket===token)location.href='roadmap.html';return;
         }
-        window.SenbSessionReports?.prepareLesson?.({sentences:run.worked,sessionIds:run.sessionIds});
+        await party;if(ticket!==token||!run)return;
         navigateTo('workplace');completion.showModal();
     }
     function renderFinished() {
@@ -568,6 +604,7 @@
     }
     function stop() {
         if(!run)return;
+        if(run.watch){run.phase='finished';cancel();run=null;endWatch();navigateTo('workplace');return;}
         const effectivePhase=run.phase==='paused'?run.resumePhase:run.phase;
         const records=effectivePhase==='automation'&&stage()?.kind==='assessment'?run.stageRecords:effectivePhase==='dynamic-test'?run.dynamicRecords:[];
         if(records?.length)log('interrupted','assessment',records,true);
@@ -588,7 +625,28 @@
     window.addEventListener('senb-profile-memorychange',()=>{cancel();run=null;state.basicLearnedFilter=null;state.advancedLearnedFilter=null;document.querySelectorAll('.picker-learned-button').forEach(button=>button.setAttribute('aria-pressed','false'));initializeWorkplace();renderWorkplace();updateResume();navigateTo('home');});
     document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});window.addEventListener('pagehide',pause);window.addEventListener('senb-profile-open',pause);window.addEventListener('senb-profile-beforechange',()=>{pause();cancel();automationPrompt.close();if(automationSelection)closeAdvancedModal();automationSelection=null;});
     document.addEventListener('keydown',event=>{if(state.currentView==='session'&&event.key==='Escape'&&!document.querySelector('dialog[open]')){event.preventDefault();pause();}});
-    window.SenbSession={start,startAutomation,pause,stop,state:()=>run,resume:()=>resume.click()};
+    // ---- Help mode (2026-12-20): the hand shows everything by itself, from the sentences on the workplace to the end of
+    // the automatic route. No counting, praise, questions or scores; the children only watch. ----
+    const watchButton=document.createElement('button');watchButton.type='button';watchButton.id='workplaceWatch';watchButton.className='senb-session-icon';watchButton.title='المساعدة: اليد تعرض كل شيء وحدها';watchButton.setAttribute('aria-label',watchButton.title);watchButton.dataset.short='مساعدة';watchButton.setAttribute('aria-pressed','false');watchButton.innerHTML=svg('hand');$('#workplaceHeaderToolbar').append(watchButton);
+    function endWatch(){watchIntro=false;document.body.classList.remove('senb-watching');watchButton.setAttribute('aria-pressed','false');}
+    async function startWatch(){
+        if(watchIntro){cancel();endWatch();return;}
+        const sentences=workplaceSentences();if(!sentences.length){showAudioStatus('أضف بطاقات للجملة أولاً.');return;}
+        cancel();window.AppNavigation?.closeSettings();SenbFun.dismiss();window.pickGlowColour?.();
+        watchIntro=true;document.body.classList.add('senb-watching');watchButton.setAttribute('aria-pressed','true');
+        const ticket=token,split=window.SenbSplit;
+        for(let index=0;index<split.count();index++){
+            split.activate(index);if(!getWorkplaceSentence()?.slots?.length)continue;
+            if(!await tap(workplaceElement(state.isAdvancedMode&&state.featuredAdvancedCard?'featuredCard':'workplaceWordFrame'),ticket))return;
+            if(!await playSentenceSequence()||ticket!==token){if(ticket===token){cancel();endWatch();}return;}
+            if(!await wait(500,ticket))return;
+        }
+        watchIntro=false;
+        run={id:`senb-watch-${Date.now()}`,watch:true,startedAt:new Date().toISOString(),worked:sentences,sessionIds:[],logIndex:0,phase:'automation',stageIndex:0,stagePosition:0,repeatIndex:0,stageRecords:[],trialWrong:false,stageStartedAt:new Date().toISOString(),games:['missing','expressive']};
+        enter();render();
+    }
+    watchButton.onclick=()=>void startWatch();
+    window.SenbSession={start,startAutomation,startWatch,pause,stop,state:()=>run,resume:()=>resume.click()};
     // ---- Road-map day (2026-12-01): roadmap.html opens index.html?road=1; one tap (sound needs it), then the route. ----
     function sentencesFromKeys(keys){
         const saved=workplaceBoardSnapshot(),out=[];

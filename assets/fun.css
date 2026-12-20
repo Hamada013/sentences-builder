@@ -1,0 +1,71 @@
+/* Kid-friendly moments; pairs with fun.js. Everything has a calm version for reduced motion. */
+.fun-svg{display:block;width:100%;height:100%;overflow:visible}
+/* Count-in: friends with a number board, or a traffic light. */
+.session-count.fun-count{position:relative;display:block;width:min(52vmin,330px);height:min(52vmin,330px);font:900 min(17vmin,104px)/1 Tajawal,system-ui,sans-serif;color:#22445a;animation:fun-hop .6s cubic-bezier(.2,.9,.3,1.3) both}
+.fun-count b>svg{display:block;width:78%;height:78%}.fun-read{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.fun-count b{position:absolute;left:50%;transform:translateX(-50%);display:grid;place-items:center}
+.fun-count-animals b{bottom:-4%;width:46%;height:38%;border-radius:22%;background:#fff;border:min(1vmin,6px) solid #4a3528;color:#0c82b8}
+.fun-count-animals[data-count="2"] b{color:#c77700}.fun-count-animals[data-count="3"] b{color:#8a4fc7}
+.fun-count-light{width:min(64vmin,400px)!important;height:min(64vmin,400px)!important}
+.fun-count-light b{width:27%;height:27%;border-radius:50%;color:#fff;font-size:min(13vmin,80px);translate:0 -50%}
+.fun-count-light[data-count="1"] b{top:19.2%;background:#e5484d;box-shadow:0 0 5vmin #e5484d}
+.fun-count-light[data-count="2"] b{top:50%;background:#f5b22e;color:#4a3528;box-shadow:0 0 5vmin #f5b22e}
+.fun-count-light[data-count="3"] b{top:80.8%;background:#2fa35a;box-shadow:0 0 5vmin #2fa35a}
+/* Right and "again" answers. */
+.session-answer.fun-answer{position:relative;display:block;width:min(46vmin,290px);height:min(46vmin,290px);border-radius:0;background:none;box-shadow:none;animation:fun-hop .55s cubic-bezier(.2,.9,.3,1.3) both}
+.fun-answer.yes>.fun-svg{animation:fun-dance .6s .5s ease-in-out infinite alternate;transform-origin:50% 100%}
+.fun-answer.no>.fun-svg{animation:fun-tilt .5s .4s ease-in-out 2 alternate;transform-origin:50% 90%}
+.session-answer.fun-answer em{position:absolute;right:-6%;bottom:-4%;display:grid;place-items:center;width:36%;height:36%;border-radius:50%;background:#17a06b;color:#fff;border:5px solid #fff;box-shadow:0 8px 24px #22445a33}
+.session-answer.fun-answer.no em{background:#f0a527;color:#4a3528}
+.session-answer.fun-answer em svg{width:62%;height:62%}
+.fun-burst{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}
+.senb-session-curtain>.fun-burst{position:fixed}
+.fun-bit{position:absolute;width:11vmin;height:11vmin;margin:-5.5vmin;animation:fun-burst 1.15s var(--wait,0ms) cubic-bezier(.15,.7,.3,1) both}
+.fun-burst.is-small .fun-bit{width:24px;height:24px;margin:-12px;--far:70px!important;animation-duration:.7s}
+.fun-party{position:fixed;inset:0;z-index:940;display:grid;place-items:center;background:#f8fafc99;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.fun-party .fun-answer{display:flex;align-items:flex-end;justify-content:center;width:min(44vmin,260px);height:min(44vmin,260px)}
+.fun-party .fun-answer .fun-svg{animation:fun-dance .45s ease-in-out infinite alternate;transform-origin:50% 100%}
+.fun-party.is-big .fun-answer{width:min(92vw,680px);height:min(32vw,230px)}.fun-party.is-big .fun-svg:nth-child(2){animation-delay:-.25s}
+.fun-party.is-big .fun-bit{animation-duration:2s;--far:46vmin!important}
+/* Visitors. */
+.fun-guest{position:fixed;z-index:80;width:clamp(76px,13vmin,124px);height:clamp(76px,13vmin,124px);padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.fun-guest>span:first-child{display:block;width:100%;height:100%;animation:fun-idle 1.1s ease-in-out infinite alternate;transform-origin:50% 100%}
+.fun-guest.on-left{left:max(6px,env(safe-area-inset-left))}.fun-guest.on-right{right:max(6px,env(safe-area-inset-right))}
+.fun-guest.at-bottom{bottom:env(safe-area-inset-bottom,0);animation:fun-up .6s cubic-bezier(.2,.9,.3,1.3) both}
+.fun-guest.at-top{top:var(--guest-top,74px);animation:fun-from-side .8s cubic-bezier(.2,.8,.3,1) both}
+.fun-guest.at-top.on-left{--from:-150%}.fun-guest.at-top.on-right{--from:150%}
+.fun-guest.at-float{bottom:0;animation:fun-float 10s linear both}
+.app-home-shell .fun-guest.at-bottom{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.fun-guest.at-float:is([class*=" go-"]){animation-play-state:paused}
+.fun-guest.go-jump>span:first-child{animation:fun-jump .85s ease-in both}
+.fun-guest.go-run>span:first-child{animation:fun-run .8s ease-in both}
+.fun-guest.on-left>span{--out:-1}.fun-guest.on-right>span{--out:1}
+.fun-guest.go-fly>span:first-child{animation:fun-fly .85s ease-in both}
+.fun-guest.go-spin>span:first-child{animation:fun-spin .8s ease-in both;transform-origin:50% 50%}
+.fun-guest.go-pop>span:first-child{animation:fun-pop .22s ease-out both;transform-origin:50% 50%}
+.fun-guest.go-rain>span:first-child{animation:fun-fade .85s ease-in both}
+.fun-guest.go-away>span:first-child{animation:fun-fade .7s ease-in both}
+.fun-drops{opacity:.35}.go-rain .fun-drops{opacity:1;animation:fun-drops .28s linear 3}
+/* Flying circle and the word cards it opens. */
+.fun-flying-dot{position:fixed;z-index:960;border-radius:50%;pointer-events:none;box-shadow:0 6px 18px #22445a44}
+.fun-land{animation:fun-land .5s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes fun-hop{from{transform:translateY(40%) scale(.4);opacity:0}60%{opacity:1}to{transform:none;opacity:1}}
+@keyframes fun-dance{from{transform:rotate(-6deg)}to{transform:rotate(6deg) translateY(-5%)}}
+@keyframes fun-tilt{to{transform:rotate(9deg)}}
+@keyframes fun-burst{from{transform:rotate(var(--a)) translateY(0) scale(.2) rotate(calc(-1*var(--a)));opacity:0}25%{opacity:1}75%{opacity:1}to{transform:rotate(var(--a)) translateY(calc(-1*var(--far))) scale(1) rotate(calc(-1*var(--a)));opacity:0}}
+@keyframes fun-up{from{transform:translateY(110%)}to{transform:none}}
+@keyframes fun-from-side{from{transform:translateX(var(--from))}to{transform:none}}
+@keyframes fun-float{from{transform:translateY(100%)}25%{transform:translate(-14px,-25dvh)}50%{transform:translate(10px,-52dvh)}75%{transform:translate(-10px,max(-72dvh,calc(260px - 100dvh)))}88%{opacity:1}to{transform:translateY(calc(230px - 100dvh));opacity:0}}
+@keyframes fun-idle{from{transform:rotate(-3deg)}to{transform:rotate(3deg) translateY(-3%)}}
+@keyframes fun-jump{20%{transform:scale(1.12,.8)}55%{transform:translate(calc(var(--out)*-60%),-150%) rotate(calc(var(--out)*-12deg))}to{transform:translate(calc(var(--out)*-130%),130%)}}
+@keyframes fun-run{20%{transform:translateX(calc(var(--out)*-24%)) rotate(calc(var(--out)*-6deg))}to{transform:translateX(calc(var(--out)*190%)) rotate(calc(var(--out)*10deg))}}
+@keyframes fun-fly{30%{transform:translate(calc(var(--out)*-40%),40%)}to{transform:translate(calc(var(--out)*-120%),-380%) scale(.6)}}
+@keyframes fun-spin{to{transform:rotate(540deg) scale(0)}}
+@keyframes fun-pop{to{transform:scale(1.5);opacity:0}}
+@keyframes fun-fade{to{transform:translateY(18%) scale(.7);opacity:0}}
+@keyframes fun-drops{to{transform:translateY(12px)}}
+@keyframes fun-land{30%{transform:scale(1.14)}60%{transform:scale(.97)}}
+@media(prefers-reduced-motion:reduce){
+ .fun-bit{transform:rotate(var(--a)) translateY(calc(-1*var(--far)*.8)) rotate(calc(-1*var(--a)))}
+ .fun-guest.at-float{bottom:30%}.fun-guest:is([class*=" go-"]){opacity:0}
+}

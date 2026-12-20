@@ -10,8 +10,8 @@ const server=http.createServer((req,res)=>{const file=path.resolve(root,'.'+deco
   const context=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});await context.route('https://**',route=>route.abort());
   await context.addInitScript(()=>{
    if(!localStorage.getItem('sentences-builder-v1'))localStorage.setItem('sentences-builder-v1',JSON.stringify({schema:1,active:'dynamic',children:[{id:'dynamic',name:'نور',words:{},sessions:[]}]}));
-   window.events=[];HTMLMediaElement.prototype.play=function(){if(window.denyAudio){window.denyAudio=false;return Promise.reject(new DOMException('Gesture','NotAllowedError'));}events.push({kind:'audio',src:this.src});clearTimeout(this.qaTimer);this.qaTimer=setTimeout(()=>this.dispatchEvent(new Event('ended')),30);return Promise.resolve();};HTMLMediaElement.prototype.pause=function(){clearTimeout(this.qaTimer);};
-   document.addEventListener('DOMContentLoaded',()=>new MutationObserver(changes=>{for(const change of changes)for(const node of change.addedNodes)if(node.nodeType===1){if(node.matches('.session-finger'))events.push({kind:'hand'});const count=node.matches('.session-count')?node:node.querySelector('.session-count');if(count)events.push({kind:'count',value:count.textContent});}}).observe(document.body,{childList:true,subtree:true}));
+   window.events=[];HTMLMediaElement.prototype.play=function(){if(/^data:|\/sounds\/prompts\//.test(this.src)){clearTimeout(this.qaTimer);this.qaTimer=setTimeout(()=>this.dispatchEvent(new Event('ended')),30);return Promise.resolve();}if(window.denyAudio){window.denyAudio=false;return Promise.reject(new DOMException('Gesture','NotAllowedError'));}events.push({kind:'audio',src:this.src});clearTimeout(this.qaTimer);this.qaTimer=setTimeout(()=>this.dispatchEvent(new Event('ended')),30);return Promise.resolve();};HTMLMediaElement.prototype.pause=function(){clearTimeout(this.qaTimer);};
+   document.addEventListener('DOMContentLoaded',()=>new MutationObserver(changes=>{for(const change of changes)for(const node of change.addedNodes)if(node.nodeType===1){if(node.matches('.session-demo-hand'))events.push({kind:'hand'});const count=node.matches('.session-count')?node:node.querySelector('.session-count');if(count)events.push({kind:'count',value:count.textContent.trim()});}}).observe(document.body,{childList:true,subtree:true}));
   });
   const page=await context.newPage(),errors=[];page.on('pageerror',error=>errors.push(error.message));page.setDefaultTimeout(20000);
   await page.goto(`http://127.0.0.1:${server.address().port}/index.html`,{waitUntil:'domcontentloaded'});
@@ -27,15 +27,13 @@ const server=http.createServer((req,res)=>{const file=path.resolve(root,'.'+deco
   const correctMissing=()=>page.evaluate(()=>{const r=SenbSession.state();return r.missing.choices.findIndex(slot=>SenbSessionModel.wordKey(slot)===r.missing.wanted);});
   const drag=async index=>{const from=await page.locator(`[data-missing-choice="${index}"]`).boundingBox(),to=await page.locator('.session-gap').boundingBox();await page.mouse.move(from.x+from.width/2,from.y+from.height/2);await page.mouse.down();await page.mouse.move(to.x+to.width/2,to.y+to.height/2,{steps:12});await page.mouse.up();};
   await seed('missing',2,true);await page.locator('#sessionStatus.error').waitFor();assert.equal(await page.locator('[data-missing-choice]:not(:disabled)').count(),0);await page.locator('#sessionReplay').click();
-  await page.locator('.session-drag-copy').waitFor();assert.equal(await page.evaluate(()=>events[0].kind),'audio');assert.equal(await page.locator('[data-missing-choice]:not(:disabled)').count(),0);
-  await page.screenshot({path:'/private/tmp/senb-missing-drag-demo.png'});await page.locator('#sessionPause').click();assert.equal(await page.locator('.session-drag-copy,.session-demo-hand').count(),0);
-  await page.evaluate(()=>events=[]);await page.locator('#sessionContinue').click();await ready();await counts();
+  await ready();await counts();assert.equal(await page.evaluate(()=>events.some(e=>e.kind==='hand')),false,'The hand belongs to the help mode only');await page.locator('#sessionPause').click();await page.locator('#sessionContinue').click();await ready();
   assert.equal(await page.evaluate(()=>SenbProgress.sessions().length),0,'The model never logs a response');
   const correct=await correctMissing();await drag((correct+1)%3);await page.locator('.session-answer.no').waitFor();await ready();await drag(correct);await page.locator('.session-answer.yes').waitFor();
   // Comprehension now comes before the games box, so it is started on its own.
   await page.waitForFunction(()=>SenbSessionModel.stages(SenbSession.state().worked)[SenbSession.state().stageIndex].id!=='missing');
   await seed('receptive-advanced',2);
-  await page.locator('.session-demo-hand').waitFor();assert.equal(await page.locator('[data-sentence-choice]:not(:disabled)').count(),0);await ready();
+  assert.equal(await page.locator('[data-sentence-choice]:not(:disabled)').count(),0);await ready();assert.equal(await page.evaluate(()=>events.some(e=>e.kind==='hand')),false);
   const correctSentence=await page.evaluate(()=>{const r=SenbSession.state();return r.currentChoices.findIndex(s=>s.key===r.worked[0].key);});
   await page.locator(`[data-sentence-choice="${(correctSentence+1)%4}"]`).click();await page.locator('.session-answer.no').waitFor();await ready();await page.locator(`[data-sentence-choice="${correctSentence}"]`).click();
   await page.waitForFunction(()=>SenbProgress.sessions().some(s=>s.source==='receptive-advanced'));
@@ -56,6 +54,6 @@ const server=http.createServer((req,res)=>{const file=path.resolve(root,'.'+deco
   }
   // A paused beat must disappear and the full model must run again before testing.
   await seed('expressive-slots',3);await page.waitForFunction(()=>document.querySelector('.session-beat.lit'));await page.locator('#sessionPause').click();assert.equal(await page.locator('.session-beat.lit').count(),0);await page.evaluate(()=>events=[]);await page.locator('#sessionContinue').click();await ready();await counts();assert.equal(await page.evaluate(()=>events.filter(e=>e.kind==='audio'&&e.src.startsWith('blob:')).length),3);
-  assert.deepEqual(errors,[]);console.log('PASS: missing-word drag model, audio recovery, wrong/correct drops, comprehension model and scoring, 1–2–3 transitions, two/three metronome circles after speech, responsive layout, pause/reload and beat cancellation.');
+  assert.deepEqual(errors,[]);console.log('PASS: no hand outside the help mode, audio recovery, wrong/correct drops, comprehension model and scoring, 1–2–3 transitions, two/three metronome circles after speech, responsive layout, pause/reload and beat cancellation.');
  }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;}).finally(()=>{server.closeAllConnections();server.close();});
