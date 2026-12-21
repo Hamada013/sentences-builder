@@ -50,6 +50,7 @@
     const gamesForAge = games => games;
 
     function stations() {
+        try { root.PlanAuto?.run(); } catch (error) { console.error(error); } // achieved goals bring the next ones (assets/plan-auto.js)
         const saved = P.intervention(), level = P.level();
         let ids = (saved?.goals || []).map(goal => goal.id);
         if (!ids.some(id => TRACK[id])) ids = G.PLANS.find(plan => plan.id === LEVEL_TO_PLAN[level])?.goals || [];

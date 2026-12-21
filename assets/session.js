@@ -563,7 +563,9 @@
     }
     function advanceStage() {
         cancel();const currentStage=stage();if(currentStage.kind==='assessment')log(currentStage.id,'assessment',run.stageRecords);
-        run.stageIndex++;run.trialPhase=null;run.answerReady=false;run.stagePosition=0;run.repeatIndex=0;run.stageRecords=[];run.missing=null;run.currentChoices=null;run.marks=null;run.trialWrong=false;run.stageStartedAt=new Date().toISOString();save();render();
+        run.stageIndex++;run.trialPhase=null;run.answerReady=false;run.stagePosition=0;run.repeatIndex=0;run.stageRecords=[];run.missing=null;run.currentChoices=null;run.marks=null;run.trialWrong=false;run.stageStartedAt=new Date().toISOString();save();
+        // A short party between the steps of a route (assets/fun-transitions.js from the language battery).
+        if(window.FunTransitions&&!run.watch&&stage())window.FunTransitions.play(render);else render();
     }
     function complete() {
         if(run.watch){run.phase='finished';cancel();run=null;endWatch();navigateTo('workplace');return;}

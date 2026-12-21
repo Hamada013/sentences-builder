@@ -32,7 +32,7 @@
 
     const GOALS = [
         {
-            id: 'L1', title: 'فهم الجمل',
+            id: 'L1', area: 'language', title: 'فهم الجمل',
             text: 'يفهم الطفل الجملة التي يسمعها ويختار صورتها.',
             sources: ['asha-sld'],
             short: [
@@ -44,7 +44,7 @@
             ]
         },
         {
-            id: 'L2', title: 'قول الجمل',
+            id: 'L2', area: 'language', title: 'قول الجمل',
             text: 'يقول الطفل جملاً أطول: بعد النموذج أولاً، ثم وحده.',
             sources: ['asha-lle', 'asha-sld'],
             short: [
@@ -57,7 +57,7 @@
             ]
         },
         {
-            id: 'L3', title: 'القواعد',
+            id: 'L3', area: 'language', title: 'القواعد',
             text: 'يستعمل الطفل الفعل والصفة والضمير وحروف الجر بشكل صحيح.',
             sources: ['asha-sld', 'cleave-2015'],
             short: [
@@ -72,7 +72,7 @@
             ]
         },
         {
-            id: 'L4', title: 'كلمات الجملة',
+            id: 'L4', area: 'language', title: 'كلمات الجملة',
             text: 'يعرف الطفل أن الجملة كلمات، ويعدّها بالإيقاع.',
             sources: ['asha-ssd'],
             short: [
@@ -81,7 +81,7 @@
             ]
         },
         {
-            id: 'L5', title: 'الأسئلة',
+            id: 'L5', area: 'language', title: 'الأسئلة',
             text: 'يجيب الطفل عن «مين، شو، وين، إيمتى» ويسأل بنفسه.',
             sources: ['asha-sld'],
             short: [
@@ -91,7 +91,7 @@
             ]
         },
         {
-            id: 'L6', title: 'الاستعمال اليومي',
+            id: 'L6', area: 'language', title: 'الاستعمال اليومي',
             text: 'يستعمل الطفل جمله الجديدة خارج الجلسة ولا ينساها.',
             sources: ['asha-sld', 'cleave-2015'],
             short: [
