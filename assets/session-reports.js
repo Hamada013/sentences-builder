@@ -194,7 +194,7 @@
         // 2026-12-01: goals achieved, day-by-day chart and log (assets/report-extras.js).
         const own = !child || child.id === progress()?.active()?.id;
         reportDialog.querySelector('[data-report-body]').append(...(root.ReportExtras?.sections({ sessions: model.sessions, goals: own ? root.InterventionGoals : null, progress: own ? progress() : null,
-            names: { 'receptive-advanced': 'فهم بالصور', 'receptive-slots': 'فهم بالبطاقات', 'expressive-advanced': 'تعبير بالصور', 'expressive-slots': 'تعبير بالبطاقات', comprehension: 'اختبار الفهم', expressive: 'اختبار التعبير', repetition: 'التكرار', missing: 'البطاقة الناقصة', game: 'البطاقة الناقصة' } }) || []));
+            names: { 'receptive-advanced': 'فهم بالصور', 'receptive-slots': 'فهم بالبطاقات', 'expressive-advanced': 'تعبير بالصور', 'expressive-slots': 'تعبير بالبطاقات', comprehension: 'اختبار الفهم', expressive: 'اختبار التعبير', repetition: 'التكرار', close: 'فهم بصور متقاربة', build: 'بناء الجملة بالأسئلة', say: 'قول الجملة', again: 'إعادة الجمل الصعبة', missing: 'البطاقة الناقصة', game: 'البطاقة الناقصة' } }) || []));
         // The intervention plan's goals belong to the active child's report.
         if (root.InterventionPlan && (!child || child.id === progress()?.active()?.id)) reportDialog.querySelector('[data-report-body]').append(root.InterventionPlan.reportSection());
         reportDialog.querySelectorAll('[data-period]').forEach(control => control.setAttribute('aria-pressed', String(control.dataset.period === currentPeriod)));

@@ -34,7 +34,7 @@
         'S2.1': [[2], ALL, ['expressive', 'missing']], 'S2.2': [[3, 4], ALL, ['expressive', 'missing']], 'S2.3': [[5, 6], ALL, ['expressive', 'missing']],
         'S2.4': [[2], ALL, ['expressive', 'missing']], 'S2.5': [[3], ALL, ['expressive', 'missing']], 'S2.6': [[4, 5, 6], ALL, ['expressive', 'missing']],
         'S3.1': [[2, 3], [5], BOTH], 'S3.2': [[2, 3, 4], [4], BOTH], 'S3.3': [[2, 3], [1, 2], BOTH], 'S3.4': [[2, 3], [6], BOTH],
-        'S3.5': [[2, 3], [8], BOTH], 'S3.6': [[3], [3], BOTH], 'S3.7': [[2, 3], [3, 7], BOTH], 'S3.8': [[2, 3], ALL, ['missing', 'expressive']]
+        'S3.5': [[2, 3], [8], BOTH], 'S3.6': [[3], [3], BOTH], 'S3.7': [[2], [3], BOTH], 'S3.8': [[2, 3], ALL, ['missing', 'expressive']]
     };
     const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -116,15 +116,18 @@
         const day = map.list.filter(d => d.done).at(-1); if (!day || String(day.done).slice(0, 10) !== new Date().toISOString().slice(0, 10)) return;
         const message = text(day);
         const card = document.createElement('section'); card.className = 'road-parents'; card.setAttribute('aria-label', 'رسالة الأهل');
-        card.innerHTML = '<h2>رسالة الأهل لليوم</h2><p></p><div><button type="button" data-share>مشاركة</button><button type="button" data-copy>نسخ</button></div>';
-        card.querySelector('p').textContent = message;
-        card.querySelector('[data-share]').onclick = () => navigator.share ? navigator.share({ text: message }).catch(() => {}) : window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
-        card.querySelector('[data-copy]').onclick = async event => { try { await navigator.clipboard.writeText(message); event.target.textContent = 'نُسخ'; } catch {} };
+        card.innerHTML = '<h2>رسالة الأهل لليوم</h2><textarea dir="rtl" rows="9" aria-label="رسالة الأهل، يمكنك تعديلها قبل الإرسال"></textarea><div><button type="button" data-share>مشاركة</button><button type="button" data-copy>نسخ</button></div>';
+        const input = card.querySelector('textarea'); input.value = message;
+        card.querySelector('[data-share]').onclick = () => navigator.share ? navigator.share({ text: input.value }).catch(() => {}) : window.open(`https://wa.me/?text=${encodeURIComponent(input.value)}`, '_blank', 'noopener');
+        card.querySelector('[data-copy]').onclick = async event => { try { await navigator.clipboard.writeText(input.value); event.target.textContent = 'نُسخ'; } catch {} };
         before.before(card);
     }
     function renderMap(map, list, next) {
-        parentsCard(map, $('#road-path'), day => { const name = P.active()?.name || '', titles = day.keys.map(key => { const [f, s, i] = key.split('/').map(Number); return getAdvancedItemData(f, s, i)?.title; }).filter(Boolean);
-            return `مرحباً! اليوم تدرّب ${name} على هالجمل: ${titles.join('، ')}.\nبالبيت: قولوا جملة منهم وقت اللعب، واستنّوا شوي حتى يعيدها ${name}. شجّعوه على كل محاولة.`; });
+        parentsCard(map, $('#road-path'), day => {
+            const items = day.keys.map(key => ({ key, title: getAdvancedItemData(...key.split('/').map(Number))?.title })).filter(item => item.title);
+            const goalId = day.type === 'learn' ? day.station : null; // a review or «نعيد» day mixes goals: the sentences decide
+            return root.HomeIdeas.message({ name: P.active()?.name || '', goalId, items, missed: items.filter(item => day.wrong?.includes(item.key)).map(item => item.title), turn: map.list.indexOf(day) });
+        });
         const host = $('#road-path'); host.replaceChildren();
         const future = []; let learns = 0;
         for (let i = map.list.length - 1; i >= 0 && map.list[i].type !== 'review'; i--) if (map.list[i].type === 'learn' && map.list[i].done) learns++;

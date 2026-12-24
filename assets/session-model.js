@@ -18,7 +18,7 @@
     // practice game (missing word) and/or the expressive tests. `games` is set by the box; before it,
     // every later stage is listed so stage numbers stay stable.
     // options.testsOnly: the road map's review day (comprehension and expression tests only).
-    // options.road: a road-map day decides its games itself, so there is no games box ('choose').
+    // options.road: a road-map day has its own steps and no games box ('choose').
     function stages(sentences, games = null, options = {}) {
         const all = sentences.map((_, index) => index), illustrated = all.filter(index => sentences[index].imgPath);
         const chosen = id => !games || games.includes(id);
@@ -28,13 +28,23 @@
             { id: 'expressive-advanced', domain: 'expressive', presentation: 'advanced', kind: 'assessment', indices: illustrated },
             { id: 'expressive-slots', domain: 'expressive', presentation: 'slots', kind: 'assessment', indices: all }
         ].filter(stage => stage.indices.length);
+        // 2026-12-24: a road-map learn day. Comprehension asks among close pictures, the missing word became building the
+        // sentence by questions, and the child speaks first and then hears the fuller sentence (assets/training-model.js).
+        if (options.road) return [
+            { id: 'repetition', kind: 'practice', indices: all, repeats: 3 },
+            { id: 'all', kind: 'practice', indices: [0] }, // every sentence of the day on one page, then the go button
+            { id: 'close', domain: 'receptive', presentation: 'advanced', kind: 'assessment', indices: illustrated },
+            ...(chosen('missing') ? [{ id: 'build', kind: 'practice', indices: all }] : []),
+            ...(chosen('expressive') ? [{ id: 'say', domain: 'expressive', presentation: 'advanced', kind: 'assessment', indices: illustrated }] : []),
+            { id: 'again', kind: 'practice', indices: all, repeats: 3 } // the missed sentences, at the end of the day
+        ].filter(stage => stage.indices.length);
         return [
             // 2026-12-01: 3 repeats (was 5), shorter for young children.
             { id: 'repetition', kind: 'practice', indices: all, repeats: 3 },
             { id: 'receptive-advanced', domain: 'receptive', presentation: 'advanced', kind: 'assessment', indices: illustrated },
             { id: 'receptive-slots', domain: 'receptive', presentation: 'slots', kind: 'assessment', indices: all },
             { id: 'review', kind: 'practice', indices: all },
-            ...(options.road ? [] : [{ id: 'choose', kind: 'practice', indices: [0] }]),
+            { id: 'choose', kind: 'practice', indices: [0] },
             ...(chosen('missing') ? [{ id: 'missing', kind: 'practice', indices: all }] : []),
             ...(chosen('expressive') ? [
                 { id: 'expressive-advanced', domain: 'expressive', presentation: 'advanced', kind: 'assessment', indices: illustrated },

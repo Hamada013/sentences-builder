@@ -43,6 +43,7 @@
     <script src="assets/activity-report.js" defer></script>
     <script src="assets/activities.js" defer></script>
     <script src="assets/session-model.js" defer></script>
+    <script src="assets/training-model.js" defer></script>
     <link rel="stylesheet" href="assets/acquisition-charts.css">
     <script defer src="assets/acquisition-charts.js"></script>
     <script src="assets/session-reports.js" defer></script>
@@ -63,6 +64,7 @@
     <script defer src="assets/child-level.js"></script>
     <script defer src="assets/prompts.js"></script>
     <link rel="stylesheet" href="assets/session-homework.css">
+    <script defer src="assets/home-ideas.js"></script>
     <script defer src="assets/session-homework.js" data-app="senb"></script>
     <link rel="stylesheet" href="assets/app-navigation.css">
     <script defer src="assets/app-navigation.js" data-app="senb"></script>
@@ -280,6 +282,7 @@
 <dialog id="offline-dialog" class="offline-dialog" data-offline-dialog aria-labelledby="offline-title"><h2 id="offline-title">تنزيل</h2><section data-offline-card data-state="idle"><svg data-offline-complete hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m7.5 12 3 3 6-6"/></svg><button type="button" data-offline-download>تنزيل</button><p data-offline-status dir="ltr" role="status" aria-live="polite">0%</p><progress max="100" value="0" aria-label="تقدم التنزيل"></progress><p data-offline-error role="alert" hidden></p></section></dialog>
 <link rel="stylesheet" href="assets/suite-footer.css">
 <link rel="stylesheet" href="assets/fit-screen.css">
+<link rel="stylesheet" href="assets/training.css">
 <script defer src="assets/suite-footer.js" data-hide="[data-suite-menu]" data-tabs='[{"label": "الخريطة", "icon": "map", "href": "roadmap.html"}, {"label": "اليوم", "icon": "star", "href": "roadmap.html#today"}, {"label": "الألعاب", "icon": "games", "go": "#homeGameBtn", "keep": true}, {"label": "الطفل", "icon": "child", "go": "[data-suite-control=\"profile\"]", "parent": false}]'></script>
 <script>/* 2026-12-01: index.html#games (from the road map) opens the games. */window.addEventListener('load',()=>{if(location.hash==='#games'){history.replaceState(null,'',location.pathname);setTimeout(()=>document.getElementById('homeGameBtn')?.click(),300);}});</script>
 </body>

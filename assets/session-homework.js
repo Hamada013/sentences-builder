@@ -55,6 +55,9 @@
  }
  function message(app,name,session){
   const items=Object.values(session.items),help=items.filter(item=>item.help),focus=(help.length?help:items).slice(0,3);
+  // 2026-12-24: goal + what was trained + real-life activities (assets/home-ideas.js), when the app has it.
+  const sentences=items.filter(item=>item.entity==='sentence');
+  if(root.HomeIdeas&&sentences.length)return root.HomeIdeas.message({name,items:sentences.map(item=>({key:item.key,title:item.label})),missed:sentences.filter(item=>item.help).map(item=>item.label),turn:Math.floor(Date.parse(session.started)/864e5)||0});
   const lines=['مرحبًا ماما وبابا',`أنا ${name}، تدرّبت اليوم على:`];
   for(const [entity,title]of [['word','كلمات'],['sentence','جمل']]){
    const list=items.filter(item=>item.entity===entity);if(list.length)lines.push(`${title}: ${list.slice(0,6).map(item=>item.label).join('، ')+(list.length>6?' وغيرها':'')}.`);
@@ -99,6 +102,7 @@
    session.activities[entry.activity||'التدريب']=true;
    const item=session.items[key]||={label,entity:entry.entity==='sentence'?'sentence':'word',scores:{},help:false};
    if(Array.isArray(entry.syllables)){item.syllables=entry.syllables.map(String);item.count=Number(entry.count)||entry.syllables.length;}
+   if(entry.key)item.key=String(entry.key);
    item.help||=entry.needsHelp===true;
    if(entry.kind==='assessment'&&domains[entry.domain]&&Number(entry.total)>0){
     const total=Math.max(0,Number(entry.total)),correct=Math.max(0,Math.min(total,Number(entry.correct)||0));

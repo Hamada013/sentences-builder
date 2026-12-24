@@ -21,3 +21,9 @@ console.log('PASS: exact worked-sentence plan: repetition, comprehension, review
 { const M=require('../assets/session-model.js'); const two=[{imgPath:'a',slots:[1,2]},{imgPath:'b',slots:[1,2]}];
   const review=M.stages(two,null,{testsOnly:true}).map(s=>s.id); assert.deepEqual(review,['receptive-advanced','receptive-slots','expressive-advanced','expressive-slots']);
   assert.ok(!M.stages(two,['missing'],{road:true}).some(s=>s.id==='choose')); console.log('PASS road-map stages: review day tests only, no games box on road days.'); }
+
+// 2026-12-24: a road-map learn day = close pictures, building by questions, speaking first; the manual route is unchanged.
+{ const two=[{imgPath:'a',slots:[1,2]},{imgPath:'b',slots:[1,2]}],ids=games=>M.stages(two,games,{road:true}).map(s=>s.id);
+  assert.deepEqual(ids(['missing','expressive']),['repetition','all','close','build','say','again']);assert.deepEqual(ids(['expressive']),['repetition','all','close','say','again']);
+  assert.deepEqual(M.stages(two,null,{road:true}).filter(s=>s.kind==='assessment').map(s=>[s.id,s.domain]),[['close','receptive'],['say','expressive']]);
+  console.log('PASS road learn day: repetition, all on one page, close pictures, build, say, missed ones again.'); }

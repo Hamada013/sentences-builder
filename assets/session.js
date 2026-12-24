@@ -20,7 +20,7 @@
     const svg = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name] || icons.play}</svg>`;
     const button = (id, name, label) => `<button type="button" class="senb-session-icon" id="${id}" aria-label="${label}" title="${label}">${svg(name)}</button>`;
     const view = document.createElement('main'); view.id = 'sessionView'; view.className = 'senb-session-view'; view.hidden = true;
-    view.innerHTML = `<div class="senb-session-bar"><h2 id="sessionHeading" tabindex="-1">جلسة الجمل</h2><div>${button('sessionReplay','play','أعد الاستماع')}${button('sessionPause','pause','إيقاف مؤقت')}${button('sessionStop','close','إنهاء المسار')}</div></div><progress id="senbSessionProgress" aria-label="تقدم المرحلة" max="1" value="0"></progress><p id="sessionStatus" role="status" aria-live="polite"></p><section id="sessionBoard" class="senb-session-board" aria-label="بطاقات الجلسة"></section><div id="sessionActions" class="senb-session-actions"></div>`;
+    view.innerHTML = `<div class="senb-session-bar"><h2 id="sessionHeading" tabindex="-1">جلسة الجمل</h2><div>${button('sessionReplay','play','أعد الاستماع')}${button('sessionPause','pause','إيقاف مؤقت')}${button('sessionStop','close','إنهاء المسار')}</div></div><progress id="senbSessionProgress" aria-label="تقدم المرحلة" max="1" value="0"></progress><div id="sessionStars" class="session-stars" role="img" hidden></div><p id="sessionStatus" role="status" aria-live="polite"></p><section id="sessionBoard" class="senb-session-board" aria-label="بطاقات الجلسة"></section><div id="sessionActions" class="senb-session-actions"></div>`;
     document.body.append(view);
     // Expression tests: a camera mirror beside the sentence for imitation (shown only in those stages).
     const mirrorToggle = window.SuiteMirror?.attach({ toggleHost: view.querySelector('.senb-session-bar > div'), card: () => $('#sessionBoard') });
@@ -29,9 +29,10 @@
     const completion = document.createElement('dialog');
     completion.className = 'suite-dialog'; completion.id = 'sessionCompletion';
     completion.setAttribute('aria-labelledby','sessionCompletionTitle');
-    completion.innerHTML = '<h2 id="sessionCompletionTitle">نكمل بالألعاب؟</h2><footer class="suite-text-actions"><button id="sessionPlayAgain" type="button">يلا نلعب</button><button id="sessionKeepPracticing" type="button">عودة للتدريب</button></footer>';
+    completion.innerHTML = '<h2 id="sessionCompletionTitle">نكمل بالألعاب؟</h2><footer class="suite-text-actions"><button id="sessionPlayAgain" type="button">يلا نلعب</button><button id="sessionParents" type="button">رسالة الأهل</button><button id="sessionKeepPracticing" type="button">عودة للتدريب</button></footer>';
     document.body.append(completion);
     completion.querySelector('#sessionPlayAgain').onclick=()=>{completion.close();startAutomation();};
+    completion.querySelector('#sessionParents').onclick=()=>{completion.close();window.SessionHomework?.open();};
     completion.querySelector('#sessionKeepPracticing').onclick=()=>completion.close();
     function status(message, error = false) { $('#sessionStatus').textContent = message; $('#sessionStatus').classList.toggle('error',error); }
     function wait(ms, ticket = token) { return new Promise(resolve => { const timer = setTimeout(() => { delays.delete(timer); resolve(ticket === token); },ms); delays.set(timer,resolve); }); }
@@ -39,7 +40,7 @@
         token++; for (const [timer,resolve] of delays) { clearTimeout(timer); resolve(false); } delays.clear();
         stopAllPlayback(); window.VocPrompts?.stop(); audioBusy = false; curtain.hidden = true; completion.close(); SenbFun.endParty();
         document.querySelectorAll('.fun-flying-dot').forEach(el=>el.remove());
-        document.querySelectorAll('.session-demo-hand,.session-drag-copy').forEach(el=>el.remove());
+        document.querySelectorAll('.session-demo-hand,.session-drag-copy,.session-star-fly').forEach(el=>el.remove());
         document.querySelectorAll('.session-beat.lit,.session-glow,.expression-card-playing').forEach(el=>el.classList.remove('lit','session-glow','expression-card-playing'));
     }
     function save() {
@@ -74,7 +75,7 @@
         element.append(image(src,label)); if (action) element.onclick = action; return element;
     }
     function base(title) {
-        $('#sessionHeading').textContent = title; $('#sessionBoard').replaceChildren(); $('#sessionBoard').className = 'senb-session-board';
+        $('#sessionHeading').textContent = title; $('#sessionBoard').replaceChildren(); $('#sessionBoard').className = 'senb-session-board'; $('#sessionBoard').removeAttribute('style');
         $('#sessionActions').replaceChildren();$('#sessionActions').classList.remove('suite-text-actions'); status(''); $('#sessionReplay').hidden = false; $('#sessionPause').hidden = false; $('#sessionStop').hidden = false;
         const speaking = run?.phase === 'automation' && stage()?.domain === 'expressive';
         if (mirrorToggle) mirrorToggle.hidden = !speaking || !navigator.mediaDevices?.getUserMedia;
@@ -125,8 +126,11 @@
         if(run.mode==='practice')return finishStandalone();
         run.phase='countdown';save();void countdown();
     }
+    async function partyOver(ticket){while(document.querySelector('.ft-layer'))if(!await wait(80,ticket))return false;return ticket===token;}
     // A silent 1-2-3 (2026-12-20).
     async function countIn(ticket) {
+        // The party between two steps clears first; the count never shows over it.
+        if(!await partyOver(ticket))return false;
         const chosen=SenbFun.countStyle();
         for(const value of [1,2,3]){
             curtain.innerHTML=SenbFun.countHTML(value,chosen);curtain.hidden=false;
@@ -293,7 +297,7 @@
         $('#sessionStartAutomation').onclick=()=>{cancel();run.phase='automation';run.stageIndex=0;run.stagePosition=0;run.repeatIndex=0;run.stageRecords=[];run.trialWrong=false;run.stageStartedAt=new Date().toISOString();save();render();};
         $('#sessionChooseMore').onclick=()=>{cancel();run.phase='selecting';save();navigateTo('workplace');};
     }
-    const stageNames={'repetition':'نكرّر الجملة','missing':'الكلمة الناقصة','receptive-advanced':'فهم · صورة الجملة','receptive-slots':'فهم · بطاقات الكلمات','expressive-advanced':'تعبير · صورة الجملة','expressive-slots':'تعبير · بطاقات الكلمات'};
+    const stageNames={'all':'جمل اليوم','again':'نعيد سوا','close':'اسمع واختر','build':'نبني الجملة','say':'دورك تحكي','repetition':'نكرّر الجملة','missing':'الكلمة الناقصة','receptive-advanced':'فهم · صورة الجملة','receptive-slots':'فهم · بطاقات الكلمات','expressive-advanced':'تعبير · صورة الجملة','expressive-slots':'تعبير · بطاقات الكلمات'};
     function showSentence(s,presentation,container,interactive=false) {
         if(presentation==='advanced'&&s.imgPath){const el=card(s.imgPath,'صورة الجملة',interactive?()=>void playSentenceModel(s):null,'session-advanced');if(!interactive)el.disabled=true;container.append(el);}
         else {const row=document.createElement('div');row.className='session-word-row';row.style.setProperty('--words',s.slots.length);s.slots.forEach((slot,i)=>{const el=card(SENBActivities.imagePath(slot),`الكلمة ${i+1}`,interactive?()=>void segments(slotSegments(s,i)):null);if(!interactive)el.disabled=true;row.append(el);});container.append(row);}
@@ -396,6 +400,7 @@
         if(run.stagePosition>=currentStage.indices.length)return advanceStage();
         const s=sentence();base(stageNames[currentStage.id]);
         const repeats=currentStage.repeats||5;setProgress(currentStage.id==='repetition'?run.stagePosition*repeats+run.repeatIndex:run.stagePosition,currentStage.indices.length*(currentStage.id==='repetition'?repeats:1));
+        drawStars();
         $('#sessionBoard').classList.toggle('session-glow',currentStage.id==='repetition'||currentStage.id==='review');
         if(currentStage.id==='repetition'){showSentence(s,s.presentation==='advanced'&&s.imgPath?'advanced':'slots',$('#sessionBoard'));status(`${run.repeatIndex+1} / ${currentStage.repeats||5}`);void repetition();}
         else if(currentStage.id==='review'){
@@ -405,6 +410,10 @@
         }
         else if(currentStage.id==='choose'){if(run.watch)advanceStage();else showGamesBox();}
         else if(currentStage.id==='missing'){run.trialPhase ||= 'guide';renderMissing(s);void choiceFlow('missing');}
+        else if(currentStage.id==='all')renderAll();
+        else if(currentStage.id==='again')renderAgain(s);
+        else if(currentStage.id==='build')renderBuild(s);
+        else if(currentStage.id==='say')renderSay(s,currentStage);
         else if(currentStage.domain==='receptive'){run.trialPhase ||= 'guide';renderComprehension(s,currentStage);}
         else {run.trialPhase ||= 'guide';renderExpression(s,currentStage);if(run.trialPhase!=='test')void expressionModel(s,currentStage.presentation);}
     }
@@ -497,7 +506,9 @@
             if(!sig||signatures.some(value=>seen.has(value)))return;
             signatures.forEach(value=>seen.add(value));candidates.push(candidate);
         };
-        for(const candidate of SENBActivities.shuffle(pool)){include(candidate);if(candidates.length===3)break;}
+        // Road days: one or two pictures that differ from the sentence in one thing come first (easy level: one).
+        if(stage()?.id==='close')window.SenbTraining.foils(s,P.level?.()==='easy'?1:2).forEach(include);
+        for(const candidate of SENBActivities.shuffle(pool)){if(candidates.length>=3)break;include(candidate);if(candidates.length===3)break;}
         if(presentation==='slots'&&candidates.length<3){
             // Custom sentences have no preset pool. Replace one mapped card with a
             // distinct card from its own category, retaining all untouched cards.
@@ -530,13 +541,15 @@
         const ticket=token,s=sentence(),correct=M.sentenceKey(run.currentChoices[index])===M.sentenceKey(s);
         if(!correct){window.SessionHomework?.record({activity:'اختبار فهم الجمل',label:s.title,entity:'sentence',needsHelp:true});
             const sentenceIndex=stage().indices[run.stagePosition];if(!run.trialWrong&&!(run.failedSentences ||= []).includes(sentenceIndex))run.failedSentences.push(sentenceIndex);
-            run.trialWrong=true;save();if(await flash(false,ticket))void promptSentence();return;}
+            run.trialWrong=true;save();
+            if(stage().id==='close'){void closeAnswer(index,ticket);return;}
+            if(await flash(false,ticket))void promptSentence();return;}
         const currentStage=stage();run.stageRecords.push(M.record(s,'receptive',currentStage.presentation,!run.trialWrong));run.pendingTransition='trial';save();
-        if(await flash(true,ticket))nextTrial();
+        if(await flash(true,ticket)&&await star(!run.trialWrong,ticket))nextTrial();
     }
     function renderExpression(s,currentStage) {
         $('#sessionReplay').hidden=false;
-        if(currentStage.presentation==='slots')expressionFrame(s,$('#sessionBoard'));else {showSentence(s,currentStage.presentation,$('#sessionBoard'));const scene=$('.session-advanced');if(scene){scene.disabled=false;scene.onclick=()=>{if(run.trialPhase==='test')void expressionModel(s,'advanced');};}}
+        if(currentStage.presentation==='slots')expressionFrame(s,$('#sessionBoard'));else {showSentence(s,currentStage.presentation,$('#sessionBoard'));const scene=$('.session-advanced');if(scene){scene.disabled=false;scene.onclick=()=>{if(run.trialPhase!=='test')return;if(currentStage.id==='say')void sayReplay();else void expressionModel(s,'advanced');};}}
         run.marks ||= s.slots.map(()=>false);
         // 2026-12-19: a pressed circle flies to its word card. The picture test has no cards, so the circle opens one.
         const picture=currentStage.presentation==='advanced'&&Boolean(s.imgPath),frameCards=picture?[]:[...$('#sessionBoard').querySelectorAll('.session-word-row .senb-session-card')];
@@ -545,25 +558,189 @@
         const showWord=(i,moved)=>{const target=picture?marks.children[i].firstChild:frameCards[i];if(!target)return;target.classList.toggle('is-said',run.marks[i]);target.classList.toggle('fun-land',moved&&run.marks[i]);target.style.setProperty('--said',getSlotColorConfig(i,s.slots.length));};
         run.marks.forEach((marked,i)=>{const el=document.createElement('button');el.type='button';el.className='session-word-mark session-beat';el.setAttribute('aria-label',`قال الكلمة ${i+1}`);el.setAttribute('aria-pressed',String(marked));el.style.setProperty('--mark-color',getSlotColorConfig(i,s.slots.length));el.disabled=run.trialPhase!=='test';el.onclick=()=>{if(!audioBusy&&run.trialPhase==='test')el.mark();};el.mark=()=>{run.marks[i]=!run.marks[i];el.setAttribute('aria-pressed',String(run.marks[i]));save();const current=run.marks;
                 if(run.marks[i])SenbFun.fly(el,picture?marks.children[i].firstChild:frameCards[i],getSlotColorConfig(i,s.slots.length),()=>{if(run?.marks===current&&current[i])showWord(i,true);});else showWord(i,false);};
-            if(picture){const column=document.createElement('div'),word=document.createElement('span');column.className='session-mark-column';word.className='session-built-word';word.append(image(SENBActivities.imagePath(s.slots[i]),s.slotContexts?.[i]?.title||SENBActivities.slotTitle(s,s.slots[i],i)));column.append(word,el);marks.append(column);}else marks.append(el);});$('#sessionBoard').append(marks);
+            if(picture){const column=document.createElement('div'),word=document.createElement('span');column.className='session-mark-column';word.className='session-built-word';word.style.setProperty('--said',getSlotColorConfig(i,s.slots.length));word.append(image(SENBActivities.imagePath(s.slots[i]),s.slotContexts?.[i]?.title||SENBActivities.slotTitle(s,s.slots[i],i)));column.append(word,el);marks.append(column);}else marks.append(el);});$('#sessionBoard').append(marks);
         run.marks.forEach((said,i)=>{if(said)showWord(i,false);});
         $('#sessionActions').innerHTML=button('sessionExpressionNext','next','سجّل الاستجابة وتابع');
         $('#sessionExpressionNext').disabled=run.trialPhase!=='test';$('#sessionExpressionNext').hidden=Boolean(run.watch);
         $('#sessionExpressionNext').onclick=async()=>{
             if(run.expressionBusy||audioBusy||run.trialPhase!=='test')return;run.expressionBusy=true;$('#sessionExpressionNext').disabled=true;const ticket=token;
-            const marks=[...run.marks];run.stageRecords.push(M.record(s,'expressive',currentStage.presentation,marks.filter(Boolean).length,marks.length));
+            const marks=[...run.marks];
+            if(currentStage.id==='say'){void sayAnswer(s,marks,ticket);return;}
+            run.stageRecords.push(M.record(s,'expressive',currentStage.presentation,marks.filter(Boolean).length,marks.length));
             s.slots.forEach((slot,i)=>run.stageRecords.push({key:M.wordKey(SENBActivities.normalizeSlot(slot)),title:s.slotContexts?.[i]?.title||SENBActivities.slotTitle(s,slot,i),entity:'word',domain:'expressive',presentation:currentStage.presentation,correct:Number(marks[i]),total:1}));
             run.pendingTransition='trial';save();
             if(marks.some(Boolean)?await flash(true,ticket):await wait(250,ticket)){run.expressionBusy=false;nextTrial();}
         };
     }
+    // ---- Road days (2026-12-24): close pictures, building by questions, speaking first ----
+    const exact=s=>{const key=/^s:(\d)\/(\d)\/(\d+)$/.exec(s.key||'');return key?getAdvancedItemData(...key.slice(1).map(Number)):s;};
+    /** A wrong picture says its own sentence, so the child hears the difference; then it fades and the question returns. */
+    async function closeAnswer(index,ticket){
+        audioBusy=true;$('#sessionReplay').disabled=true;const el=$(`[data-sentence-choice="${index}"]`);
+        el.classList.add('session-glow');const heard=await segments(wholeSegments(run.currentChoices[index]),ticket);if(ticket!==token)return;
+        el.classList.remove('session-glow');el.classList.add('is-off');
+        if(heard)await SenbFun.heard('retry');if(ticket!==token)return;
+        audioBusy=false;void promptSentence();
+    }
+    // ---- Stars: one for each sentence of a step. It lights only when the first answer was right. ----
+    const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.500 2.900 6 6.600.900-4.800 4.600 1.200 6.500-5.900-3.200-5.900 3.200 1.200-6.500L2.500 9.400l6.600-.900z"/></svg>';
+    const starred=()=>Boolean(run?.road)&&['close','build','say'].includes(stage()?.id);
+    function drawStars(){
+        const row=$('#sessionStars'),on=starred();row.hidden=!on;$('#senbSessionProgress').hidden=on;if(!on)return;
+        const won=(run.stars ||= {})[stage().id] ||= [];
+        row.innerHTML=stage().indices.map((_,i)=>`<span class="${won[i]?'lit':''}${i===run.stagePosition?' now':''}">${STAR}</span>`).join('');
+        row.setAttribute('aria-label',`${won.filter(Boolean).length} من ${stage().indices.length} نجوم`);
+    }
+    async function star(right,ticket){
+        if(!starred())return ticket===token;
+        (run.stars[stage().id] ||= [])[run.stagePosition]=right;save();if(!right)return true;
+        const slot=$('#sessionStars').children[run.stagePosition],box=slot.getBoundingClientRect(),size=Math.min(innerWidth,innerHeight)*.3;
+        if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+            const fly=document.createElement('span');fly.className='session-star-fly';fly.setAttribute('aria-hidden','true');fly.innerHTML=STAR;fly.style.cssText=`width:${size}px;height:${size}px;left:${(innerWidth-size)/2}px;top:${(innerHeight-size)/2}px`;document.body.append(fly);
+            const x=box.left+box.width/2-innerWidth/2,y=box.top+box.height/2-innerHeight/2;
+            fly.animate([{transform:'scale(0) rotate(-40deg)'},{transform:'scale(1.1)',offset:.3},{transform:'scale(1)',offset:.5},{transform:`translate(${x}px,${y}px) scale(${box.width/size})`}],{duration:1000,easing:'cubic-bezier(.4,0,.3,1)',fill:'forwards'});
+            const landed=await wait(980,ticket);fly.remove();if(!landed)return false;
+        }
+        slot.classList.add('lit','pop');SenbFun.sound('twinkle');return wait(450,ticket);
+    }
+    /** Keep a sentence for the last round. */
+    function missed(){const index=stage().indices[run.stagePosition];if(!(run.failedSentences ||= []).includes(index))run.failedSentences.push(index);}
+    // ---- After the introduction: the day's sentences on one page. A picture says its sentence; the button starts. ----
+    function renderAll(){
+        const board=$('#sessionBoard'),n=run.worked.length;board.classList.add('all-board');$('#sessionReplay').hidden=true;
+        // Columns that give the biggest pictures in the space there is.
+        const fit=()=>{const w=board.clientWidth,h=board.clientHeight,size=c=>Math.min((w-(c-1)*14)/c,((h-(Math.ceil(n/c)-1)*14)/Math.ceil(n/c))*709/387);const cols=[1,2,3].filter(c=>c<=n).sort((a,b)=>size(b)-size(a))[0];board.style.setProperty('--across',cols);board.style.setProperty('--pic',`${Math.floor(size(cols))-8}px`);};
+        run.worked.forEach(s=>{const el=card(s.imgPath||SENBActivities.imagePath(s.slots[0]),s.title,async()=>{
+            token++;stopAllPlayback();const ticket=token;board.querySelectorAll('.session-glow').forEach(x=>x.classList.remove('session-glow'));
+            el.classList.add('session-glow');await segments(wholeSegments(s),ticket);if(ticket===token)el.classList.remove('session-glow');});board.append(el);});
+        $('#sessionActions').innerHTML=button('sessionGo','play','يلا نبدأ');$('#sessionGo').classList.add('session-go');$('#sessionGo').onclick=()=>{$('#sessionGo').disabled=true;advanceStage();};
+        fit();new ResizeObserver((_,watch)=>board.classList.contains('all-board')&&board.isConnected?fit():watch.disconnect()).observe(board);
+    }
+    // ---- The last round: each missed sentence 3 times, 2 seconds between repeats and 3 between sentences. ----
+    function renderAgain(s){
+        const list=stage().indices.filter(i=>(run.failedSentences||[]).includes(i)),here=list.indexOf(stage().indices[run.stagePosition]);
+        if(here<0){nextTrial();return;}
+        setProgress(here*3+run.repeatIndex,list.length*3);showSentence(s,s.imgPath?'advanced':'slots',$('#sessionBoard'));void again();
+    }
+    async function again(){
+        if(audioBusy)return;const ticket=token,s=sentence(),list=stage().indices.filter(i=>run.failedSentences.includes(i)),here=list.indexOf(stage().indices[run.stagePosition]);
+        audioBusy=true;$('#sessionReplay').disabled=true;if(!await partyOver(ticket))return;
+        while(run.repeatIndex<3){
+            status(`${run.repeatIndex+1} / 3`);const el=$('#sessionBoard').firstElementChild;el?.classList.add('session-glow');
+            const played=await segments(wholeSegments(s),ticket);if(ticket!==token)return;el?.classList.remove('session-glow');
+            if(!played){audioBusy=false;$('#sessionReplay').disabled=false;return;}
+            run.repeatIndex++;save();setProgress(here*3+run.repeatIndex,list.length*3);
+            if(run.repeatIndex<3&&!await wait(2000,ticket))return;
+        }
+        if(here<list.length-1&&!await wait(3000,ticket))return;
+        audioBusy=false;run.repeatIndex=0;log('again','practice',[]);nextTrial();
+    }
+    const buildPart=()=>run.build.parts[run.build.at];
+    /** At most three questions a sentence; the other words arrive by themselves. */
+    function makeBuild(s){
+        const parts=window.SenbTraining.parts(exact(s)),asked=SENBActivities.shuffle(parts.filter(part=>part.type!=='free')).slice(0,3);
+        if(!asked.length)return null;
+        return {at:0,wrong:0,parts:parts.map(part=>asked.includes(part)?{...part,choices:SENBActivities.shuffle([part.right,...part.others])}:{...part,type:'free'})};
+    }
+    // The workplace's own colours, by the word's place in the sentence.
+    const partColour=part=>getSlotColorConfig(part.at[0],sentence().slots.length);
+    function renderBuild(s){
+        run.build ||= makeBuild(s);if(!run.build){nextTrial();return;}
+        const board=$('#sessionBoard'),{parts,at}=run.build;board.classList.add('build-board');board.style.setProperty('--n',parts.length);
+        const picture=card(s.imgPath||SENBActivities.imagePath(s.slots[0]),s.title,null,'session-advanced');picture.disabled=true;
+        const row=document.createElement('div');row.className='build-slots';
+        parts.forEach((part,i)=>{const tile=document.createElement('div');tile.className='build-slot';tile.style.setProperty('--c',partColour(part));row.append(tile);if(i<at)fillTile(tile,part);else tile.textContent=part.type==='free'?'…':part.label;});
+        const tray=document.createElement('div');tray.className='build-tray';board.append(picture,row,tray);save();void buildStep();
+    }
+    function fillTile(tile,part){tile.classList.remove('now');tile.classList.add('full');const word=document.createElement('span');word.textContent=part.right.text;tile.replaceChildren(image(part.right.image,''),word);}
+    async function buildStep(){
+        const ticket=token;if(run.build.at===0&&run.stagePosition===0&&!run.build.counted){$('#sessionReplay').hidden=true;audioBusy=true;if(!await countIn(ticket))return;curtain.hidden=true;audioBusy=false;run.build.counted=true;}
+        const tiles=[...document.querySelectorAll('.build-slot')],tray=$('.build-tray');
+        while(run.build.at<run.build.parts.length&&buildPart().type==='free'){
+            // Small words (و، هذا، مبارح) are given: they only need to be heard in their place.
+            const part=buildPart(),tile=tiles[run.build.at];audioBusy=true;$('#sessionReplay').disabled=true;tray.replaceChildren();fillTile(tile,part);tile.classList.add('session-glow');
+            await segments(part.right.segments,ticket);if(ticket!==token)return;tile.classList.remove('session-glow');audioBusy=false;run.build.at++;save();
+        }
+        if(run.build.at>=run.build.parts.length){void buildDone();return;}
+        const part=buildPart(),tile=tiles[run.build.at];tiles.forEach(el=>el.classList.toggle('now',el===tile));$('#sessionReplay').hidden=false;
+        tray.style.setProperty('--c',partColour(part));tray.replaceChildren();
+        part.choices.forEach((choice,i)=>{const el=card(choice.image,choice.text,()=>void answerBuild(i));el.dataset.buildChoice=i;const word=document.createElement('span');word.textContent=choice.text;el.append(word);if(run.build.off?.includes(i))el.classList.add('is-off');tray.append(el);});
+        void buildAsk();
+    }
+    function lockBuild(locked){document.querySelectorAll('.build-tray button').forEach(el=>el.disabled=locked||el.classList.contains('is-off'));}
+    async function buildAsk(){
+        if(audioBusy||!run.build||run.build.at>=run.build.parts.length)return;const ticket=token;audioBusy=true;status('');lockBuild(true);$('#sessionReplay').disabled=true;
+        await segments(buildPart().sound,ticket);if(ticket!==token)return;
+        // Even when the sound could not play, the coloured question is on the screen: the child may still answer.
+        audioBusy=false;lockBuild(false);$('#sessionReplay').disabled=false;
+    }
+    async function answerBuild(i){
+        if(audioBusy)return;const ticket=token,part=buildPart(),choice=part.choices[i],right=choice.text===part.right.text,el=$(`[data-build-choice="${i}"]`);
+        audioBusy=true;lockBuild(true);$('#sessionReplay').disabled=true;
+        if(right){
+            const tile=document.querySelectorAll('.build-slot')[run.build.at];fillTile(tile,part);tile.classList.add('session-glow');el.classList.add('is-gone');
+            await segments(choice.segments,ticket);if(ticket!==token)return;tile.classList.remove('session-glow');audioBusy=false;run.build.at++;run.build.off=null;save();void buildStep();return;
+        }
+        el.classList.add('session-glow');await segments(choice.segments,ticket);if(ticket!==token)return;el.classList.remove('session-glow');el.classList.add('is-off');
+        run.build.missed=true;(run.build.off ||= []).push(i);save();await SenbFun.heard('retry');if(ticket!==token)return;audioBusy=false;void buildAsk();
+    }
+    async function buildDone(){
+        const ticket=token,s=sentence();audioBusy=true;$('.build-tray').replaceChildren();$('#sessionReplay').disabled=true;
+        const tiles=[...document.querySelectorAll('.build-slot')];
+        for(const [i,tile] of tiles.entries()){tile.classList.add('session-glow');await segments(run.build.parts[i].right.segments,ticket);if(ticket!==token)return;tile.classList.remove('session-glow');}
+        if(!await wait(250,ticket))return;
+        tiles.forEach(tile=>tile.classList.add('session-glow'));await segments(wholeSegments(s),ticket);if(ticket!==token)return;tiles.forEach(tile=>tile.classList.remove('session-glow'));
+        log('build','practice',[]);const right=!run.build.missed;if(!right)missed();run.pendingTransition='trial';save();
+        if(await flash(true,ticket)&&await star(right,ticket))nextTrial();
+    }
+    // The child speaks first. The adult presses a circle for every word heard; missing words come back in the full
+    // sentence, then there is a second turn. Only the first turn is scored.
+    function renderSay(s,currentStage){run.trialPhase ||= 'guide';renderExpression(s,currentStage);if(run.say==='model')void sayModel(s,run.sayMarks||run.marks,token);else if(run.trialPhase!=='test')void sayAsk();}
+    async function sayAsk(){
+        if(audioBusy)return;const ticket=token;audioBusy=true;lockTrial(true);
+        if(!await trialCountdown(ticket))return;
+        $('#sessionReplay').hidden=false;$('#sessionReplay').disabled=true;await SenbFun.heard('ask-turn');if(ticket!==token)return;
+        audioBusy=false;$('#sessionReplay').disabled=false;lockTrial(false);
+    }
+    async function sayReplay(){
+        if(audioBusy||run.expressionBusy)return;const ticket=token;audioBusy=true;$('#sessionReplay').disabled=true;
+        // The first turn has no model: only «دورك». After it, the sentence may be heard again.
+        if(run.say==='again')await segments(wholeSegments(sentence()),ticket);else await SenbFun.heard('ask-turn');
+        if(ticket===token){audioBusy=false;$('#sessionReplay').disabled=false;}
+    }
+    async function sayAnswer(s,marks,ticket){
+        const all=marks.every(Boolean),first=run.say!=='again';lockTrial(true);
+        if(first){
+            run.stageRecords.push(M.record(s,'expressive','advanced',marks.filter(Boolean).length,marks.length));
+            s.slots.forEach((slot,i)=>run.stageRecords.push({key:M.wordKey(SENBActivities.normalizeSlot(slot)),title:s.slotContexts?.[i]?.title||SENBActivities.slotTitle(s,slot,i),entity:'word',domain:'expressive',presentation:'advanced',correct:Number(marks[i]),total:1}));
+            if(!all){missed();run.say='model';run.sayMarks=marks;save();void sayModel(s,marks,ticket);return;}
+        }
+        run.pendingTransition='trial';save();
+        if(marks.some(Boolean)&&!await flash(true,ticket))return;
+        await segments(wholeSegments(s),ticket);if(ticket!==token||!await wait(400,ticket))return;
+        if(!await star(first&&all,ticket))return;
+        run.expressionBusy=false;nextTrial();
+    }
+    async function sayModel(s,marks,ticket){
+        audioBusy=true;run.expressionBusy=true;lockTrial(true);$('#sessionReplay').disabled=true;$('#sessionActions').classList.add('is-waiting');
+        const cards=[...document.querySelectorAll('.session-built-word')];
+        cards.forEach((el,i)=>{el.classList.toggle('is-said',!!marks[i]);el.classList.toggle('is-new',!marks[i]);});
+        for(const [i,el] of cards.entries()){el.classList.add('is-said','session-glow');await segments(slotSegments(s,i),ticket);if(ticket!==token)return;el.classList.remove('session-glow');}
+        if(!await wait(300,ticket))return;
+        const scene=$('.session-advanced');scene?.classList.add('session-glow');await segments(wholeSegments(s),ticket);if(ticket!==token)return;scene?.classList.remove('session-glow');
+        run.say='again';run.sayMarks=null;run.marks=null;run.expressionBusy=false;run.trialPhase='test';save();
+        audioBusy=false;$('#sessionActions').classList.remove('is-waiting');render();void sayTurn();
+    }
+    async function sayTurn(){const ticket=token;audioBusy=true;lockTrial(true);await SenbFun.heard('ask-turn');if(ticket!==token)return;audioBusy=false;lockTrial(false);}
     function nextTrial() {
-        cancel();run.pendingTransition=null;run.trialPhase=null;run.answerReady=false;run.expressionBusy=false;run.currentChoices=null;run.marks=null;run.trialWrong=false;run.stagePosition++;save();
+        cancel();run.build=null;run.say=null;run.pendingTransition=null;run.trialPhase=null;run.answerReady=false;run.expressionBusy=false;run.currentChoices=null;run.marks=null;run.trialWrong=false;run.stagePosition++;save();
         if(run.stagePosition===stage().indices.length)advanceStage();else render();
     }
     function advanceStage() {
         cancel();const currentStage=stage();if(currentStage.kind==='assessment')log(currentStage.id,'assessment',run.stageRecords);
         run.stageIndex++;run.trialPhase=null;run.answerReady=false;run.stagePosition=0;run.repeatIndex=0;run.stageRecords=[];run.missing=null;run.currentChoices=null;run.marks=null;run.trialWrong=false;run.stageStartedAt=new Date().toISOString();save();
+        // Nothing was missed: there is no last round.
+        if(stage()?.id==='again'&&!run.failedSentences?.length){run.stageIndex++;save();}
         // A short party between the steps of a route (assets/fun-transitions.js from the language battery).
         if(window.FunTransitions&&!run.watch&&stage())window.FunTransitions.play(render);else render();
     }
@@ -616,7 +793,7 @@
     $('#sessionReplay').onclick=()=>{
         if(!run||audioBusy)return;
         if(run.phase==='guide')void guided();else if(run.phase==='dynamic-test')void playTarget();
-        else if(run.phase==='automation'){const currentStage=stage();if(currentStage.id==='repetition')void repetition();else if(currentStage.id==='review')void reviewSentence();else if(currentStage.id==='choose')showGamesBox();else if(currentStage.id==='missing')void choiceFlow('missing');else if(currentStage.domain==='receptive')void promptSentence();else void expressionModel(sentence(),currentStage.presentation);}
+        else if(run.phase==='automation'){const currentStage=stage();if(currentStage.id==='repetition')void repetition();else if(currentStage.id==='review')void reviewSentence();else if(currentStage.id==='choose')showGamesBox();else if(currentStage.id==='missing')void choiceFlow('missing');else if(currentStage.id==='build')void buildAsk();else if(currentStage.id==='again')void again();else if(currentStage.id==='say')void sayReplay();else if(currentStage.domain==='receptive')void promptSentence();else void expressionModel(sentence(),currentStage.presentation);}
     };
     const startButton=document.createElement('button');startButton.type='button';startButton.id='workplaceDynamicTest';startButton.className='senb-session-icon';startButton.setAttribute('aria-label','اختبار الجملة');startButton.title='اختبار الجملة';startButton.innerHTML=svg('test');startButton.onclick=()=>start('test');$('#workplaceHeaderToolbar').append(startButton);
     const practiceButton=document.createElement('button');practiceButton.type='button';practiceButton.id='workplacePractice';practiceButton.className='senb-session-icon';practiceButton.setAttribute('aria-label','تدريب الجملة');practiceButton.title='تدريب الجملة';practiceButton.innerHTML=svg('repeat');practiceButton.onclick=()=>{window.AppNavigation?.closeSettings();start('practice');};$('#workplaceHeaderToolbar').append(practiceButton);
