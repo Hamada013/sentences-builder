@@ -250,7 +250,7 @@
                 { id: 93, title: 'سندويشة', gender: 'female' }, { id: 94, title: 'بيت', gender: 'male' },
                 { id: 95, title: 'مقص', gender: 'male' }, { id: 96, title: 'شامبو', gender: 'male' },
                 { id: 97, title: 'رباط', gender: 'male' }, { id: 98, title: 'بوط', gender: 'male' },
-                { id: 99, title: 'مجرفة', gender: 'female' }, { id: 100, title: 'مغلسة', gender: 'female' },
+                { id: 99, title: 'مجرفة', gender: 'female' }, { id: 100, title: 'مغسلة', gender: 'female' },
                 { id: 101, title: 'زحليطة', gender: 'female' }, { id: 102, title: 'شحاط', gender: 'male' },
                 { id: 103, title: 'صابونة', gender: 'female' }, { id: 104, title: 'صوفا', gender: 'female' },
                 { id: 105, title: 'فضاء', gender: 'male' }, { id: 106, title: 'معكرونة', gender: 'female' },
@@ -303,7 +303,7 @@
     { id: 17, title: 'المدينة', genderCode: 'he', gender: 'male' },
     { id: 18, title: 'الصف', genderCode: 'he', gender: 'male' },
     { id: 19, title: 'محل ثياب', genderCode: 'he', gender: 'male' },
-    { id: 20, title: 'الغيحة', genderCode: 'he', gender: 'male' },
+    { id: 20, title: 'الغيمة', genderCode: 'he', gender: 'male' },
     { id: 21, title: 'عيادة طبيب الاسنان', genderCode: 'he', gender: 'male' },
     { id: 22, title: 'العيادة', genderCode: 'he', gender: 'male' },
     { id: 23, title: 'المزرعة', genderCode: 'he', gender: 'male' },
@@ -540,505 +540,505 @@
 
         const VERB_CONJUGATIONS = {
             1: { 
-                past: { i: 'أكلت', he: 'أكل', she: 'أكلت', we: 'أكلنا', they: 'أكلوا', youmale: 'أكلت', youfemale: 'أكلت', youplural: 'أكلتم' }, 
-                present: { i: 'آكل', he: 'يأكل', she: 'تأكل', we: 'نأكل', they: 'يأكلون', youmale: 'تأكل', youfemale: 'تأكلين', youplural: 'تأكلون' }, 
-                future: { i: 'بدي أكل', he: 'بدو ياكل', she: 'بدها تاكل', we: 'بدنا نأكل', they: 'بدهم ياكلوا', youmale: 'بدك تاكل', youfemale: 'بدك تاكلي', youplural: 'بدكم تاكلوا' } 
+                past: { i: 'أكلت', he: 'أكل', she: 'أكلت', we: 'أكلنا', they: 'أكلوا', youmale: 'أكلت', youfemale: 'أكلتي', youplural: 'أكلتوا' }, 
+                present: { i: 'آكل', he: 'ياكل', she: 'تاكل', we: 'ناكل', they: 'ياكلوا', youmale: 'تاكل', youfemale: 'تاكلي', youplural: 'تاكلوا' }, 
+                future: { i: 'بدي آكل', he: 'بدو ياكل', she: 'بدها تاكل', we: 'بدنا ناكل', they: 'بدهن ياكلوا', youmale: 'بدك تاكل', youfemale: 'بدك تاكلي', youplural: 'بدكن تاكلوا' } 
             },
             2: { 
-                past: { i: 'شربت', he: 'شرب', she: 'شربت', we: 'شربنا', they: 'شربوا', youmale: 'شربت', youfemale: 'شربت', youplural: 'شربتم' }, 
-                present: { i: 'أشرب', he: 'يشرب', she: 'تشرب', we: 'نشرب', they: 'يشربون', youmale: 'تشرب', youfemale: 'تشربين', youplural: 'تشربون' }, 
-                future: { i: 'بدي أشرب', he: 'بدو يشرب', she: 'بدها تشرب', we: 'بدنا نشرب', they: 'بدهم يشربوا', youmale: 'بدك تشرب', youfemale: 'بدك تشربي', youplural: 'بدكم تشربوا' } 
+                past: { i: 'شربت', he: 'شرب', she: 'شربت', we: 'شربنا', they: 'شربوا', youmale: 'شربت', youfemale: 'شربتي', youplural: 'شربتوا' }, 
+                present: { i: 'أشرب', he: 'يشرب', she: 'تشرب', we: 'نشرب', they: 'يشربوا', youmale: 'تشرب', youfemale: 'تشربي', youplural: 'تشربوا' }, 
+                future: { i: 'بدي أشرب', he: 'بدو يشرب', she: 'بدها تشرب', we: 'بدنا نشرب', they: 'بدهن يشربوا', youmale: 'بدك تشرب', youfemale: 'بدك تشربي', youplural: 'بدكن تشربوا' } 
             },
             3: { 
-                past: { i: 'مشطت', he: 'مشط', she: 'مشطت', we: 'مشطنا', they: 'مشطوا', youmale: 'مشطت', youfemale: 'مشطت', youplural: 'مشطتم' }, 
-                present: { i: 'أمشط', he: 'يمشط', she: 'تمشط', we: 'نمشط', they: 'يمشطون', youmale: 'تمشط', youfemale: 'تمشطين', youplural: 'تمشطون' }, 
-                future: { i: 'بدي أمشط', he: 'بدو يمشط', she: 'بدها تمشط', we: 'بدنا نمشط', they: 'بدهم يمشطوا', youmale: 'بدك تمشط', youfemale: 'بدك تمشطي', youplural: 'بدكم تمشطوا' } 
+                past: { i: 'مشطت', he: 'مشط', she: 'مشطت', we: 'مشطنا', they: 'مشطوا', youmale: 'مشطت', youfemale: 'مشطتي', youplural: 'مشطتوا' }, 
+                present: { i: 'أمشط', he: 'يمشط', she: 'تمشط', we: 'نمشط', they: 'يمشطوا', youmale: 'تمشط', youfemale: 'تمشطي', youplural: 'تمشطوا' }, 
+                future: { i: 'بدي أمشط', he: 'بدو يمشط', she: 'بدها تمشط', we: 'بدنا نمشط', they: 'بدهن يمشطوا', youmale: 'بدك تمشط', youfemale: 'بدك تمشطي', youplural: 'بدكن تمشطوا' } 
             },
             4: { 
-                past: { i: 'غسلت', he: 'غسل', she: 'غسلت', we: 'غسلنا', they: 'غسلوا', youmale: 'غسلت', youfemale: 'غسلت', youplural: 'غسلتم' }, 
-                present: { i: 'أغسل', he: 'يغسل', she: 'تغسل', we: 'نغسل', they: 'يغسلون', youmale: 'تغسل', youfemale: 'تغسلين', youplural: 'تغسلون' }, 
-                future: { i: 'بدي أغسل', he: 'بدو يغسل', she: 'بدها تغسل', we: 'بدنا نغسل', they: 'بدهم يغسلوا', youmale: 'بدك تغسل', youfemale: 'بدك تغسلي', youplural: 'بدكم تغسلوا' } 
+                past: { i: 'غسلت', he: 'غسل', she: 'غسلت', we: 'غسلنا', they: 'غسلوا', youmale: 'غسلت', youfemale: 'غسلتي', youplural: 'غسلتوا' }, 
+                present: { i: 'أغسل', he: 'يغسل', she: 'تغسل', we: 'نغسل', they: 'يغسلوا', youmale: 'تغسل', youfemale: 'تغسلي', youplural: 'تغسلوا' }, 
+                future: { i: 'بدي أغسل', he: 'بدو يغسل', she: 'بدها تغسل', we: 'بدنا نغسل', they: 'بدهن يغسلوا', youmale: 'بدك تغسل', youfemale: 'بدك تغسلي', youplural: 'بدكن تغسلوا' } 
             },
             5: { 
-                past: { i: 'حممت', he: 'حمم', she: 'حممت', we: 'حممنا', they: 'حمموا', youmale: 'حممت', youfemale: 'حممت', youplural: 'حممتم' }, 
-                present: { i: 'أتَحمم', he: 'يتحمم', she: 'تحمم', we: 'نتحمم', they: 'يتحمموا', youmale: 'تحمم', youfemale: 'تحتمي', youplural: 'تحتموا' }, 
-                future: { i: 'بدي أتحمم', he: 'بدو يتحمم', she: 'بدها تتحمم', we: 'بدنا نتحمم', they: 'بدهم يتحمموا', youmale: 'بدك تتحمم', youfemale: 'بدك تحتمي', youplural: 'بدكم تحتموا' } 
+                past: { i: 'تحممت', he: 'تحمم', she: 'تحممت', we: 'تحممنا', they: 'تحمموا', youmale: 'تحممت', youfemale: 'تحممتي', youplural: 'تحممتوا' }, 
+                present: { i: 'أتحمم', he: 'يتحمم', she: 'تتحمم', we: 'نتحمم', they: 'يتحمموا', youmale: 'تتحمم', youfemale: 'تتحممي', youplural: 'تتحمموا' }, 
+                future: { i: 'بدي أتحمم', he: 'بدو يتحمم', she: 'بدها تتحمم', we: 'بدنا نتحمم', they: 'بدهن يتحمموا', youmale: 'بدك تتحمم', youfemale: 'بدك تتحممي', youplural: 'بدكن تتحمموا' } 
             },
             6: { 
-                past: { i: 'نمت', he: 'نام', she: 'نامت', we: 'نمنا', they: 'ناموا', youmale: 'نمت', youfemale: 'نمت', youplural: 'نمتم' }, 
+                past: { i: 'نمت', he: 'نام', she: 'نامت', we: 'نمنا', they: 'ناموا', youmale: 'نمت', youfemale: 'نمتي', youplural: 'نمتوا' }, 
                 present: { i: 'أنام', he: 'ينام', she: 'تنام', we: 'ننام', they: 'يناموا', youmale: 'تنام', youfemale: 'تنامي', youplural: 'تناموا' }, 
-                future: { i: 'بدي أنام', he: 'بدو ينام', she: 'بدها تنام', we: 'بدنا ننام', they: 'بدهم يناموا', youmale: 'بدك تنام', youfemale: 'بدك تنامي', youplural: 'بدكم تناموا' } 
+                future: { i: 'بدي أنام', he: 'بدو ينام', she: 'بدها تنام', we: 'بدنا ننام', they: 'بدهن يناموا', youmale: 'بدك تنام', youfemale: 'بدك تنامي', youplural: 'بدكن تناموا' } 
             },
             7: { 
-                past: { i: 'لبست', he: 'لبس', she: 'لبست', we: 'لبسنا', they: 'لبسوا', youmale: 'لبست', youfemale: 'لبست', youplural: 'لبستم' }, 
-                present: { i: 'ألبس', he: 'يلبس', she: 'تلبس', we: 'نلبس', they: 'يلبسوا', youmale: 'تلبس', youfemale: 'تلبيسي', youplural: 'تلبسوا' }, 
-                future: { i: 'بدي ألبس', he: 'بدو يلبس', she: 'بدها تلبس', we: 'بدنا نلبس', they: 'بدهم يلبسوا', youmale: 'بدك تلبس', youfemale: 'بدك تلبسي', youplural: 'بدكم تلبسوا' } 
+                past: { i: 'لبست', he: 'لبس', she: 'لبست', we: 'لبسنا', they: 'لبسوا', youmale: 'لبست', youfemale: 'لبستي', youplural: 'لبستوا' }, 
+                present: { i: 'ألبس', he: 'يلبس', she: 'تلبس', we: 'نلبس', they: 'يلبسوا', youmale: 'تلبس', youfemale: 'تلبسي', youplural: 'تلبسوا' }, 
+                future: { i: 'بدي ألبس', he: 'بدو يلبس', she: 'بدها تلبس', we: 'بدنا نلبس', they: 'بدهن يلبسوا', youmale: 'بدك تلبس', youfemale: 'بدك تلبسي', youplural: 'بدكن تلبسوا' } 
             },
             8: { 
-                past: { i: 'شوفْت', he: 'شاف', she: 'شافت', we: 'شوفنا', they: 'شافوا', youmale: 'شوفْت', youfemale: 'شوفْت', youplural: 'شوفْتُم' }, 
+                past: { i: 'شفت', he: 'شاف', she: 'شافت', we: 'شفنا', they: 'شافوا', youmale: 'شفت', youfemale: 'شفتي', youplural: 'شفتوا' }, 
                 present: { i: 'أشوف', he: 'يشوف', she: 'تشوف', we: 'نشوف', they: 'يشوفوا', youmale: 'تشوف', youfemale: 'تشوفي', youplural: 'تشوفوا' }, 
-                future: { i: 'بدي أشوف', he: 'بدو يشوف', she: 'بدها تشوف', we: 'بدنا نشوف', they: 'بدهم يشوفوا', youmale: 'بدك تشوف', youfemale: 'بدك تشوفي', youplural: 'بدكم تشوفوا' } 
+                future: { i: 'بدي أشوف', he: 'بدو يشوف', she: 'بدها تشوف', we: 'بدنا نشوف', they: 'بدهن يشوفوا', youmale: 'بدك تشوف', youfemale: 'بدك تشوفي', youplural: 'بدكن تشوفوا' } 
             },
             9: { 
-                past: { i: 'سمعت', he: 'سمع', she: 'سمعت', we: 'سمعنا', they: 'سمعوا', youmale: 'سمعت', youfemale: 'سمعت', youplural: 'سمعتم' }, 
-                present: { i: 'أسمع', he: 'يسمع', she: 'تسمع', we: 'نسمع', they: 'يسمعوا', youmale: 'تسمع', youfemale: 'تسلمي', youplural: 'تسمعوا' }, 
-                future: { i: 'بدي أسمع', he: 'بدو يسمع', she: 'بدها تسمع', we: 'بدنا نسمع', they: 'بدهم يسمعوا', youmale: 'بدك تسمع', youfemale: 'بدك تسمعي', youplural: 'بدكم تسمعوا' } 
+                past: { i: 'سمعت', he: 'سمع', she: 'سمعت', we: 'سمعنا', they: 'سمعوا', youmale: 'سمعت', youfemale: 'سمعتي', youplural: 'سمعتوا' }, 
+                present: { i: 'أسمع', he: 'يسمع', she: 'تسمع', we: 'نسمع', they: 'يسمعوا', youmale: 'تسمع', youfemale: 'تسمعي', youplural: 'تسمعوا' }, 
+                future: { i: 'بدي أسمع', he: 'بدو يسمع', she: 'بدها تسمع', we: 'بدنا نسمع', they: 'بدهن يسمعوا', youmale: 'بدك تسمع', youfemale: 'بدك تسمعي', youplural: 'بدكن تسمعوا' } 
             },
             10: { 
-                past: { i: 'لمست', he: 'لمس', she: 'لمست', we: 'لمسنا', they: 'لمسوا', youmale: 'لمست', youfemale: 'لمست', youplural: 'لمستُم' }, 
+                past: { i: 'لمست', he: 'لمس', she: 'لمست', we: 'لمسنا', they: 'لمسوا', youmale: 'لمست', youfemale: 'لمستي', youplural: 'لمستوا' }, 
                 present: { i: 'ألمس', he: 'يلمس', she: 'تلمس', we: 'نلمس', they: 'يلمسوا', youmale: 'تلمس', youfemale: 'تلمسي', youplural: 'تلمسوا' }, 
-                future: { i: 'بدي ألمس', he: 'بدو يلمس', she: 'بدها تلمس', we: 'بدنا نلمس', they: 'بدهم يلمسوا', youmale: 'بدك تلمس', youfemale: 'بدك تلمسي', youplural: 'بدكم تلمسوا' } 
+                future: { i: 'بدي ألمس', he: 'بدو يلمس', she: 'بدها تلمس', we: 'بدنا نلمس', they: 'بدهن يلمسوا', youmale: 'بدك تلمس', youfemale: 'بدك تلمسي', youplural: 'بدكن تلمسوا' } 
             },
             11: { 
-                past: { i: 'شميت', he: 'شم', she: 'شمت', we: 'شممينا', they: 'شموا', youmale: 'شميت', youfemale: 'شميت', youplural: 'شميتُم' }, 
+                past: { i: 'شميت', he: 'شم', she: 'شمت', we: 'شمينا', they: 'شموا', youmale: 'شميت', youfemale: 'شميتي', youplural: 'شميتوا' }, 
                 present: { i: 'أشم', he: 'يشم', she: 'تشم', we: 'نشم', they: 'يشموا', youmale: 'تشم', youfemale: 'تشمي', youplural: 'تشموا' }, 
-                future: { i: 'بدي أشم', he: 'بدو يشم', she: 'بدها تشم', we: 'بدنا نشم', they: 'بدهم يشموا', youmale: 'بدك تشم', youfemale: 'بدك تشمي', youplural: 'بدكم تشموا' } 
+                future: { i: 'بدي أشم', he: 'بدو يشم', she: 'بدها تشم', we: 'بدنا نشم', they: 'بدهن يشموا', youmale: 'بدك تشم', youfemale: 'بدك تشمي', youplural: 'بدكن تشموا' } 
             },
             12: { 
-                past: { i: 'نطرت', he: 'نطر', she: 'نطرت', we: 'نطرنا', they: 'نطروا', youmale: 'نطرت', youfemale: 'نطرت', youplural: 'نطرتم' }, 
+                past: { i: 'نطرت', he: 'نطر', she: 'نطرت', we: 'نطرنا', they: 'نطروا', youmale: 'نطرت', youfemale: 'نطرتي', youplural: 'نطرتوا' }, 
                 present: { i: 'أنطر', he: 'ينطر', she: 'تنطر', we: 'ننطر', they: 'ينطروا', youmale: 'تنطر', youfemale: 'تنطري', youplural: 'تنطروا' }, 
-                future: { i: 'بدي أنطر', he: 'بدو ينطر', she: 'بدها تنطر', we: 'بدنا ننطر', they: 'بدهم ينطروا', youmale: 'بدك تنطر', youfemale: 'بدك تنطري', youplural: 'بدكم تنطروا' } 
+                future: { i: 'بدي أنطر', he: 'بدو ينطر', she: 'بدها تنطر', we: 'بدنا ننطر', they: 'بدهن ينطروا', youmale: 'بدك تنطر', youfemale: 'بدك تنطري', youplural: 'بدكن تنطروا' } 
             },
             13: { 
-                past: { i: 'وقفت', he: 'وقف', she: 'وقفت', we: 'وقفنا', they: 'وقفوا', youmale: 'وقفت', youfemale: 'وقفت', youplural: 'وقفتم' }, 
+                past: { i: 'وقفت', he: 'وقف', she: 'وقفت', we: 'وقفنا', they: 'وقفوا', youmale: 'وقفت', youfemale: 'وقفتي', youplural: 'وقفتوا' }, 
                 present: { i: 'أوقف', he: 'يوقف', she: 'توقف', we: 'نوقف', they: 'يوقفوا', youmale: 'توقف', youfemale: 'توقفي', youplural: 'توقفوا' }, 
-                future: { i: 'بدي أوقف', he: 'بدو يوقف', she: 'بدها توقف', we: 'بدنا نوقف', they: 'بدهم يوقفوا', youmale: 'بدك توقف', youfemale: 'بدك توقفي', youplural: 'بدكم تووقفوا' } 
+                future: { i: 'بدي أوقف', he: 'بدو يوقف', she: 'بدها توقف', we: 'بدنا نوقف', they: 'بدهن يوقفوا', youmale: 'بدك توقف', youfemale: 'بدك توقفي', youplural: 'بدكن توقفوا' } 
             },
             14: { 
-                past: { i: 'قعدت', he: 'قعد', she: 'قعدت', we: 'قعدنا', they: 'قعدوا', youmale: 'قعدت', youfemale: 'قعدت', youplural: 'قعدتم' }, 
+                past: { i: 'قعدت', he: 'قعد', she: 'قعدت', we: 'قعدنا', they: 'قعدوا', youmale: 'قعدت', youfemale: 'قعدتي', youplural: 'قعدتوا' }, 
                 present: { i: 'أقعد', he: 'يقعد', she: 'تقعد', we: 'نقعد', they: 'يقعدوا', youmale: 'تقعد', youfemale: 'تقعدي', youplural: 'تقعدوا' }, 
-                future: { i: 'بدي أقعد', he: 'بدو يقعد', she: 'بدها تقعد', we: 'بدنا نقعد', they: 'بدهم يقعدوا', youmale: 'بدك تقعد', youfemale: 'بدك تقعدي', youplural: 'بدكم تقعدوا' } 
+                future: { i: 'بدي أقعد', he: 'بدو يقعد', she: 'بدها تقعد', we: 'بدنا نقعد', they: 'بدهن يقعدوا', youmale: 'بدك تقعد', youfemale: 'بدك تقعدي', youplural: 'بدكن تقعدوا' } 
             },
             15: { 
-                // "want" has no separate past/future in the dialect; every tense uses the same subject form.
-                past: { i: 'بدي', he: 'بدو', she: 'بدها', we: 'بدنا', they: 'بدهم', youmale: 'بدك', youfemale: 'بدك', youplural: 'بدكم' }, 
-                present: { i: 'بدي', he: 'بدو', she: 'بدها', we: 'بدنا', they: 'بدهم', youmale: 'بدك', youfemale: 'بدك', youplural: 'بدكم' }, 
-                future: { i: 'بدي', he: 'بدو', she: 'بدها', we: 'بدنا', they: 'بدهم', youmale: 'بدك', youfemale: 'بدك', youplural: 'بدكم' } 
+                // "want": the past adds «كان»; the future is the present form.
+                past: { i: 'كان بدي', he: 'كان بدو', she: 'كان بدها', we: 'كان بدنا', they: 'كان بدهن', youmale: 'كان بدك', youfemale: 'كان بدك', youplural: 'كان بدكن' }, 
+                present: { i: 'بدي', he: 'بدو', she: 'بدها', we: 'بدنا', they: 'بدهن', youmale: 'بدك', youfemale: 'بدك', youplural: 'بدكن' }, 
+                future: { i: 'بدي', he: 'بدو', she: 'بدها', we: 'بدنا', they: 'بدهن', youmale: 'بدك', youfemale: 'بدك', youplural: 'بدكن' } 
             },
             16: { 
-                past: { i: 'مشيت', he: 'مشى', she: 'مشت', we: 'مشينا', they: 'مشوا', youmale: 'مشيت', youfemale: 'مشيت', youplural: 'مشيتُم' }, 
-                present: { i: 'أمشِي', he: 'يمشي', she: 'تمشي', we: 'نمشي', they: 'يمشوا', youmale: 'تمشي', youfemale: 'تمشي', youplural: 'تمشوا' }, 
-                future: { i: 'بدي أمشي', he: 'بدو يمشي', she: 'بدها تمشي', we: 'بدنا نمشي', they: 'بدهم يمشوا', youmale: 'بدك تمشي', youfemale: 'بدك تمشي', youplural: 'بدكم تمشوا' } 
+                past: { i: 'مشيت', he: 'مشي', she: 'مشيت', we: 'مشينا', they: 'مشيوا', youmale: 'مشيت', youfemale: 'مشيتي', youplural: 'مشيتوا' }, 
+                present: { i: 'أمشي', he: 'يمشي', she: 'تمشي', we: 'نمشي', they: 'يمشوا', youmale: 'تمشي', youfemale: 'تمشي', youplural: 'تمشوا' }, 
+                future: { i: 'بدي أمشي', he: 'بدو يمشي', she: 'بدها تمشي', we: 'بدنا نمشي', they: 'بدهن يمشوا', youmale: 'بدك تمشي', youfemale: 'بدك تمشي', youplural: 'بدكن تمشوا' } 
             },
             17: { 
-                past: { i: 'ركضت', he: 'ركض', she: 'ركضت', we: 'ركضنا', they: 'ركضوا', youmale: 'ركضت', youfemale: 'ركضت', youplural: 'ركضتم' }, 
+                past: { i: 'ركضت', he: 'ركض', she: 'ركضت', we: 'ركضنا', they: 'ركضوا', youmale: 'ركضت', youfemale: 'ركضتي', youplural: 'ركضتوا' }, 
                 present: { i: 'أركض', he: 'يركض', she: 'تركض', we: 'نركض', they: 'يركضوا', youmale: 'تركض', youfemale: 'تركضي', youplural: 'تركضوا' }, 
-                future: { i: 'بدي أركض', he: 'بدو يركض', she: 'بدها تركض', we: 'بدنا نركض', they: 'بدهم يركضوا', youmale: 'بدك تركض', youfemale: 'بدك تركضي', youplural: 'بدكم تركضوا' } 
+                future: { i: 'بدي أركض', he: 'بدو يركض', she: 'بدها تركض', we: 'بدنا نركض', they: 'بدهن يركضوا', youmale: 'بدك تركض', youfemale: 'بدك تركضي', youplural: 'بدكن تركضوا' } 
             },
             18: { 
-                past: { i: 'زحفت', he: 'زحف', she: 'زحفت', we: 'زحفنا', they: 'زحفوا', youmale: 'زحفت', youfemale: 'زحفت', youplural: 'زحفتم' }, 
+                past: { i: 'زحفت', he: 'زحف', she: 'زحفت', we: 'زحفنا', they: 'زحفوا', youmale: 'زحفت', youfemale: 'زحفتي', youplural: 'زحفتوا' }, 
                 present: { i: 'أزحف', he: 'يزحف', she: 'تزحف', we: 'نزحف', they: 'يزحفوا', youmale: 'تزحف', youfemale: 'تزحفي', youplural: 'تزحفوا' }, 
-                future: { i: 'بدي أزحف', he: 'بدو يزحف', she: 'بدها تزحف', we: 'بدنا نزحف', they: 'بدهم يزحفوا', youmale: 'بدك تزحف', youfemale: 'بدك تزحفي', youplural: 'بدكم تزحفوا' } 
+                future: { i: 'بدي أزحف', he: 'بدو يزحف', she: 'بدها تزحف', we: 'بدنا نزحف', they: 'بدهن يزحفوا', youmale: 'بدك تزحف', youfemale: 'بدك تزحفي', youplural: 'بدكن تزحفوا' } 
             },
             19: { 
-                past: { i: 'نزلت', he: 'نزل', she: 'نزلت', we: 'نزلنا', they: 'نزلوا', youmale: 'نزلت', youfemale: 'نزلت', youplural: 'نزلتم' }, 
-                present: { i: 'أنزل', he: 'ينزل', she: 'تنزل', we: 'ننزل', they: 'ينزلوا', youmale: 'تنزل', youfemale: 'تنقلي', youplural: 'تنزلوا' }, 
-                future: { i: 'بدي أنزل', he: 'بدو ينزل', she: 'بدها تنزل', we: 'بدنا ننزل', they: 'بدهم ينزلوا', youmale: 'بدك تنزل', youfemale: 'بدك تنزلي', youplural: 'بدكم تنزلوا' } 
+                past: { i: 'نزلت', he: 'نزل', she: 'نزلت', we: 'نزلنا', they: 'نزلوا', youmale: 'نزلت', youfemale: 'نزلتي', youplural: 'نزلتوا' }, 
+                present: { i: 'أنزل', he: 'ينزل', she: 'تنزل', we: 'ننزل', they: 'ينزلوا', youmale: 'تنزل', youfemale: 'تنزلي', youplural: 'تنزلوا' }, 
+                future: { i: 'بدي أنزل', he: 'بدو ينزل', she: 'بدها تنزل', we: 'بدنا ننزل', they: 'بدهن ينزلوا', youmale: 'بدك تنزل', youfemale: 'بدك تنزلي', youplural: 'بدكن تنزلوا' } 
             },
             20: { 
-                past: { i: 'طلعت', he: 'طلع', she: 'طلعت', we: 'طلعنا', they: 'طلعوا', youmale: 'طلعت', youfemale: 'طلعت', youplural: 'طلعتم' }, 
+                past: { i: 'طلعت', he: 'طلع', she: 'طلعت', we: 'طلعنا', they: 'طلعوا', youmale: 'طلعت', youfemale: 'طلعتي', youplural: 'طلعتوا' }, 
                 present: { i: 'أطلع', he: 'يطلع', she: 'تطلع', we: 'نطلع', they: 'يطلعوا', youmale: 'تطلع', youfemale: 'تطلعي', youplural: 'تطلعوا' }, 
-                future: { i: 'بدي أطلع', he: 'بدو يطلع', she: 'بدها تطلع', we: 'بدنا نطلع', they: 'بدهم يطلعوا', youmale: 'بدك تطلع', youfemale: 'بدك تطلعي', youplural: 'بدكم تطلعوا' } 
+                future: { i: 'بدي أطلع', he: 'بدو يطلع', she: 'بدها تطلع', we: 'بدنا نطلع', they: 'بدهن يطلعوا', youmale: 'بدك تطلع', youfemale: 'بدك تطلعي', youplural: 'بدكن تطلعوا' } 
             },
             21: { 
-                past: { i: 'نطيت', he: 'نط', she: 'نطت', we: 'نطينا', they: 'نطوا', youmale: 'نطيت', youfemale: 'نطيت', youplural: 'نطيتُم' }, 
+                past: { i: 'نطيت', he: 'نط', she: 'نطت', we: 'نطينا', they: 'نطوا', youmale: 'نطيت', youfemale: 'نطيتي', youplural: 'نطيتوا' }, 
                 present: { i: 'أنط', he: 'ينط', she: 'تنط', we: 'ننط', they: 'ينطوا', youmale: 'تنط', youfemale: 'تنطي', youplural: 'تنطوا' }, 
-                future: { i: 'بدي أنط', he: 'بدو ينط', she: 'بدها تنط', we: 'بدنا ننط', they: 'بدهم ينطوا', youmale: 'بدك تنط', youfemale: 'بدك تنطي', youplural: 'بدكم تنطوا' } 
+                future: { i: 'بدي أنط', he: 'بدو ينط', she: 'بدها تنط', we: 'بدنا ننط', they: 'بدهن ينطوا', youmale: 'بدك تنط', youfemale: 'بدك تنطي', youplural: 'بدكن تنطوا' } 
             },
             22: { 
-                past: { i: 'تسلوقت', he: 'تسلق', she: 'تسلوقت', we: 'تسلوقنا', they: 'تسلوقوا', youmale: 'تسلوقت', youfemale: 'تسلوقت', youplural: 'تسلوقتُم' }, // أو تسلقت
-                present: { i: 'أتسلق', he: 'يتسلق', she: 'تسلق', we: 'نتسلق', they: 'يتسلقوا', youmale: 'تسلق', youfemale: 'تسلقي', youplural: 'تسلقوا' }, 
-                future: { i: 'بدي أتسلق', he: 'بدو يتسلق', she: 'بدها تسلق', we: 'بدنا نتسلق', they: 'بدهم يتسلقوا', youmale: 'بدك تسلق', youfemale: 'بدك تسلقي', youplural: 'بدكم تسلقوا' } 
+                past: { i: 'تسلقت', he: 'تسلق', she: 'تسلقت', we: 'تسلقنا', they: 'تسلقوا', youmale: 'تسلقت', youfemale: 'تسلقتي', youplural: 'تسلقتوا' }, // أو تسلقت
+                present: { i: 'أتسلق', he: 'يتسلق', she: 'تتسلق', we: 'نتسلق', they: 'يتسلقوا', youmale: 'تتسلق', youfemale: 'تتسلقي', youplural: 'تتسلقوا' }, 
+                future: { i: 'بدي أتسلق', he: 'بدو يتسلق', she: 'بدها تتسلق', we: 'بدنا نتسلق', they: 'بدهن يتسلقوا', youmale: 'بدك تتسلق', youfemale: 'بدك تتسلقي', youplural: 'بدكن تتسلقوا' } 
             },
             23: { 
-                past: { i: 'خلطت', he: 'خلط', she: 'خلطت', we: 'خلطنا', they: 'خلطوا', youmale: 'خلطت', youfemale: 'خلطت', youplural: 'خلطتم' }, 
+                past: { i: 'خلطت', he: 'خلط', she: 'خلطت', we: 'خلطنا', they: 'خلطوا', youmale: 'خلطت', youfemale: 'خلطتي', youplural: 'خلطتوا' }, 
                 present: { i: 'أخلط', he: 'يخلط', she: 'تخلط', we: 'نخلط', they: 'يخلطوا', youmale: 'تخلط', youfemale: 'تخلطي', youplural: 'تخلطوا' }, 
-                future: { i: 'بدي أخلط', he: 'بدو يخلط', she: 'بدها تخلط', we: 'بدنا نخلط', they: 'بدهم يخلطوا', youmale: 'بدك تخلط', youfemale: 'بدك تخلطي', youplural: 'بدكم تخلطوا' } 
+                future: { i: 'بدي أخلط', he: 'بدو يخلط', she: 'بدها تخلط', we: 'بدنا نخلط', they: 'بدهن يخلطوا', youmale: 'بدك تخلط', youfemale: 'بدك تخلطي', youplural: 'بدكن تخلطوا' } 
             },
             24: { 
-                past: { i: 'قطعت', he: 'قطع', she: 'قطعت', we: 'قطعنا', they: 'قطعوا', youmale: 'قطعت', youfemale: 'قطعت', youplural: 'قطعتُم' }, 
+                past: { i: 'قطعت', he: 'قطع', she: 'قطعت', we: 'قطعنا', they: 'قطعوا', youmale: 'قطعت', youfemale: 'قطعتي', youplural: 'قطعتوا' }, 
                 present: { i: 'أقطع', he: 'يقطع', she: 'تقطع', we: 'نقطع', they: 'يقطعوا', youmale: 'تقطع', youfemale: 'تقطعي', youplural: 'تقطعوا' }, 
-                future: { i: 'بدي أقطع', he: 'بدو يقطع', she: 'بدها تقطع', we: 'بدنا نقطع', they: 'بدهم يقطعوا', youmale: 'بدك تقطع', youfemale: 'بدك تقطعي', youplural: 'بدكم تقطعوا' } 
+                future: { i: 'بدي أقطع', he: 'بدو يقطع', she: 'بدها تقطع', we: 'بدنا نقطع', they: 'بدهن يقطعوا', youmale: 'بدك تقطع', youfemale: 'بدك تقطعي', youplural: 'بدكن تقطعوا' } 
             },
             25: { 
-                past: { i: 'خبزت', he: 'خبز', she: 'خبزت', we: 'خبزنا', they: 'خبزوا', youmale: 'خبزت', youfemale: 'خبزت', youplural: 'خبزتم' }, 
+                past: { i: 'خبزت', he: 'خبز', she: 'خبزت', we: 'خبزنا', they: 'خبزوا', youmale: 'خبزت', youfemale: 'خبزتي', youplural: 'خبزتوا' }, 
                 present: { i: 'أخبز', he: 'يخبز', she: 'تخبز', we: 'نخبز', they: 'يخبزوا', youmale: 'تخبز', youfemale: 'تخبزي', youplural: 'تخبزوا' }, 
-                future: { i: 'بدي أخبز', he: 'بدو يخبز', she: 'بدها تخبز', we: 'بدنا نخبز', they: 'بدهم يخبزوا', youmale: 'بدك تخبز', youfemale: 'بدك تخبزي', youplural: 'بدكم تخبزوا' } 
+                future: { i: 'بدي أخبز', he: 'بدو يخبز', she: 'بدها تخبز', we: 'بدنا نخبز', they: 'بدهن يخبزوا', youmale: 'بدك تخبز', youfemale: 'بدك تخبزي', youplural: 'بدكن تخبزوا' } 
             },
             26: { 
-                past: { i: 'طبخت', he: 'طبخ', she: 'طبخت', we: 'طبخنا', they: 'طبخوا', youmale: 'طبخت', youfemale: 'طبخت', youplural: 'طبختم' }, 
+                past: { i: 'طبخت', he: 'طبخ', she: 'طبخت', we: 'طبخنا', they: 'طبخوا', youmale: 'طبخت', youfemale: 'طبختي', youplural: 'طبختوا' }, 
                 present: { i: 'أطبخ', he: 'يطبخ', she: 'تطبخ', we: 'نطبخ', they: 'يطبخوا', youmale: 'تطبخ', youfemale: 'تطبخي', youplural: 'تطبخوا' }, 
-                future: { i: 'بدي أطبخ', he: 'بدو يطبخ', she: 'بدها تطبخ', we: 'بدنا نطبخ', they: 'بدهم يطبخوا', youmale: 'بدك تطبخ', youfemale: 'بدك تطبخي', youplural: 'بدكم تطبخوا' } 
+                future: { i: 'بدي أطبخ', he: 'بدو يطبخ', she: 'بدها تطبخ', we: 'بدنا نطبخ', they: 'بدهن يطبخوا', youmale: 'بدك تطبخ', youfemale: 'بدك تطبخي', youplural: 'بدكن تطبخوا' } 
             },
             27: { 
-                past: { i: 'أشرت', he: 'أشر', she: 'أشرت', we: 'أشرنا', they: 'أشروا', youmale: 'أشرت', youfemale: 'أشرت', youplural: 'أشرتُم' }, 
-                present: { i: 'أأشر', he: 'ياشر', she: 'تأشر', we: 'ناشر', they: 'ياشروا', youmale: 'تأشر', youfemale: 'تأشري', youplural: 'تأشروا' }, 
-                future: { i: 'بدي أأشر', he: 'بدو ياشر', she: 'بدها تأشر', we: 'بدنا ناشر', they: 'بدهم ياشروا', youmale: 'بدك تأشر', youfemale: 'بدك تأشري', youplural: 'بدكم تأشروا' } 
+                past: { i: 'أشرت', he: 'أشر', she: 'أشرت', we: 'أشرنا', they: 'أشروا', youmale: 'أشرت', youfemale: 'أشرتي', youplural: 'أشرتوا' }, 
+                present: { i: 'أشر', he: 'يأشر', she: 'تأشر', we: 'نأشر', they: 'يأشروا', youmale: 'تأشر', youfemale: 'تأشري', youplural: 'تأشروا' }, 
+                future: { i: 'بدي أشر', he: 'بدو يأشر', she: 'بدها تأشر', we: 'بدنا نأشر', they: 'بدهن يأشروا', youmale: 'بدك تأشر', youfemale: 'بدك تأشري', youplural: 'بدكن تأشروا' } 
             },
             28: { 
-                past: { i: 'اخترت', he: 'اختار', she: 'اختارت', we: 'اخترنا', they: 'اختاروا', youmale: 'اخترت', youfemale: 'اخترت', youplural: 'اخترتم' }, 
+                past: { i: 'اخترت', he: 'اختار', she: 'اختارت', we: 'اخترنا', they: 'اختاروا', youmale: 'اخترت', youfemale: 'اخترتي', youplural: 'اخترتوا' }, 
                 present: { i: 'أختار', he: 'يختار', she: 'تختار', we: 'نختار', they: 'يختاروا', youmale: 'تختار', youfemale: 'تختاري', youplural: 'تختاروا' }, 
-                future: { i: 'بدي أختار', he: 'بدو يختار', she: 'بدها تختار', we: 'بدنا نختار', they: 'بدهم يختاروا', youmale: 'بدك تختار', youfemale: 'بدك تختاري', youplural: 'بدكم تختاروا' } 
+                future: { i: 'بدي أختار', he: 'بدو يختار', she: 'بدها تختار', we: 'بدنا نختار', they: 'بدهن يختاروا', youmale: 'بدك تختار', youfemale: 'بدك تختاري', youplural: 'بدكن تختاروا' } 
             },
             29: { 
-                past: { i: 'حكيت', he: 'حكى', she: 'حكت', we: 'حكينا', they: 'حكوا', youmale: 'حكيت', youfemale: 'حكيت', youplural: 'حكيتُم' }, 
+                past: { i: 'حكيت', he: 'حكي', she: 'حكيت', we: 'حكينا', they: 'حكيوا', youmale: 'حكيت', youfemale: 'حكيتي', youplural: 'حكيتوا' }, 
                 present: { i: 'أحكي', he: 'يحكي', she: 'تحكي', we: 'نحكي', they: 'يحكوا', youmale: 'تحكي', youfemale: 'تحكي', youplural: 'تحكوا' }, 
-                future: { i: 'بدي أحكي', he: 'بدو يحكي', she: 'بدها تحكي', we: 'بدنا نحكي', they: 'بدهم يحكوا', youmale: 'بدك تحكي', youfemale: 'بدك تحكي', youplural: 'بدكم تحكوا' } 
+                future: { i: 'بدي أحكي', he: 'بدو يحكي', she: 'بدها تحكي', we: 'بدنا نحكي', they: 'بدهن يحكوا', youmale: 'بدك تحكي', youfemale: 'بدك تحكي', youplural: 'بدكن تحكوا' } 
             },
             30: { 
-                past: { i: 'لعبت', he: 'لعب', she: 'لعبت', we: 'لعبنا', they: 'لعبوا', youmale: 'لعبت', youfemale: 'لعبت', youplural: 'لعبتم' }, 
+                past: { i: 'لعبت', he: 'لعب', she: 'لعبت', we: 'لعبنا', they: 'لعبوا', youmale: 'لعبت', youfemale: 'لعبتي', youplural: 'لعبتوا' }, 
                 present: { i: 'ألعب', he: 'يلعب', she: 'تلعب', we: 'نلعب', they: 'يلعبوا', youmale: 'تلعب', youfemale: 'تلعبي', youplural: 'تلعبوا' }, 
-                future: { i: 'بدي ألعب', he: 'بدو يلعب', she: 'بدها تلعب', we: 'بدنا نلعب', they: 'بدهم يلعبوا', youmale: 'بدك تلعب', youfemale: 'بدك تلعبي', youplural: 'بدكم تلعبوا' } 
+                future: { i: 'بدي ألعب', he: 'بدو يلعب', she: 'بدها تلعب', we: 'بدنا نلعب', they: 'بدهن يلعبوا', youmale: 'بدك تلعب', youfemale: 'بدك تلعبي', youplural: 'بدكن تلعبوا' } 
             },
             31: { 
-                past: { i: 'مسكت', he: 'مسك', she: 'مسكت', we: 'مسكنا', they: 'مسكوا', youmale: 'مسكت', youfemale: 'مسكت', youplural: 'مسكتم' }, 
+                past: { i: 'مسكت', he: 'مسك', she: 'مسكت', we: 'مسكنا', they: 'مسكوا', youmale: 'مسكت', youfemale: 'مسكتي', youplural: 'مسكتوا' }, 
                 present: { i: 'أمسك', he: 'يمسك', she: 'تمسك', we: 'نمسك', they: 'يمسكوا', youmale: 'تمسك', youfemale: 'تمسكي', youplural: 'تمسكوا' }, 
-                future: { i: 'بدي أمسك', he: 'بدو يمسك', she: 'بدها تمسك', we: 'بدنا نمسك', they: 'بدهم يمسكوا', youmale: 'بدك تمسك', youfemale: 'بدك تمسكي', youplural: 'بدكم تمسكوا' } 
+                future: { i: 'بدي أمسك', he: 'بدو يمسك', she: 'بدها تمسك', we: 'بدنا نمسك', they: 'بدهن يمسكوا', youmale: 'بدك تمسك', youfemale: 'بدك تمسكي', youplural: 'بدكن تمسكوا' } 
             },
             32: { 
-                past: { i: 'فرشيت', he: 'فرشى', she: 'فرشت', we: 'فرشينا', they: 'فرشوا', youmale: 'فرشيت', youfemale: 'فرشيت', youplural: 'فرشيتُم' }, 
+                past: { i: 'فرشيت', he: 'فرشى', she: 'فرشت', we: 'فرشينا', they: 'فرشوا', youmale: 'فرشيت', youfemale: 'فرشيتي', youplural: 'فرشيتوا' }, 
                 present: { i: 'أفرشي', he: 'يفرشي', she: 'تفرشي', we: 'نفرشي', they: 'يفرشوا', youmale: 'تفرشي', youfemale: 'تفرشي', youplural: 'تفرشوا' }, 
-                future: { i: 'بدي أفرشي', he: 'بدو يفرشي', she: 'بدها تفرشي', we: 'بدنا نفرشي', they: 'بدهم يفرشوا', youmale: 'بدك تفرشي', youfemale: 'بدك تفرشي', youplural: 'بدكم تفرشوا' } 
+                future: { i: 'بدي أفرشي', he: 'بدو يفرشي', she: 'بدها تفرشي', we: 'بدنا نفرشي', they: 'بدهن يفرشوا', youmale: 'بدك تفرشي', youfemale: 'بدك تفرشي', youplural: 'بدكن تفرشوا' } 
             },
             33: { 
-                past: { i: 'نفخت', he: 'نفخ', she: 'نفخت', we: 'نفخنا', they: 'نفخوا', youmale: 'نفخت', youfemale: 'نفخت', youplural: 'نفختم' }, 
+                past: { i: 'نفخت', he: 'نفخ', she: 'نفخت', we: 'نفخنا', they: 'نفخوا', youmale: 'نفخت', youfemale: 'نفختي', youplural: 'نفختوا' }, 
                 present: { i: 'أنفخ', he: 'ينفخ', she: 'تنفخ', we: 'ننفخ', they: 'ينفخوا', youmale: 'تنفخ', youfemale: 'تنفخي', youplural: 'تنفخوا' }, 
-                future: { i: 'بدي أنفخ', he: 'بدو ينفخ', she: 'بدها تنفخ', we: 'بدنا ننفخ', they: 'بدهم ينفخوا', youmale: 'بدك تنفخ', youfemale: 'بدك تنفخي', youplural: 'بدكم تنفخوا' } 
+                future: { i: 'بدي أنفخ', he: 'بدو ينفخ', she: 'بدها تنفخ', we: 'بدنا ننفخ', they: 'بدهن ينفخوا', youmale: 'بدك تنفخ', youfemale: 'بدك تنفخي', youplural: 'بدكن تنفخوا' } 
             },
             34: { 
-                past: { i: 'بكيت', he: 'بكى', she: 'بكت', we: 'بكينا', they: 'بكوا', youmale: 'بكيت', youfemale: 'بكيت', youplural: 'بكيتُم' }, 
+                past: { i: 'بكيت', he: 'بكي', she: 'بكيت', we: 'بكينا', they: 'بكيوا', youmale: 'بكيت', youfemale: 'بكيتي', youplural: 'بكيتوا' }, 
                 present: { i: 'أبكي', he: 'يبكي', she: 'تبكي', we: 'نبكي', they: 'يبكوا', youmale: 'تبكي', youfemale: 'تبكي', youplural: 'تبكوا' }, 
-                future: { i: 'بدي أبكي', he: 'بدو يبكي', she: 'بدها تبكي', we: 'بدنا نبكي', they: 'بدهم يبكوا', youmale: 'بدك تبكي', youfemale: 'بدك تبكي', youplural: 'بدكم تبكوا' } 
+                future: { i: 'بدي أبكي', he: 'بدو يبكي', she: 'بدها تبكي', we: 'بدنا نبكي', they: 'بدهن يبكوا', youmale: 'بدك تبكي', youfemale: 'بدك تبكي', youplural: 'بدكن تبكوا' } 
             },
             35: { 
-                past: { i: 'عيطت', he: 'عيط', she: 'عيطت', we: 'عيطينا', they: 'عيطوا', youmale: 'عيطت', youfemale: 'عيطت', youplural: 'عيطتم' }, 
+                past: { i: 'عيطت', he: 'عيط', she: 'عيطت', we: 'عيطنا', they: 'عيطوا', youmale: 'عيطت', youfemale: 'عيطتي', youplural: 'عيطتوا' }, 
                 present: { i: 'أعيط', he: 'يعيط', she: 'تعيط', we: 'نعيط', they: 'يعيطوا', youmale: 'تعيط', youfemale: 'تعيطي', youplural: 'تعيطوا' }, 
-                future: { i: 'بدي أعيط', he: 'بدو يعيط', she: 'بدها تعيط', we: 'بدنا نعيط', they: 'بدهم يعيطوا', youmale: 'بدك تعيط', youfemale: 'بدك تعيطي', youplural: 'بدكم تعيطوا' } 
+                future: { i: 'بدي أعيط', he: 'بدو يعيط', she: 'بدها تعيط', we: 'بدنا نعيط', they: 'بدهن يعيطوا', youmale: 'بدك تعيط', youfemale: 'بدك تعيطي', youplural: 'بدكن تعيطوا' } 
             },
             36: { 
-                past: { i: 'سلمت', he: 'سلم', she: 'سلمت', we: 'سلمنا', they: 'سلموا', youmale: 'سلمت', youfemale: 'سلمت', youplural: 'سلمتم' }, 
-                present: { i: 'أأسلم', he: 'يسلم', she: 'تسلم', we: 'نسلم', they: 'يسلموا', youmale: 'تسلم', youfemale: 'تسلمي', youplural: 'تسلموا' }, 
-                future: { i: 'بدي أسلم', he: 'بدو يسلم', she: 'بدها تسلم', we: 'بدنا نسلم', they: 'بدهم يسلموا', youmale: 'بدك تسلم', youfemale: 'بدك تسلمي', youplural: 'بدكم تسلموا' } 
+                past: { i: 'سلمت', he: 'سلم', she: 'سلمت', we: 'سلمنا', they: 'سلموا', youmale: 'سلمت', youfemale: 'سلمتي', youplural: 'سلمتوا' }, 
+                present: { i: 'أسلم', he: 'يسلم', she: 'تسلم', we: 'نسلم', they: 'يسلموا', youmale: 'تسلم', youfemale: 'تسلمي', youplural: 'تسلموا' }, 
+                future: { i: 'بدي أسلم', he: 'بدو يسلم', she: 'بدها تسلم', we: 'بدنا نسلم', they: 'بدهن يسلموا', youmale: 'بدك تسلم', youfemale: 'بدك تسلمي', youplural: 'بدكن تسلموا' } 
             },
             37: { 
-                past: { i: 'غنيت', he: 'غنى', she: 'غنت', we: 'غنينا', they: 'غنوا', youmale: 'غنيت', youfemale: 'غنيت', youplural: 'غنيتُم' }, 
+                past: { i: 'غنيت', he: 'غنى', she: 'غنت', we: 'غنينا', they: 'غنوا', youmale: 'غنيت', youfemale: 'غنيتي', youplural: 'غنيتوا' }, 
                 present: { i: 'أغني', he: 'يغني', she: 'تغني', we: 'نغني', they: 'يغنوا', youmale: 'تغني', youfemale: 'تغني', youplural: 'تغنوا' }, 
-                future: { i: 'بدي أغني', he: 'بدو يغني', she: 'بدها تغني', we: 'بدنا نغني', they: 'بدهم يغنوا', youmale: 'بدك تغني', youfemale: 'بدك تغني', youplural: 'بدكم تغنوا' } 
+                future: { i: 'بدي أغني', he: 'بدو يغني', she: 'بدها تغني', we: 'بدنا نغني', they: 'بدهن يغنوا', youmale: 'بدك تغني', youfemale: 'بدك تغني', youplural: 'بدكن تغنوا' } 
             },
             38: { 
-                past: { i: 'صفرت', he: 'صفر', she: 'صفرت', we: 'صفرنا', they: 'صفروا', youmale: 'صفرت', youfemale: 'صفرت', youplural: 'صفرتم' }, 
+                past: { i: 'صفرت', he: 'صفر', she: 'صفرت', we: 'صفرنا', they: 'صفروا', youmale: 'صفرت', youfemale: 'صفرتي', youplural: 'صفرتوا' }, 
                 present: { i: 'أصفر', he: 'يصفر', she: 'تصفر', we: 'نصفر', they: 'يصفروا', youmale: 'تصفر', youfemale: 'تصفري', youplural: 'تصفروا' }, 
-                future: { i: 'بدي أصفر', he: 'بدو يصفر', she: 'بدها تصفر', we: 'بدنا نصفر', they: 'بدهم يصفروا', youmale: 'بدك تصفر', youfemale: 'بدك تصفري', youplural: 'بدكم تصفروا' } 
+                future: { i: 'بدي أصفر', he: 'بدو يصفر', she: 'بدها تصفر', we: 'بدنا نصفر', they: 'بدهن يصفروا', youmale: 'بدك تصفر', youfemale: 'بدك تصفري', youplural: 'بدكن تصفروا' } 
             },
             39: { 
-                past: { i: 'ضحكت', he: 'ضحك', she: 'ضحكت', we: 'ضحكنا', they: 'ضحكوا', youmale: 'ضحكت', youfemale: 'ضحكت', youplural: 'ضحكتم' }, 
+                past: { i: 'ضحكت', he: 'ضحك', she: 'ضحكت', we: 'ضحكنا', they: 'ضحكوا', youmale: 'ضحكت', youfemale: 'ضحكتي', youplural: 'ضحكتوا' }, 
                 present: { i: 'أضحك', he: 'يضحك', she: 'تضحك', we: 'نضحك', they: 'يضحكوا', youmale: 'تضحك', youfemale: 'تضحكي', youplural: 'تضحكوا' }, 
-                future: { i: 'بدي أضحك', he: 'بدو يضحك', she: 'بدها تضحك', we: 'بدنا نضحك', they: 'بدهم يضحكوا', youmale: 'بدك تضحك', youfemale: 'بدك تضحكي', youplural: 'بدكم تضحكوا' } 
+                future: { i: 'بدي أضحك', he: 'بدو يضحك', she: 'بدها تضحك', we: 'بدنا نضحك', they: 'بدهن يضحكوا', youmale: 'بدك تضحك', youfemale: 'بدك تضحكي', youplural: 'بدكن تضحكوا' } 
             },
             40: { 
-                past: { i: 'حضنت', he: 'حضن', she: 'حضنت', we: 'حضنا', they: 'حضنوا', youmale: 'حضنت', youfemale: 'حضنت', youplural: 'حضنتم' }, 
+                past: { i: 'حضنت', he: 'حضن', she: 'حضنت', we: 'حضنا', they: 'حضنوا', youmale: 'حضنت', youfemale: 'حضنتي', youplural: 'حضنتوا' }, 
                 present: { i: 'أحضن', he: 'يحضن', she: 'تحضن', we: 'نحضن', they: 'يحضنوا', youmale: 'تحضن', youfemale: 'تحضني', youplural: 'تحضنوا' }, 
-                future: { i: 'بدي أحضن', he: 'بدو يحضن', she: 'بدها تحضن', we: 'بدنا نحضن', they: 'بدهم يحضنوا', youmale: 'بدك تحضن', youfemale: 'بدك تحضني', youplural: 'بدكم تحضنوا' } 
+                future: { i: 'بدي أحضن', he: 'بدو يحضن', she: 'بدها تحضن', we: 'بدنا نحضن', they: 'بدهن يحضنوا', youmale: 'بدك تحضن', youfemale: 'بدك تحضني', youplural: 'بدكن تحضنوا' } 
             },
             41: { 
-                past: { i: 'بست', he: 'باس', she: 'بست', we: 'بشنا', they: 'باسوا', youmale: 'بست', youfemale: 'بست', youplural: 'بستُم' }, 
+                past: { i: 'بست', he: 'باس', she: 'باست', we: 'بسنا', they: 'باسوا', youmale: 'بست', youfemale: 'بستي', youplural: 'بستوا' }, 
                 present: { i: 'أبوس', he: 'يبوس', she: 'تبوس', we: 'نبوس', they: 'يبوسوا', youmale: 'تبوس', youfemale: 'تبوسي', youplural: 'تبوسوا' }, 
-                future: { i: 'بدي أبوس', he: 'بدو يبوس', she: 'بدها تبوس', we: 'بدنا نبوس', they: 'بدهم يبوسوا', youmale: 'بدك تبوس', youfemale: 'بدك تبوسي', youplural: 'بدكم تبوسوا' } 
+                future: { i: 'بدي أبوس', he: 'بدو يبوس', she: 'بدها تبوس', we: 'بدنا نبوس', they: 'بدهن يبوسوا', youmale: 'بدك تبوس', youfemale: 'بدك تبوسي', youplural: 'بدكن تبوسوا' } 
             },
             42: { 
-                past: { i: 'سألت', he: 'سأل', she: 'سألت', we: 'سألنا', they: 'سألوا', youmale: 'سألت', youfemale: 'سألت', youplural: 'سألتم' }, 
+                past: { i: 'سألت', he: 'سأل', she: 'سألت', we: 'سألنا', they: 'سألوا', youmale: 'سألت', youfemale: 'سألتي', youplural: 'سألتوا' }, 
                 present: { i: 'أسأل', he: 'يسأل', she: 'تسأل', we: 'نسأل', they: 'يسألوا', youmale: 'تسأل', youfemale: 'تسألي', youplural: 'تسألوا' }, 
-                future: { i: 'بدي أسأل', he: 'بدو يسأل', she: 'بدها تسأل', we: 'بدنا نسأل', they: 'بدهم يسألوا', youmale: 'بدك تسأل', youfemale: 'بدك تسألي', youplural: 'بدكم تسألوا' } 
+                future: { i: 'بدي أسأل', he: 'بدو يسأل', she: 'بدها تسأل', we: 'بدنا نسأل', they: 'بدهن يسألوا', youmale: 'بدك تسأل', youfemale: 'بدك تسألي', youplural: 'بدكن تسألوا' } 
             },
             43: { 
-                past: { i: 'كسرت', he: 'كسر', she: 'كسرت', we: 'كسرنا', they: 'كسروا', youmale: 'كسرت', youfemale: 'كسرت', youplural: 'كسرتم' }, 
+                past: { i: 'كسرت', he: 'كسر', she: 'كسرت', we: 'كسرنا', they: 'كسروا', youmale: 'كسرت', youfemale: 'كسرتي', youplural: 'كسرتوا' }, 
                 present: { i: 'أكسر', he: 'يكسر', she: 'تكسر', we: 'نكسر', they: 'يكسروا', youmale: 'تكسر', youfemale: 'تكسري', youplural: 'تكسروا' }, 
-                future: { i: 'بدي أكسر', he: 'بدو يكسر', she: 'بدها تكسر', we: 'بدنا نكسر', they: 'بدهم يكسروا', youmale: 'بدك تكسر', youfemale: 'بدك تكسري', youplural: 'بدكم تكسروا' } 
+                future: { i: 'بدي أكسر', he: 'بدو يكسر', she: 'بدها تكسر', we: 'بدنا نكسر', they: 'بدهن يكسروا', youmale: 'بدك تكسر', youfemale: 'بدك تكسري', youplural: 'بدكن تكسروا' } 
             },
             44: { 
-                past: { i: 'كنست', he: 'كنس', she: 'كنست', we: 'كنسنا', they: 'كنسوا', youmale: 'كنست', youfemale: 'كنست', youplural: 'كنستم' }, 
+                past: { i: 'كنست', he: 'كنس', she: 'كنست', we: 'كنسنا', they: 'كنسوا', youmale: 'كنست', youfemale: 'كنستي', youplural: 'كنستوا' }, 
                 present: { i: 'أكنس', he: 'يكنس', she: 'تكنس', we: 'نكنس', they: 'يكنسوا', youmale: 'تكنس', youfemale: 'تكنسي', youplural: 'تكنسوا' }, 
-                future: { i: 'بدي أكنس', he: 'بدو يكنس', she: 'بدها تكنس', we: 'بدنا نكنس', they: 'بدهم يكنسوا', youmale: 'بدك تكنس', youfemale: 'بدك تكنسي', youplural: 'بدكم تكنسوا' } 
+                future: { i: 'بدي أكنس', he: 'بدو يكنس', she: 'بدها تكنس', we: 'بدنا نكنس', they: 'بدهن يكنسوا', youmale: 'بدك تكنس', youfemale: 'بدك تكنسي', youplural: 'بدكن تكنسوا' } 
             },
             45: { 
-                past: { i: 'مسحت', he: 'مسح', she: 'مسحت', we: 'مسحنا', they: 'مسحوا', youmale: 'مسحت', youfemale: 'مسحت', youplural: 'مسحتم' }, 
+                past: { i: 'مسحت', he: 'مسح', she: 'مسحت', we: 'مسحنا', they: 'مسحوا', youmale: 'مسحت', youfemale: 'مسحتي', youplural: 'مسحتوا' }, 
                 present: { i: 'أمسح', he: 'يمسح', she: 'تمسح', we: 'نمسح', they: 'يمسحوا', youmale: 'تمسح', youfemale: 'تمسحي', youplural: 'تمسحوا' }, 
-                future: { i: 'بدي أمسح', he: 'بدو يمسح', she: 'بدها تمسح', we: 'بدنا نمسح', they: 'بدهم يمسحوا', youmale: 'بدك تمسح', youfemale: 'بدك تمسحي', youplural: 'بدكم تمسحوا' } 
+                future: { i: 'بدي أمسح', he: 'بدو يمسح', she: 'بدها تمسح', we: 'بدنا نمسح', they: 'بدهن يمسحوا', youmale: 'بدك تمسح', youfemale: 'بدك تمسحي', youplural: 'بدكن تمسحوا' } 
             },
             46: { 
-                past: { i: 'اشتريت', he: 'اشتري', she: 'اشترت', we: 'اشترينا', they: 'اشتروا', youmale: 'اشتريت', youfemale: 'اشتريت', youplural: 'اشتريتم' }, 
-                present: { i: 'أشتري', he: 'يشتري', she: 'تشتري', we: 'نشتري', they: 'يستروا', youmale: 'تشتري', youfemale: 'تشتري', youplural: 'تستروا' }, 
-                future: { i: 'بدي أشتري', he: 'بدو يشتري', she: 'بدها تشتري', we: 'بدنا نشتري', they: 'بدهم يشتروا', youmale: 'بدك تشتري', youfemale: 'بدك تشتري', youplural: 'بدكم تشتروا' } 
+                past: { i: 'اشتريت', he: 'اشترى', she: 'اشترت', we: 'اشترينا', they: 'اشتروا', youmale: 'اشتريت', youfemale: 'اشتريتي', youplural: 'اشتريتوا' }, 
+                present: { i: 'أشتري', he: 'يشتري', she: 'تشتري', we: 'نشتري', they: 'يشتروا', youmale: 'تشتري', youfemale: 'تشتري', youplural: 'تشتروا' }, 
+                future: { i: 'بدي أشتري', he: 'بدو يشتري', she: 'بدها تشتري', we: 'بدنا نشتري', they: 'بدهن يشتروا', youmale: 'بدك تشتري', youfemale: 'بدك تشتري', youplural: 'بدكن تشتروا' } 
             },
             47: { 
-                past: { i: 'حملت', he: 'حمل', she: 'حملت', we: 'حملنا', they: 'حملوا', youmale: 'حملت', youfemale: 'حملت', youplural: 'حملتم' }, 
+                past: { i: 'حملت', he: 'حمل', she: 'حملت', we: 'حملنا', they: 'حملوا', youmale: 'حملت', youfemale: 'حملتي', youplural: 'حملتوا' }, 
                 present: { i: 'أحمل', he: 'يحمل', she: 'تحمل', we: 'نحمل', they: 'يحملوا', youmale: 'تحمل', youfemale: 'تحملي', youplural: 'تحملوا' }, 
-                future: { i: 'بدي أحمل', he: 'بدو يحمل', she: 'بدها تحمل', we: 'بدنا نحمل', they: 'بدهم يحملوا', youmale: 'بدك تحمل', youfemale: 'بدك تحملي', youplural: 'بدكم تحملوا' } 
+                future: { i: 'بدي أحمل', he: 'بدو يحمل', she: 'بدها تحمل', we: 'بدنا نحمل', they: 'بدهن يحملوا', youmale: 'بدك تحمل', youfemale: 'بدك تحملي', youplural: 'بدكن تحملوا' } 
             },
             48: { 
-                past: { i: 'عطيت', he: 'عطا', she: 'عطت', we: 'عطينا', they: 'عطوا', youmale: 'عطيت', youfemale: 'عطيت', youplural: 'عطيتُم' }, 
+                past: { i: 'عطيت', he: 'عطى', she: 'عطت', we: 'عطينا', they: 'عطوا', youmale: 'عطيت', youfemale: 'عطيتي', youplural: 'عطيتوا' }, 
                 present: { i: 'أعطي', he: 'يعطي', she: 'تعطي', we: 'نعطي', they: 'يعطوا', youmale: 'تعطي', youfemale: 'تعطي', youplural: 'تعطوا' }, 
-                future: { i: 'بدي أعطي', he: 'بدو يعطي', she: 'بدها تعطي', we: 'بدنا نعطي', they: 'بدهم يعطوا', youmale: 'بدك تعطي', youfemale: 'بدك تعطي', youplural: 'بدكم تعطوا' } 
+                future: { i: 'بدي أعطي', he: 'بدو يعطي', she: 'بدها تعطي', we: 'بدنا نعطي', they: 'بدهن يعطوا', youmale: 'بدك تعطي', youfemale: 'بدك تعطي', youplural: 'بدكن تعطوا' } 
             },
             49: { 
-                past: { i: 'شلت', he: 'شال', she: 'شالت', we: 'شلنا', they: 'شالوا', youmale: 'شلت', youfemale: 'شلت', youplural: 'شلتم' }, 
+                past: { i: 'شلت', he: 'شال', she: 'شالت', we: 'شلنا', they: 'شالوا', youmale: 'شلت', youfemale: 'شلتي', youplural: 'شلتوا' }, 
                 present: { i: 'أشيل', he: 'يشيل', she: 'تشيل', we: 'نشيل', they: 'يشيلوا', youmale: 'تشيل', youfemale: 'تشيلي', youplural: 'تشيلوا' }, 
-                future: { i: 'بدي أشيل', he: 'بدو يشيل', she: 'بدها تشيل', we: 'بدنا نشيل', they: 'بدهم يشيلوا', youmale: 'بدك تشيل', youfemale: 'بدك تشيلي', youplural: 'بدكم تشيلوا' } 
+                future: { i: 'بدي أشيل', he: 'بدو يشيل', she: 'بدها تشيل', we: 'بدنا نشيل', they: 'بدهن يشيلوا', youmale: 'بدك تشيل', youfemale: 'بدك تشيلي', youplural: 'بدكن تشيلوا' } 
             },
             50: { 
-                past: { i: 'فتحت', he: 'فتح', she: 'فتحت', we: 'فتحنا', they: 'فتحوا', youmale: 'فتحت', youfemale: 'فتحت', youplural: 'فتحتم' }, 
+                past: { i: 'فتحت', he: 'فتح', she: 'فتحت', we: 'فتحنا', they: 'فتحوا', youmale: 'فتحت', youfemale: 'فتحتي', youplural: 'فتحتوا' }, 
                 present: { i: 'أفتح', he: 'يفتح', she: 'تفتح', we: 'نفتح', they: 'يفتحوا', youmale: 'تفتح', youfemale: 'تفتحي', youplural: 'تفتحوا' }, 
-                future: { i: 'بدي أفتح', he: 'بدو يفتح', she: 'بدها تفتح', we: 'بدنا نفتح', they: 'بدهم يفتحوا', youmale: 'بدك تفتح', youfemale: 'بدك تفتحي', youplural: 'بدكم تفتحوا' } 
+                future: { i: 'بدي أفتح', he: 'بدو يفتح', she: 'بدها تفتح', we: 'بدنا نفتح', they: 'بدهن يفتحوا', youmale: 'بدك تفتح', youfemale: 'بدك تفتحي', youplural: 'بدكن تفتحوا' } 
             },
             51: { 
-                past: { i: 'سكرت', he: 'سكر', she: 'سكرت', we: 'سكرنا', they: 'سكروا', youmale: 'سكرت', youfemale: 'سكرت', youplural: 'سكرتم' }, 
+                past: { i: 'سكرت', he: 'سكر', she: 'سكرت', we: 'سكرنا', they: 'سكروا', youmale: 'سكرت', youfemale: 'سكرتي', youplural: 'سكرتوا' }, 
                 present: { i: 'أسكر', he: 'يسكر', she: 'تسكر', we: 'نسكر', they: 'يسكروا', youmale: 'تسكر', youfemale: 'تسكري', youplural: 'تسكروا' }, 
-                future: { i: 'بدي أسكر', he: 'بدو يسكر', she: 'بدها تسكر', we: 'بدنا نسكر', they: 'بدهم يسكروا', youmale: 'بدك تسكر', youfemale: 'بدك تسكري', youplural: 'بدكم تسكروا' } 
+                future: { i: 'بدي أسكر', he: 'بدو يسكر', she: 'بدها تسكر', we: 'بدنا نسكر', they: 'بدهن يسكروا', youmale: 'بدك تسكر', youfemale: 'بدك تسكري', youplural: 'بدكن تسكروا' } 
             },
             52: { 
-                past: { i: 'شوطت', he: 'شوط', she: 'شوطت', we: 'شوطنا', they: 'شوطوا', youmale: 'شوطت', youfemale: 'شوطت', youplural: 'شوطتم' }, 
+                past: { i: 'شوطت', he: 'شوط', she: 'شوطت', we: 'شوطنا', they: 'شوطوا', youmale: 'شوطت', youfemale: 'شوطتي', youplural: 'شوطتوا' }, 
                 present: { i: 'أشوط', he: 'يشوط', she: 'تشوط', we: 'نشوط', they: 'يشوطوا', youmale: 'تشوط', youfemale: 'تشوطي', youplural: 'تشوطوا' }, 
-                future: { i: 'بدي أشوط', he: 'بدو يشوط', she: 'بدها تشوط', we: 'بدنا نشوط', they: 'بدهم يشوطوا', youmale: 'بدك تشوط', youfemale: 'بدك تشوطي', youplural: 'بدكم تشوطوا' } 
+                future: { i: 'بدي أشوط', he: 'بدو يشوط', she: 'بدها تشوط', we: 'بدنا نشوط', they: 'بدهن يشوطوا', youmale: 'بدك تشوط', youfemale: 'بدك تشوطي', youplural: 'بدكن تشوطوا' } 
             },
             53: { 
-                past: { i: 'زينت', he: 'زين', she: 'زينت', we: 'زينا', they: 'زينوا', youmale: 'زينت', youfemale: 'زينت', youplural: 'زينتم' }, 
+                past: { i: 'زينت', he: 'زين', she: 'زينت', we: 'زينا', they: 'زينوا', youmale: 'زينت', youfemale: 'زينتي', youplural: 'زينتوا' }, 
                 present: { i: 'أزين', he: 'يزين', she: 'تزين', we: 'نزين', they: 'يزينوا', youmale: 'تزين', youfemale: 'تزيني', youplural: 'تزينوا' }, 
-                future: { i: 'بدي أزين', he: 'بدو يزين', she: 'بدها تزين', we: 'بدنا نزين', they: 'بدهم يزينوا', youmale: 'بدك تزين', youfemale: 'بدك تزيني', youplural: 'بدكم تزينوا' } 
+                future: { i: 'بدي أزين', he: 'بدو يزين', she: 'بدها تزين', we: 'بدنا نزين', they: 'بدهن يزينوا', youmale: 'بدك تزين', youfemale: 'بدك تزيني', youplural: 'بدكن تزينوا' } 
             },
             54: { 
-                past: { i: 'لونت', he: 'لون', she: 'لونت', we: 'لونا', they: 'لونوا', youmale: 'لونت', youfemale: 'لونت', youplural: 'لونتم' }, 
+                past: { i: 'لونت', he: 'لون', she: 'لونت', we: 'لونا', they: 'لونوا', youmale: 'لونت', youfemale: 'لونتي', youplural: 'لونتوا' }, 
                 present: { i: 'ألون', he: 'يلون', she: 'تلون', we: 'نلون', they: 'يلونوا', youmale: 'تلون', youfemale: 'تلوني', youplural: 'تلونوا' }, 
-                future: { i: 'بدي ألون', he: 'بدو يلون', she: 'بدها تلون', we: 'بدنا نلون', they: 'بدهم يلونوا', youmale: 'بدك تلون', youfemale: 'بدك تلوني', youplural: 'بدكم تلونوا' } 
+                future: { i: 'بدي ألون', he: 'بدو يلون', she: 'بدها تلون', we: 'بدنا نلون', they: 'بدهن يلونوا', youmale: 'بدك تلون', youfemale: 'بدك تلوني', youplural: 'بدكن تلونوا' } 
             },
             55: { 
-                past: { i: 'رسمت', he: 'رسم', she: 'رسمت', we: 'رسمنا', they: 'رسموا', youmale: 'رسمت', youfemale: 'رسمت', youplural: 'رسمتم' }, 
+                past: { i: 'رسمت', he: 'رسم', she: 'رسمت', we: 'رسمنا', they: 'رسموا', youmale: 'رسمت', youfemale: 'رسمتي', youplural: 'رسمتوا' }, 
                 present: { i: 'أرسم', he: 'يرسم', she: 'ترسم', we: 'نرسم', they: 'يرسموا', youmale: 'ترسم', youfemale: 'ترسمي', youplural: 'ترسموا' }, 
-                future: { i: 'بدي أرسم', he: 'بدو يرسم', she: 'بدها ترسم', we: 'بدنا نرسم', they: 'بدهم يرسموا', youmale: 'بدك ترسم', youfemale: 'بدك ترسمي', youplural: 'بدكم ترسموا' } 
+                future: { i: 'بدي أرسم', he: 'بدو يرسم', she: 'بدها ترسم', we: 'بدنا نرسم', they: 'بدهن يرسموا', youmale: 'بدك ترسم', youfemale: 'بدك ترسمي', youplural: 'بدكن ترسموا' } 
             },
             56: { 
-                past: { i: 'عديت', he: 'عد', she: 'عدت', we: 'عدنا', they: 'عدوا', youmale: 'عديت', youfemale: 'عديت', youplural: 'عديتم' }, 
+                past: { i: 'عديت', he: 'عد', she: 'عدت', we: 'عدينا', they: 'عدوا', youmale: 'عديت', youfemale: 'عديتي', youplural: 'عديتوا' }, 
                 present: { i: 'أعد', he: 'يعد', she: 'تعد', we: 'نعد', they: 'يعدوا', youmale: 'تعد', youfemale: 'تعدي', youplural: 'تعدوا' }, 
-                future: { i: 'بدي أعد', he: 'بدو يعد', she: 'بدها تعد', we: 'بدنا نعد', they: 'بدهم يعدوا', youmale: 'بدك تعد', youfemale: 'بدك تعدي', youplural: 'بدكم تعدوا' } 
+                future: { i: 'بدي أعد', he: 'بدو يعد', she: 'بدها تعد', we: 'بدنا نعد', they: 'بدهن يعدوا', youmale: 'بدك تعد', youfemale: 'بدك تعدي', youplural: 'بدكن تعدوا' } 
             },
             57: { 
-                past: { i: 'كتبت', he: 'كتب', she: 'كتبت', we: 'كتبنا', they: 'كتبوا', youmale: 'كتبت', youfemale: 'كتبت', youplural: 'كتبتم' }, 
+                past: { i: 'كتبت', he: 'كتب', she: 'كتبت', we: 'كتبنا', they: 'كتبوا', youmale: 'كتبت', youfemale: 'كتبتي', youplural: 'كتبتوا' }, 
                 present: { i: 'أكتب', he: 'يكتب', she: 'تكتب', we: 'نكتب', they: 'يكتبوا', youmale: 'تكتب', youfemale: 'تكتبي', youplural: 'تكتبوا' }, 
-                future: { i: 'بدي أكتب', he: 'بدو يكتب', she: 'بدها تكتب', we: 'بدنا نكتب', they: 'بدهم يكتبوا', youmale: 'بدك تكتب', youfemale: 'بدك تكتبي', youplural: 'بدكم تكتبوا' } 
+                future: { i: 'بدي أكتب', he: 'بدو يكتب', she: 'بدها تكتب', we: 'بدنا نكتب', they: 'بدهن يكتبوا', youmale: 'بدك تكتب', youfemale: 'بدك تكتبي', youplural: 'بدكن تكتبوا' } 
             },
             58: { 
-                past: { i: 'قريت', he: 'قرا', she: 'قرت', we: 'قرينا', they: 'قروا', youmale: 'قريت', youfemale: 'قريت', youplural: 'قريتم' }, 
-                present: { i: 'أقرا', he: 'يقرأ', she: 'تقرأ', we: 'نقرا', they: 'يقرأوا', youmale: 'تقرأ', youfemale: 'تقراي', youplural: 'تقرأوا' }, 
-                future: { i: 'بدي أقرا', he: 'بدو يقرأ', she: 'بدها تقرأ', we: 'بدنا نقرا', they: 'بدهم يقرأوا', youmale: 'بدك تقرأ', youfemale: 'بدك تقراي', youplural: 'بدكم تقرأوا' } 
+                past: { i: 'قريت', he: 'قرا', she: 'قرت', we: 'قرينا', they: 'قروا', youmale: 'قريت', youfemale: 'قريتي', youplural: 'قريتوا' }, 
+                present: { i: 'أقرا', he: 'يقرا', she: 'تقرا', we: 'نقرا', they: 'يقروا', youmale: 'تقرا', youfemale: 'تقري', youplural: 'تقروا' }, 
+                future: { i: 'بدي أقرا', he: 'بدو يقرا', she: 'بدها تقرا', we: 'بدنا نقرا', they: 'بدهن يقروا', youmale: 'بدك تقرا', youfemale: 'بدك تقري', youplural: 'بدكن تقروا' } 
             },
             59: { 
-                past: { i: 'قصيت', he: 'قص', she: 'قصت', we: 'قصينا', they: 'قصوا', youmale: 'قصيت', youfemale: 'قصيت', youplural: 'قصيتم' }, 
+                past: { i: 'قصيت', he: 'قص', she: 'قصت', we: 'قصينا', they: 'قصوا', youmale: 'قصيت', youfemale: 'قصيتي', youplural: 'قصيتوا' }, 
                 present: { i: 'أقص', he: 'يقص', she: 'تقص', we: 'نقص', they: 'يقصوا', youmale: 'تقص', youfemale: 'تقصي', youplural: 'تقصوا' }, 
-                future: { i: 'بدي أقص', he: 'بدو يقص', she: 'بدها تقص', we: 'بدنا نقص', they: 'بدهم يقصوا', youmale: 'بدك تقص', youfemale: 'بدك تقصي', youplural: 'بدكم تقصوا' } 
+                future: { i: 'بدي أقص', he: 'بدو يقص', she: 'بدها تقص', we: 'بدنا نقص', they: 'بدهن يقصوا', youmale: 'بدك تقص', youfemale: 'بدك تقصي', youplural: 'بدكن تقصوا' } 
             },
             60: { 
-                past: { i: 'علمت', he: 'علم', she: 'علمت', we: 'علمنا', they: 'علموا', youmale: 'علمت', youfemale: 'علمت', youplural: 'علمتم' }, 
+                past: { i: 'علمت', he: 'علم', she: 'علمت', we: 'علمنا', they: 'علموا', youmale: 'علمت', youfemale: 'علمتي', youplural: 'علمتوا' }, 
                 present: { i: 'أعلم', he: 'يعلم', she: 'تعلم', we: 'نعلم', they: 'يعلموا', youmale: 'تعلم', youfemale: 'تعلمي', youplural: 'تعلموا' }, 
-                future: { i: 'بدي أعلم', he: 'بدو يعلم', she: 'بدها تعلم', we: 'بدنا نعلم', they: 'بدهم يعلموا', youmale: 'بدك تعلم', youfemale: 'بدك تعلمي', youplural: 'بدكم تعلموا' } 
+                future: { i: 'بدي أعلم', he: 'بدو يعلم', she: 'بدها تعلم', we: 'بدنا نعلم', they: 'بدهن يعلموا', youmale: 'بدك تعلم', youfemale: 'بدك تعلمي', youplural: 'بدكن تعلموا' } 
             },
             61: { 
-                past: { i: 'سقت', he: 'ساق', she: 'ساقت', we: 'سقنا', they: 'ساقوا', youmale: 'سقت', youfemale: 'سقت', youplural: 'سقتم' }, 
+                past: { i: 'سقت', he: 'ساق', she: 'ساقت', we: 'سقنا', they: 'ساقوا', youmale: 'سقت', youfemale: 'سقتي', youplural: 'سقتوا' }, 
                 present: { i: 'أسوق', he: 'يسوق', she: 'تسوق', we: 'نسوق', they: 'يسوقوا', youmale: 'تسوق', youfemale: 'تسوقي', youplural: 'تسوقوا' }, 
-                future: { i: 'بدي أسوق', he: 'بدو يسوق', she: 'بدها تسوق', we: 'بدنا نسوق', they: 'بدهم يسوقوا', youmale: 'بدك تسوق', youfemale: 'بدك تسوقي', youplural: 'بدكم تسوقوا' } 
+                future: { i: 'بدي أسوق', he: 'بدو يسوق', she: 'بدها تسوق', we: 'بدنا نسوق', they: 'بدهن يسوقوا', youmale: 'بدك تسوق', youfemale: 'بدك تسوقي', youplural: 'بدكن تسوقوا' } 
             },
             62: { 
-                past: { i: 'ركبت', he: 'ركب', she: 'ركبت', we: 'ركبنا', they: 'ركبوا', youmale: 'ركبت', youfemale: 'ركبت', youplural: 'ركبتم' }, 
+                past: { i: 'ركبت', he: 'ركب', she: 'ركبت', we: 'ركبنا', they: 'ركبوا', youmale: 'ركبت', youfemale: 'ركبتي', youplural: 'ركبتوا' }, 
                 present: { i: 'أركب', he: 'يركب', she: 'تركب', we: 'نركب', they: 'يركبوا', youmale: 'تركب', youfemale: 'تركبي', youplural: 'تركبوا' }, 
-                future: { i: 'بدي أركب', he: 'بدو يركب', she: 'بدها تركب', we: 'بدنا نركب', they: 'بدهم يركبوا', youmale: 'بدك تركب', youfemale: 'بدك تركبي', youplural: 'بدكم تركبوا' } 
+                future: { i: 'بدي أركب', he: 'بدو يركب', she: 'بدها تركب', we: 'بدنا نركب', they: 'بدهن يركبوا', youmale: 'بدك تركب', youfemale: 'بدك تركبي', youplural: 'بدكن تركبوا' } 
             },
             63: { 
-                past: { i: 'طعميت', he: 'طعمى', she: 'طعمت', we: 'طعمينا', they: 'طعموا', youmale: 'طعميت', youfemale: 'طعميت', youplural: 'طعميتم' }, 
+                past: { i: 'طعميت', he: 'طعمى', she: 'طعمت', we: 'طعمينا', they: 'طعموا', youmale: 'طعميت', youfemale: 'طعميتي', youplural: 'طعميتوا' }, 
                 present: { i: 'أطعمي', he: 'يطعمي', she: 'تطعمي', we: 'نطعمي', they: 'يطعموا', youmale: 'تطعمي', youfemale: 'تطعمي', youplural: 'تطعموا' }, 
-                future: { i: 'بدي أطعمي', he: 'بدو يطعمي', she: 'بدها تطعمي', we: 'بدنا نطعمي', they: 'بدهم يطعموا', youmale: 'بدك تطعمي', youfemale: 'بدك تطعمي', youplural: 'بدكم تطعموا' } 
+                future: { i: 'بدي أطعمي', he: 'بدو يطعمي', she: 'بدها تطعمي', we: 'بدنا نطعمي', they: 'بدهن يطعموا', youmale: 'بدك تطعمي', youfemale: 'بدك تطعمي', youplural: 'بدكن تطعموا' } 
             },
             64: { 
-                past: { i: 'وقعت', he: 'وقع', she: 'وقعت', we: 'وقعنا', they: 'وقعوا', youmale: 'وقعت', youfemale: 'وقعت', youplural: 'وقستم' }, 
+                past: { i: 'وقعت', he: 'وقع', she: 'وقعت', we: 'وقعنا', they: 'وقعوا', youmale: 'وقعت', youfemale: 'وقعتي', youplural: 'وقعتوا' }, 
                 present: { i: 'أوقع', he: 'يوقع', she: 'توقع', we: 'نوقع', they: 'يوقعوا', youmale: 'توقع', youfemale: 'توقعي', youplural: 'توقعوا' }, 
-                future: { i: 'بدي أوقع', he: 'بدو يوقع', she: 'بدها توقع', we: 'بدنا نوقع', they: 'بدهم يوقعوا', youmale: 'بدك توقع', youfemale: 'بدك توقعي', youplural: 'بدكم توقعوا' } 
+                future: { i: 'بدي أوقع', he: 'بدو يوقع', she: 'بدها توقع', we: 'بدنا نوقع', they: 'بدهن يوقعوا', youmale: 'بدك توقع', youfemale: 'بدك توقعي', youplural: 'بدكن توقعوا' } 
             },
             65: { 
-                past: { i: 'رقصت', he: 'رقص', she: 'رقصت', we: 'رقصنا', they: 'رقصوا', youmale: 'رقصت', youfemale: 'رقصت', youplural: 'رقصتم' }, 
+                past: { i: 'رقصت', he: 'رقص', she: 'رقصت', we: 'رقصنا', they: 'رقصوا', youmale: 'رقصت', youfemale: 'رقصتي', youplural: 'رقصتوا' }, 
                 present: { i: 'أرقص', he: 'يرقص', she: 'ترقص', we: 'نرقص', they: 'يرقصوا', youmale: 'ترقص', youfemale: 'ترقصي', youplural: 'ترقصوا' }, 
-                future: { i: 'بدي أرقص', he: 'بدو يرقص', she: 'بدها ترقص', we: 'بدنا نرقص', they: 'بدهم يرقصوا', youmale: 'بدك ترقص', youfemale: 'بدك ترقصي', youplural: 'بدكم ترقصوا' } 
+                future: { i: 'بدي أرقص', he: 'بدو يرقص', she: 'بدها ترقص', we: 'بدنا نرقص', they: 'بدهن يرقصوا', youmale: 'بدك ترقص', youfemale: 'بدك ترقصي', youplural: 'بدكن ترقصوا' } 
             },
             66: { 
-                past: { i: 'عملت', he: 'عمل', she: 'عملت', we: 'عملنا', they: 'عملوا', youmale: 'عملت', youfemale: 'عملت', youplural: 'عملتم' }, 
+                past: { i: 'عملت', he: 'عمل', she: 'عملت', we: 'عملنا', they: 'عملوا', youmale: 'عملت', youfemale: 'عملتي', youplural: 'عملتوا' }, 
                 present: { i: 'أعمل', he: 'يعمل', she: 'تعمل', we: 'نعمل', they: 'يعملوا', youmale: 'تعمل', youfemale: 'تعملي', youplural: 'تعملوا' }, 
-                future: { i: 'بدي أعمل', he: 'بدو يعمل', she: 'بدها تعمل', we: 'بدنا نعمل', they: 'بدهم يعملوا', youmale: 'بدك تعمل', youfemale: 'بدك تعملي', youplural: 'بدكم تعملوا' } 
+                future: { i: 'بدي أعمل', he: 'بدو يعمل', she: 'بدها تعمل', we: 'بدنا نعمل', they: 'بدهن يعملوا', youmale: 'بدك تعمل', youfemale: 'بدك تعملي', youplural: 'بدكن تعملوا' } 
             },
             67: { 
-                past: { i: 'فكرت', he: 'فكر', she: 'فكرت', we: 'فكرنا', they: 'فكروا', youmale: 'فكرت', youfemale: 'فكرت', youplural: 'فكرتم' }, 
+                past: { i: 'فكرت', he: 'فكر', she: 'فكرت', we: 'فكرنا', they: 'فكروا', youmale: 'فكرت', youfemale: 'فكرتي', youplural: 'فكرتوا' }, 
                 present: { i: 'أفكر', he: 'يفكر', she: 'تفكر', we: 'نفكر', they: 'يفكروا', youmale: 'تفكر', youfemale: 'تفكري', youplural: 'تفكروا' }, 
-                future: { i: 'بدي أفكر', he: 'بدو يفكر', she: 'بدها تفكر', we: 'بدنا نفكر', they: 'بدهم يفكروا', youmale: 'بدك تفكر', youfemale: 'بدك تفكري', youplural: 'بدكم تفكروا' } 
+                future: { i: 'بدي أفكر', he: 'بدو يفكر', she: 'بدها تفكر', we: 'بدنا نفكر', they: 'بدهن يفكروا', youmale: 'بدك تفكر', youfemale: 'بدك تفكري', youplural: 'بدكن تفكروا' } 
             },
             68: { 
-                past: { i: 'عملت هوس', he: 'عمل هوس', she: 'عملت هوس', we: 'عملنا هوس', they: 'عملوا هوس', youmale: 'عملت هوس', youfemale: 'عملت هوس', youplural: 'عملتم هوس' }, 
+                past: { i: 'عملت هوس', he: 'عمل هوس', she: 'عملت هوس', we: 'عملنا هوس', they: 'عملوا هوس', youmale: 'عملت هوس', youfemale: 'عملتي هوس', youplural: 'عملتوا هوس' }, 
                 present: { i: 'أعمل هوس', he: 'يعمل هوس', she: 'تعمل هوس', we: 'نعمل هوس', they: 'يعملوا هوس', youmale: 'تعمل هوس', youfemale: 'تعملي هوس', youplural: 'تعملوا هوس' }, 
-                future: { i: 'بدي أعمل هوس', he: 'بدو يعمل هوس', she: 'بدها تعمل هوس', we: 'بدنا نعمل هوس', they: 'بدهم يعملوا هوس', youmale: 'بدك تعمل هوس', youfemale: 'بدك تعملي هوس', youplural: 'بدكم تعملوا هوس' } 
+                future: { i: 'بدي أعمل هوس', he: 'بدو يعمل هوس', she: 'بدها تعمل هوس', we: 'بدنا نعمل هوس', they: 'بدهن يعملوا هوس', youmale: 'بدك تعمل هوس', youfemale: 'بدك تعملي هوس', youplural: 'بدكن تعملوا هوس' } 
             },
             69: { 
-                past: { i: 'وقفت', he: 'وقف', she: 'وقفت', we: 'وقفنا', they: 'وقفوا', youmale: 'وقفت', youfemale: 'وقفت', youplural: 'وقفتم' }, 
+                past: { i: 'وقفت', he: 'وقف', she: 'وقفت', we: 'وقفنا', they: 'وقفوا', youmale: 'وقفت', youfemale: 'وقفتي', youplural: 'وقفتوا' }, 
                 present: { i: 'أوقف', he: 'يوقف', she: 'توقف', we: 'نوقف', they: 'يوقفوا', youmale: 'توقف', youfemale: 'توقفي', youplural: 'توقفوا' }, 
-                future: { i: 'بدي أوقف', he: 'بدو يوقف', she: 'بدها توقف', we: 'بدنا نوقف', they: 'بدهم يوقفوا', youmale: 'بدك توقف', youfemale: 'بدك توقفي', youplural: 'بدكم توقفوا' } 
+                future: { i: 'بدي أوقف', he: 'بدو يوقف', she: 'بدها توقف', we: 'بدنا نوقف', they: 'بدهن يوقفوا', youmale: 'بدك توقف', youfemale: 'بدك توقفي', youplural: 'بدكن توقفوا' } 
             },
             70: { 
-                past: { i: 'حفرت', he: 'حفر', she: 'حفرت', we: 'حفرنا', they: 'حفروا', youmale: 'حفرت', youfemale: 'حفرت', youplural: 'حفرتم' }, 
+                past: { i: 'حفرت', he: 'حفر', she: 'حفرت', we: 'حفرنا', they: 'حفروا', youmale: 'حفرت', youfemale: 'حفرتي', youplural: 'حفرتوا' }, 
                 present: { i: 'أحفر', he: 'يحفر', she: 'تحفر', we: 'نحفر', they: 'يحفروا', youmale: 'تحفر', youfemale: 'تحفري', youplural: 'تحفروا' }, 
-                future: { i: 'بدي أحفر', he: 'بدو يحفر', she: 'بدها تحفر', we: 'بدنا نحفر', they: 'بدهم يحفروا', youmale: 'بدك تحفر', youfemale: 'بدك تحفري', youplural: 'بدكم تحفروا' } 
+                future: { i: 'بدي أحفر', he: 'بدو يحفر', she: 'بدها تحفر', we: 'بدنا نحفر', they: 'بدهن يحفروا', youmale: 'بدك تحفر', youfemale: 'بدك تحفري', youplural: 'بدكن تحفروا' } 
             },
             71: { 
-                past: { i: 'حسيت', he: 'حس', she: 'حست', we: 'حسينا', they: 'حسوا', youmale: 'حسيت', youfemale: 'حسيت', youplural: 'حسيتم' }, 
+                past: { i: 'حسيت', he: 'حس', she: 'حست', we: 'حسينا', they: 'حسوا', youmale: 'حسيت', youfemale: 'حسيتي', youplural: 'حسيتوا' }, 
                 present: { i: 'أحس', he: 'يحس', she: 'تحس', we: 'نحس', they: 'يحسوا', youmale: 'تحس', youfemale: 'تحسي', youplural: 'تحسوا' }, 
-                future: { i: 'بدي أحس', he: 'بدو يحس', she: 'بدها تحس', we: 'بدنا نحس', they: 'بدهم يحسوا', youmale: 'بدك تحس', youfemale: 'بدك تحسي', youplural: 'بدكم تحسوا' } 
+                future: { i: 'بدي أحس', he: 'بدو يحس', she: 'بدها تحس', we: 'بدنا نحس', they: 'بدهن يحسوا', youmale: 'بدك تحس', youfemale: 'بدك تحسي', youplural: 'بدكن تحسوا' } 
             },
             72: { 
-                past: { i: 'صلحت', he: 'صلح', she: 'صلحت', we: 'صلحنا', they: 'صلحوا', youmale: 'صلحت', youfemale: 'صلحت', youplural: 'صلحتم' }, 
+                past: { i: 'صلحت', he: 'صلح', she: 'صلحت', we: 'صلحنا', they: 'صلحوا', youmale: 'صلحت', youfemale: 'صلحتي', youplural: 'صلحتوا' }, 
                 present: { i: 'أصلح', he: 'يصلح', she: 'تصلح', we: 'نصلح', they: 'يصلحوا', youmale: 'تصلح', youfemale: 'تصلحي', youplural: 'تصلحوا' }, 
-                future: { i: 'بدي أصلح', he: 'بدو يصلح', she: 'بدها تصلح', we: 'بدنا نصلح', they: 'بدهم يصلحوا', youmale: 'بدك تصلح', youfemale: 'بدك تصلحي', youplural: 'بدكم تصلحوا' } 
+                future: { i: 'بدي أصلح', he: 'بدو يصلح', she: 'بدها تصلح', we: 'بدنا نصلح', they: 'بدهن يصلحوا', youmale: 'بدك تصلح', youfemale: 'بدك تصلحي', youplural: 'بدكن تصلحوا' } 
             },
             73: { 
-                past: { i: 'فوشت', he: 'فوش', she: 'فوشت', we: 'فوشنا', they: 'فوشوا', youmale: 'فوشت', youfemale: 'فوشت', youplural: 'فوشتم' }, 
+                past: { i: 'فشت', he: 'فاش', she: 'فاشت', we: 'فشنا', they: 'فاشوا', youmale: 'فشت', youfemale: 'فشتي', youplural: 'فشتوا' }, 
                 present: { i: 'أفوش', he: 'يفوش', she: 'تفوش', we: 'نفوش', they: 'يفوشوا', youmale: 'تفوش', youfemale: 'تفوشي', youplural: 'تفوشوا' }, 
-                future: { i: 'بدي أفوش', he: 'بدو يفوش', she: 'بدها تفوش', we: 'بدنا نفوش', they: 'بدهم يفوشوا', youmale: 'بدك تفوش', youfemale: 'بدك تفوشي', youplural: 'بدكم تفوشوا' } 
+                future: { i: 'بدي أفوش', he: 'بدو يفوش', she: 'بدها تفوش', we: 'بدنا نفوش', they: 'بدهن يفوشوا', youmale: 'بدك تفوش', youfemale: 'بدك تفوشي', youplural: 'بدكن تفوشوا' } 
             },
             74: { 
-                past: { i: 'زرعت', he: 'زرع', she: 'زرعت', we: 'زرعنا', they: 'زرعوا', youmale: 'زرعت', youfemale: 'زرعت', youplural: 'زرعتم' }, 
+                past: { i: 'زرعت', he: 'زرع', she: 'زرعت', we: 'زرعنا', they: 'زرعوا', youmale: 'زرعت', youfemale: 'زرعتي', youplural: 'زرعتوا' }, 
                 present: { i: 'أزرع', he: 'يزرع', she: 'تزرع', we: 'نزرع', they: 'يزرعوا', youmale: 'تزرع', youfemale: 'تزرعي', youplural: 'تزرعوا' }, 
-                future: { i: 'بدي أزرع', he: 'بدو يزرع', she: 'بدها تزرع', we: 'بدنا نزرع', they: 'بدهم يزرعوا', youmale: 'بدك تزرع', youfemale: 'بدك تزرعي', youplural: 'بدكم تزرعوا' } 
+                future: { i: 'بدي أزرع', he: 'بدو يزرع', she: 'بدها تزرع', we: 'بدنا نزرع', they: 'بدهن يزرعوا', youmale: 'بدك تزرع', youfemale: 'بدك تزرعي', youplural: 'بدكن تزرعوا' } 
             },
             75: { 
-                past: { i: 'ساعدت', he: 'ساعد', she: 'ساعدت', we: 'ساعدنا', they: 'ساعدوا', youmale: 'ساعدت', youfemale: 'ساعدت', youplural: 'ساعدتم' }, 
+                past: { i: 'ساعدت', he: 'ساعد', she: 'ساعدت', we: 'ساعدنا', they: 'ساعدوا', youmale: 'ساعدت', youfemale: 'ساعدتي', youplural: 'ساعدتوا' }, 
                 present: { i: 'أساعد', he: 'يساعد', she: 'تساعد', we: 'نساعد', they: 'يساعدوا', youmale: 'تساعد', youfemale: 'تساعدي', youplural: 'تساعدوا' }, 
-                future: { i: 'بدي أساعد', he: 'بدو يساعد', she: 'بدها تساعد', we: 'بدنا نساعد', they: 'بدهم يساعدوا', youmale: 'بدك تساعد', youfemale: 'بدك تساعدي', youplural: 'بدكم تساعدوا' } 
+                future: { i: 'بدي أساعد', he: 'بدو يساعد', she: 'بدها تساعد', we: 'بدنا نساعد', they: 'بدهن يساعدوا', youmale: 'بدك تساعد', youfemale: 'بدك تساعدي', youplural: 'بدكن تساعدوا' } 
             },
             76: { 
-                past: { i: 'تعلمت', he: 'تعلم', she: 'تعلمت', we: 'تعلمنا', they: 'تعلموا', youmale: 'تعلمت', youfemale: 'تعلمت', youplural: 'تعلمتم' }, 
+                past: { i: 'تعلمت', he: 'تعلم', she: 'تعلمت', we: 'تعلمنا', they: 'تعلموا', youmale: 'تعلمت', youfemale: 'تعلمتي', youplural: 'تعلمتوا' }, 
                 present: { i: 'أتعلم', he: 'يتعلم', she: 'تتعلم', we: 'نتعلم', they: 'يتعلموا', youmale: 'تتعلم', youfemale: 'تتعلمي', youplural: 'تتعلموا' }, 
-                future: { i: 'بدي أتعلم', he: 'بدو يتعلم', she: 'بدها تتعلم', we: 'بدنا نتععلم', they: 'بدهم يتعلموا', youmale: 'بدك تتعلم', youfemale: 'بدك تتعلمي', youplural: 'بدكم تتعلموا' } 
+                future: { i: 'بدي أتعلم', he: 'بدو يتعلم', she: 'بدها تتعلم', we: 'بدنا نتعلم', they: 'بدهن يتعلموا', youmale: 'بدك تتعلم', youfemale: 'بدك تتعلمي', youplural: 'بدكن تتعلموا' } 
             },
             77: { 
-                past: { i: 'درست', he: 'درس', she: 'درست', we: 'درسنا', they: 'درسوا', youmale: 'درست', youfemale: 'درست', youplural: 'درستم' }, 
+                past: { i: 'درست', he: 'درس', she: 'درست', we: 'درسنا', they: 'درسوا', youmale: 'درست', youfemale: 'درستي', youplural: 'درستوا' }, 
                 present: { i: 'أدرس', he: 'يدرس', she: 'تدرس', we: 'ندرس', they: 'يدرسوا', youmale: 'تدرس', youfemale: 'تدرسي', youplural: 'تدرسوا' }, 
-                future: { i: 'بدي أدرس', he: 'بدو يدرس', she: 'بدها تدرس', we: 'بدنا ندرس', they: 'بدهم يدرسوا', youmale: 'بدك تدرس', youfemale: 'بدك تدرسي', youplural: 'بدكم تدرسوا' } 
+                future: { i: 'بدي أدرس', he: 'بدو يدرس', she: 'بدها تدرس', we: 'بدنا ندرس', they: 'بدهن يدرسوا', youmale: 'بدك تدرس', youfemale: 'بدك تدرسي', youplural: 'بدكن تدرسوا' } 
             },
             78: { 
-                past: { i: 'دورت', he: 'دار', she: 'دارت', we: 'دورينا', they: 'داروا', youmale: 'دورت', youfemale: 'دورت', youplural: 'دورتتم' }, 
+                past: { i: 'درت', he: 'دار', she: 'دارت', we: 'درنا', they: 'داروا', youmale: 'درت', youfemale: 'درتي', youplural: 'درتوا' }, 
                 present: { i: 'أدور', he: 'يدور', she: 'تدور', we: 'ندور', they: 'يدوروا', youmale: 'تدور', youfemale: 'تدوري', youplural: 'تدوروا' }, 
-                future: { i: 'بدي أدور', he: 'بدو يدور', she: 'بدها تدور', we: 'بدنا ندور', they: 'بدهم يدوروا', youmale: 'بدك تدور', youfemale: 'بدك تدوري', youplural: 'بدكم تدوروا' } 
+                future: { i: 'بدي أدور', he: 'بدو يدور', she: 'بدها تدور', we: 'بدنا ندور', they: 'بدهن يدوروا', youmale: 'بدك تدور', youfemale: 'بدك تدوري', youplural: 'بدكن تدوروا' } 
             },
             79: { 
-                past: { i: 'شاركت', he: 'شارك', she: 'شاركت', we: 'شاركنا', they: 'شاركوا', youmale: 'شاركت', youfemale: 'شاركت', youplural: 'شاركتم' }, 
-                present: { i: 'أشارك', he: 'يشارك', she: 'تشارك', we: 'نشارك', they: 'يشاركوا', youmale: 'تشارك', youfemale: 'تشاري', youplural: 'تشاركوا' }, 
-                future: { i: 'بدي أشارك', he: 'بدو يشارك', she: 'بدها تشارك', we: 'بدنا نشارك', they: 'بدهم يشاركوا', youmale: 'بدك تشارك', youfemale: 'بدك تشاركي', youplural: 'بدكم تشاركوا' } 
+                past: { i: 'شاركت', he: 'شارك', she: 'شاركت', we: 'شاركنا', they: 'شاركوا', youmale: 'شاركت', youfemale: 'شاركتي', youplural: 'شاركتوا' }, 
+                present: { i: 'أشارك', he: 'يشارك', she: 'تشارك', we: 'نشارك', they: 'يشاركوا', youmale: 'تشارك', youfemale: 'تشاركي', youplural: 'تشاركوا' }, 
+                future: { i: 'بدي أشارك', he: 'بدو يشارك', she: 'بدها تشارك', we: 'بدنا نشارك', they: 'بدهن يشاركوا', youmale: 'بدك تشارك', youfemale: 'بدك تشاركي', youplural: 'بدكن تشاركوا' } 
             },
             80: { 
-                past: { i: 'قاست', he: 'قاس', she: 'قاست', we: 'قسينا', they: 'قاسوا', youmale: 'قست', youfemale: 'قست', youplural: 'قستم' }, 
+                past: { i: 'قست', he: 'قاس', she: 'قاست', we: 'قسنا', they: 'قاسوا', youmale: 'قست', youfemale: 'قستي', youplural: 'قستوا' }, 
                 present: { i: 'أقيس', he: 'يقيس', she: 'تقيس', we: 'نقيس', they: 'يقيسوا', youmale: 'تقيس', youfemale: 'تقيسي', youplural: 'تقيسوا' }, 
-                future: { i: 'بدي أقيس', he: 'بدو يقيس', she: 'بدها تقيس', we: 'بدنا نقيس', they: 'بدهم يقيسوا', youmale: 'بدك تقيس', youfemale: 'بدك تقيسي', youplural: 'بدكم تقيسوا' } 
+                future: { i: 'بدي أقيس', he: 'بدو يقيس', she: 'بدها تقيس', we: 'بدنا نقيس', they: 'بدهن يقيسوا', youmale: 'بدك تقيس', youfemale: 'بدك تقيسي', youplural: 'بدكن تقيسوا' } 
             },
             81: { 
-                past: { i: 'ضبيت', he: 'ضب', she: 'ضبت', we: 'ضببينا', they: 'ضبوا', youmale: 'ضبيت', youfemale: 'ضبيت', youplural: 'ضبيتم' }, 
+                past: { i: 'ضبيت', he: 'ضب', she: 'ضبت', we: 'ضبينا', they: 'ضبوا', youmale: 'ضبيت', youfemale: 'ضبيتي', youplural: 'ضبيتوا' }, 
                 present: { i: 'أضب', he: 'يضب', she: 'تضب', we: 'نضب', they: 'يضبوا', youmale: 'تضب', youfemale: 'تضبي', youplural: 'تضبوا' }, 
-                future: { i: 'بدي أضب', he: 'بدو يضب', she: 'بدها تضب', we: 'بدنا نضب', they: 'بدهم يضبوا', youmale: 'بدك تضب', youfemale: 'بدك تضبي', youplural: 'بدكم تضبوا' } 
+                future: { i: 'بدي أضب', he: 'بدو يضب', she: 'بدها تضب', we: 'بدنا نضب', they: 'بدهن يضبوا', youmale: 'بدك تضب', youfemale: 'بدك تضبي', youplural: 'بدكن تضبوا' } 
             },
             82: { 
-                past: { i: 'قشرت', he: 'قشر', she: 'قشرت', we: 'قشرنا', they: 'قشروا', youmale: 'قشرت', youfemale: 'قشرت', youplural: 'قشرتم' }, 
+                past: { i: 'قشرت', he: 'قشر', she: 'قشرت', we: 'قشرنا', they: 'قشروا', youmale: 'قشرت', youfemale: 'قشرتي', youplural: 'قشرتوا' }, 
                 present: { i: 'أقشر', he: 'يقشر', she: 'تقشر', we: 'نقشر', they: 'يقشروا', youmale: 'تقشر', youfemale: 'تقشري', youplural: 'تقشروا' }, 
-                future: { i: 'بدي أقشر', he: 'بدو يقشر', she: 'بدها تقشر', we: 'بدنا نقشر', they: 'بدهم يقشروا', youmale: 'بدك تقشر', youfemale: 'بدك تقشري', youplural: 'بدكم تقشروا' } 
+                future: { i: 'بدي أقشر', he: 'بدو يقشر', she: 'بدها تقشر', we: 'بدنا نقشر', they: 'بدهن يقشروا', youmale: 'بدك تقشر', youfemale: 'بدك تقشري', youplural: 'بدكن تقشروا' } 
             },
             83: { 
-                past: { i: 'قطفت', he: 'قطف', she: 'قطفت', we: 'قطفنا', they: 'قطفوا', youmale: 'قطفت', youfemale: 'قطفت', youplural: 'قطفتم' }, 
+                past: { i: 'قطفت', he: 'قطف', she: 'قطفت', we: 'قطفنا', they: 'قطفوا', youmale: 'قطفت', youfemale: 'قطفتي', youplural: 'قطفتوا' }, 
                 present: { i: 'أقطف', he: 'يقطف', she: 'تقطف', we: 'نقطف', they: 'يقطفوا', youmale: 'تقطف', youfemale: 'تقطفي', youplural: 'تقطفوا' }, 
-                future: { i: 'بدي أقطف', he: 'بدو يقطف', she: 'بدها تقطف', we: 'بدنا نقطف', they: 'بدهم يقطفوا', youmale: 'بدك تقطف', youfemale: 'بدك تقطفي', youplural: 'بدكم تقطفوا' } 
+                future: { i: 'بدي أقطف', he: 'بدو يقطف', she: 'بدها تقطف', we: 'بدنا نقطف', they: 'بدهن يقطفوا', youmale: 'بدك تقطف', youfemale: 'بدك تقطفي', youplural: 'بدكن تقطفوا' } 
             },
             84: { 
-                past: { i: 'بنيت', he: 'بنا', she: 'بنت', we: 'بنينا', they: 'بنوا', youmale: 'بنيت', youfemale: 'بنيت', youplural: 'بنيتم' }, 
+                past: { i: 'بنيت', he: 'بنى', she: 'بنت', we: 'بنينا', they: 'بنوا', youmale: 'بنيت', youfemale: 'بنيتي', youplural: 'بنيتوا' }, 
                 present: { i: 'أبني', he: 'يبني', she: 'تبني', we: 'نبني', they: 'يبنوا', youmale: 'تبني', youfemale: 'تبني', youplural: 'تبنوا' }, 
-                future: { i: 'بدي أبني', he: 'بدو يبني', she: 'بدها تبني', we: 'بدنا نبني', they: 'بدهم يبنوا', youmale: 'بدك تبني', youfemale: 'بدك تبني', youplural: 'بدكم تبنوا' } 
+                future: { i: 'بدي أبني', he: 'بدو يبني', she: 'بدها تبني', we: 'بدنا نبني', they: 'بدهن يبنوا', youmale: 'بدك تبني', youfemale: 'بدك تبني', youplural: 'بدكن تبنوا' } 
             },
             85: { 
-                past: { i: 'جرت', he: 'جر', she: 'جرت', we: 'جرنا', they: 'جروا', youmale: 'جرت', youfemale: 'جرت', youplural: 'جرتم' }, 
-                present: { i: 'أجر', he: 'يجَر', she: 'تجَر', we: 'نجر', they: 'يجَروا', youmale: 'تجَر', youfemale: 'تجَري', youplural: 'تجَروا' }, 
-                future: { i: 'بدي أجر', he: 'بدو يجَر', she: 'بدها تجَر', we: 'بدنا نجر', they: 'بدهم يجَروا', youmale: 'بدك تجَر', youfemale: 'بدك تجَري', youplural: 'بدكم تجَروا' } 
+                past: { i: 'جريت', he: 'جر', she: 'جرت', we: 'جرينا', they: 'جروا', youmale: 'جريت', youfemale: 'جريتي', youplural: 'جريتوا' }, 
+                present: { i: 'أجر', he: 'يجر', she: 'تجر', we: 'نجر', they: 'يجروا', youmale: 'تجر', youfemale: 'تجري', youplural: 'تجروا' }, 
+                future: { i: 'بدي أجر', he: 'بدو يجر', she: 'بدها تجر', we: 'بدنا نجر', they: 'بدهن يجروا', youmale: 'بدك تجر', youfemale: 'بدك تجري', youplural: 'بدكن تجروا' } 
             },
             86: { 
-                past: { i: 'دفشت', he: 'دفش', she: 'دفشت', we: 'دفشنا', they: 'دفشوا', youmale: 'دفشت', youfemale: 'دفشت', youplural: 'دفشتم' }, 
+                past: { i: 'دفشت', he: 'دفش', she: 'دفشت', we: 'دفشنا', they: 'دفشوا', youmale: 'دفشت', youfemale: 'دفشتي', youplural: 'دفشتوا' }, 
                 present: { i: 'أدفش', he: 'يدفش', she: 'تدفش', we: 'ندفش', they: 'يدفشوا', youmale: 'تدفش', youfemale: 'تدفشي', youplural: 'تدفشوا' }, 
-                future: { i: 'بدي أدفش', he: 'بدو يدفش', she: 'بدها تدفش', we: 'بدنا ندفش', they: 'بدهم يدفشوا', youmale: 'بدك تدفش', youfemale: 'بدك تدفشي', youplural: 'بدكم تدفشوا' } 
+                future: { i: 'بدي أدفش', he: 'بدو يدفش', she: 'بدها تدفش', we: 'بدنا ندفش', they: 'بدهن يدفشوا', youmale: 'بدك تدفش', youfemale: 'بدك تدفشي', youplural: 'بدكن تدفشوا' } 
             },
             87: { 
-                past: { i: 'حطيت', he: 'حط', she: 'حطت', we: 'حطينا', they: 'حطوا', youmale: 'حطيت', youfemale: 'حطيت', youplural: 'حطيتم' }, 
+                past: { i: 'حطيت', he: 'حط', she: 'حطت', we: 'حطينا', they: 'حطوا', youmale: 'حطيت', youfemale: 'حطيتي', youplural: 'حطيتوا' }, 
                 present: { i: 'أحط', he: 'يحط', she: 'تحط', we: 'نحط', they: 'يحطوا', youmale: 'تحط', youfemale: 'تحطي', youplural: 'تحطوا' }, 
-                future: { i: 'بدي أحط', he: 'بدو يحط', she: 'بدها تحط', we: 'بدنا نحط', they: 'بدهم يحطوا', youmale: 'بدك تحط', youfemale: 'بدك تحطي', youplural: 'بدكم تحطوا' } 
+                future: { i: 'بدي أحط', he: 'بدو يحط', she: 'بدها تحط', we: 'بدنا نحط', they: 'بدهن يحطوا', youmale: 'بدك تحط', youfemale: 'بدك تحطي', youplural: 'بدكن تحطوا' } 
             },
             88: { 
-                past: { i: 'دحرجت', he: 'دحرج', she: 'دحرجت', we: 'دحرجنا', they: 'دحرجوا', youmale: 'دحرجت', youfemale: 'دحرجت', youplural: 'دحرجتم' }, 
+                past: { i: 'دحرجت', he: 'دحرج', she: 'دحرجت', we: 'دحرجنا', they: 'دحرجوا', youmale: 'دحرجت', youfemale: 'دحرجتي', youplural: 'دحرجتوا' }, 
                 present: { i: 'أدحرج', he: 'يدحرج', she: 'تدحرج', we: 'ندحرج', they: 'يدحرجوا', youmale: 'تدحرج', youfemale: 'تدحرجي', youplural: 'تدحرجوا' }, 
-                future: { i: 'بدي أدحرج', he: 'بدو يدحرج', she: 'بدها تدحرج', we: 'بدنا ندحرج', they: 'بدهم يدحرجوا', youmale: 'بدك تدحرج', youfemale: 'بدك تدحرجي', youplural: 'بدكم تدحرجوا' } 
+                future: { i: 'بدي أدحرج', he: 'بدو يدحرج', she: 'بدها تدحرج', we: 'بدنا ندحرج', they: 'بدهن يدحرجوا', youmale: 'بدك تدحرج', youfemale: 'بدك تدحرجي', youplural: 'بدكن تدحرجوا' } 
             },
             89: { 
-                past: { i: 'جدفت', he: 'جدف', she: 'جدفت', we: 'جدفنا', they: 'جدفوا', youmale: 'جدفت', youfemale: 'جدفت', youplural: 'جدفتم' }, 
+                past: { i: 'جدفت', he: 'جدف', she: 'جدفت', we: 'جدفنا', they: 'جدفوا', youmale: 'جدفت', youfemale: 'جدفتي', youplural: 'جدفتوا' }, 
                 present: { i: 'أجدف', he: 'يجدف', she: 'تجدف', we: 'نجدف', they: 'يجدفوا', youmale: 'تجدف', youfemale: 'تجدفي', youplural: 'تجدفوا' }, 
-                future: { i: 'بدي أجدف', he: 'بدو يجدف', she: 'بدها تجدف', we: 'بدنا نجدف', they: 'بدهم يجدفوا', youmale: 'بدك تجدف', youfemale: 'بدك تجدفي', youplural: 'بدكم تجدفوا' } 
+                future: { i: 'بدي أجدف', he: 'بدو يجدف', she: 'بدها تجدف', we: 'بدنا نجدف', they: 'بدهن يجدفوا', youmale: 'بدك تجدف', youfemale: 'بدك تجدفي', youplural: 'بدكن تجدفوا' } 
             },
             90: { 
-                past: { i: 'سخرت', he: 'شخر', she: 'سخرت', we: 'شخرنا', they: 'شخروا', youmale: 'سخرت', youfemale: 'سخرت', youplural: 'سخرتم' }, 
+                past: { i: 'شخرت', he: 'شخر', she: 'شخرت', we: 'شخرنا', they: 'شخروا', youmale: 'شخرت', youfemale: 'شخرتي', youplural: 'شخرتوا' }, 
                 present: { i: 'أشخر', he: 'يشخر', she: 'تشخر', we: 'نشخر', they: 'يشخروا', youmale: 'تشخر', youfemale: 'تشخري', youplural: 'تشخروا' }, 
-                future: { i: 'بدي أشخر', he: 'بدو يشخر', she: 'بدها تشخر', we: 'بدنا نشخر', they: 'بدهم يشخروا', youmale: 'بدك تشخر', youfemale: 'بدك تشخري', youplural: 'بدكم تشخروا' } 
+                future: { i: 'بدي أشخر', he: 'بدو يشخر', she: 'بدها تشخر', we: 'بدنا نشخر', they: 'بدهن يشخروا', youmale: 'بدك تشخر', youfemale: 'بدك تشخري', youplural: 'بدكن تشخروا' } 
             },
             91: { 
-                past: { i: 'رشت', he: 'رش', she: 'رشت', we: 'رشينا', they: 'رشوا', youmale: 'رشت', youfemale: 'رشت', youplural: 'رشيتم' }, 
+                past: { i: 'رشيت', he: 'رش', she: 'رشت', we: 'رشينا', they: 'رشوا', youmale: 'رشيت', youfemale: 'رشيتي', youplural: 'رشيتوا' }, 
                 present: { i: 'أرش', he: 'يرش', she: 'ترش', we: 'نرش', they: 'يرشوا', youmale: 'ترش', youfemale: 'ترشي', youplural: 'ترشوا' }, 
-                future: { i: 'بدي أرش', he: 'بدو يرش', she: 'بدها ترش', we: 'بدنا نرش', they: 'بدهم يرشوا', youmale: 'بدك تررش', youfemale: 'بدك ترشي', youplural: 'بدكم ترشوا' } 
+                future: { i: 'بدي أرش', he: 'بدو يرش', she: 'بدها ترش', we: 'بدنا نرش', they: 'بدهن يرشوا', youmale: 'بدك ترش', youfemale: 'بدك ترشي', youplural: 'بدكن ترشوا' } 
             },
             92: { 
-                past: { i: 'عصرت', he: 'عصر', she: 'عصرت', we: 'عصرنا', they: 'عصروا', youmale: 'عصرت', youfemale: 'عصرت', youplural: 'عصرتم' }, 
+                past: { i: 'عصرت', he: 'عصر', she: 'عصرت', we: 'عصرنا', they: 'عصروا', youmale: 'عصرت', youfemale: 'عصرتي', youplural: 'عصرتوا' }, 
                 present: { i: 'أعصر', he: 'يعصر', she: 'تعصر', we: 'نعصر', they: 'يعصروا', youmale: 'تعصر', youfemale: 'تعصري', youplural: 'تعصروا' }, 
-                future: { i: 'بدي أعصر', he: 'بدو يعصر', she: 'بدها تعصر', we: 'بدنا نعصر', they: 'بدهم يعصروا', youmale: 'بدك تعصر', youfemale: 'بدك تعصري', youplural: 'بدكم تعصروا' } 
+                future: { i: 'بدي أعصر', he: 'بدو يعصر', she: 'بدها تعصر', we: 'بدنا نعصر', they: 'بدهن يعصروا', youmale: 'بدك تعصر', youfemale: 'بدك تعصري', youplural: 'بدكن تعصروا' } 
             },
             93: { 
-                past: { i: 'سرقت', he: 'سرق', she: 'سرقت', we: 'سرقنا', they: 'سرقوا', youmale: 'سرقت', youfemale: 'سرقت', youplural: 'سرقتم' }, 
+                past: { i: 'سرقت', he: 'سرق', she: 'سرقت', we: 'سرقنا', they: 'سرقوا', youmale: 'سرقت', youfemale: 'سرقتي', youplural: 'سرقتوا' }, 
                 present: { i: 'أسرق', he: 'يسرق', she: 'تسرق', we: 'نسرق', they: 'يسرقوا', youmale: 'تسرق', youfemale: 'تسرقي', youplural: 'تسرقوا' }, 
-                future: { i: 'بدي أسرق', he: 'بدو يسرق', she: 'بدها تسرق', we: 'بدنا نسرق', they: 'بدهم يسرقوا', youmale: 'بدك تسرق', youfemale: 'بدك تسرقي', youplural: 'بدكم تسرقوا' } 
+                future: { i: 'بدي أسرق', he: 'بدو يسرق', she: 'بدها تسرق', we: 'بدنا نسرق', they: 'بدهن يسرقوا', youmale: 'بدك تسرق', youfemale: 'بدك تسرقي', youplural: 'بدكن تسرقوا' } 
             },
             94: { 
-                past: { i: 'سبحت', he: 'سبح', she: 'سبحت', we: 'سبحنا', they: 'سبحوا', youmale: 'سبحت', youfemale: 'سبحت', youplural: 'سبحتم' }, 
+                past: { i: 'سبحت', he: 'سبح', she: 'سبحت', we: 'سبحنا', they: 'سبحوا', youmale: 'سبحت', youfemale: 'سبحتي', youplural: 'سبحتوا' }, 
                 present: { i: 'أسبح', he: 'يسبح', she: 'تسبح', we: 'نسبح', they: 'يسبحوا', youmale: 'تسبح', youfemale: 'تسبحي', youplural: 'تسبحوا' }, 
-                future: { i: 'بدي أسبح', he: 'بدو يسبح', she: 'بدها تسبح', we: 'بدنا نسبح', they: 'بدهم يسبحوا', youmale: 'بدك تسبح', youfemale: 'بدك تسبحي', youplural: 'بدكم تسبحوا' } 
+                future: { i: 'بدي أسبح', he: 'بدو يسبح', she: 'بدها تسبح', we: 'بدنا نسبح', they: 'بدهن يسبحوا', youmale: 'بدك تسبح', youfemale: 'بدك تسبحي', youplural: 'بدكن تسبحوا' } 
             },
             95: { 
-                past: { i: 'تمرجحت', he: 'تمرجح', she: 'تمرجحت', we: 'تمرجحنا', they: 'تمرجحوا', youmale: 'تمرجحت', youfemale: 'تمرجحت', youplural: 'تمرجحتم' }, 
-                present: { i: 'أتمرجح', he: 'يتمرجح', she: 'تمرجح', we: 'نتمرجح', they: 'يتمرجحوا', youmale: 'تمرجح', youfemale: 'تمرجحي', youplural: 'تمرجحوا' }, 
-                future: { i: 'بدي أتمرجح', he: 'بدو يتمرجح', she: 'بدها تمرجح', we: 'بدنا نتمرجح', they: 'بدهم يتمرجحوا', youmale: 'بدك تمرجح', youfemale: 'بدك تمرجحي', youplural: 'بدكم تمرجحوا' } 
+                past: { i: 'تمرجحت', he: 'تمرجح', she: 'تمرجحت', we: 'تمرجحنا', they: 'تمرجحوا', youmale: 'تمرجحت', youfemale: 'تمرجحتي', youplural: 'تمرجحتوا' }, 
+                present: { i: 'أتمرجح', he: 'يتمرجح', she: 'تتمرجح', we: 'نتمرجح', they: 'يتمرجحوا', youmale: 'تتمرجح', youfemale: 'تتمرجحي', youplural: 'تتمرجحوا' }, 
+                future: { i: 'بدي أتمرجح', he: 'بدو يتمرجح', she: 'بدها تتمرجح', we: 'بدنا نتمرجح', they: 'بدهن يتمرجحوا', youmale: 'بدك تتمرجح', youfemale: 'بدك تتمرجحي', youplural: 'بدكن تتمرجحوا' } 
             },
             96: { 
-                past: { i: 'رميت', he: 'رمى', she: 'رمت', we: 'رمينا', they: 'رموا', youmale: 'رميت', youfemale: 'رميت', youplural: 'رميتم' }, 
+                past: { i: 'رميت', he: 'رمى', she: 'رمت', we: 'رمينا', they: 'رموا', youmale: 'رميت', youfemale: 'رميتي', youplural: 'رميتوا' }, 
                 present: { i: 'أرمي', he: 'يرمي', she: 'ترمي', we: 'نرمي', they: 'يرموا', youmale: 'ترمي', youfemale: 'ترمي', youplural: 'ترموا' }, 
-                future: { i: 'بدي أرمي', he: 'بدو يرمي', she: 'بدها ترمي', we: 'بدنا نرمي', they: 'بدهم يرموا', youmale: 'بدك ترمي', youfemale: 'بدك ترمي', youplural: 'بدكم ترموا' } 
+                future: { i: 'بدي أرمي', he: 'بدو يرمي', she: 'بدها ترمي', we: 'بدنا نرمي', they: 'بدهن يرموا', youmale: 'بدك ترمي', youfemale: 'بدك ترمي', youplural: 'بدكن ترموا' } 
             },
             97: { 
-                past: { i: 'استخدمت', he: 'استخدم', she: 'استخدمت', we: 'استخدمنا', they: 'استخدموا', youmale: 'استخدمت', youfemale: 'استخدمت', youplural: 'استخدمتم' }, 
+                past: { i: 'استخدمت', he: 'استخدم', she: 'استخدمت', we: 'استخدمنا', they: 'استخدموا', youmale: 'استخدمت', youfemale: 'استخدمتي', youplural: 'استخدمتوا' }, 
                 present: { i: 'أستخدم', he: 'يستخدم', she: 'تستخدم', we: 'نستخدم', they: 'يستخدموا', youmale: 'تستخدم', youfemale: 'تستخدمي', youplural: 'تستخدموا' }, 
-                future: { i: 'بدي أستخدم', he: 'بدو يستخدم', she: 'بدها تستخدم', we: 'بدنا نستخدم', they: 'بدهم يستخدموا', youmale: 'بدك تستخدم', youfemale: 'بدك تستخدمي', youplural: 'بدكم تستخدموا' } 
+                future: { i: 'بدي أستخدم', he: 'بدو يستخدم', she: 'بدها تستخدم', we: 'بدنا نستخدم', they: 'بدهن يستخدموا', youmale: 'بدك تستخدم', youfemale: 'بدك تستخدمي', youplural: 'بدكن تستخدموا' } 
             },
             98: { 
-                past: { i: 'زرت', he: 'زار', she: 'زارت', we: 'زرنا', they: 'زاروا', youmale: 'زرت', youfemale: 'زرت', youplural: 'زرتم' }, 
+                past: { i: 'زرت', he: 'زار', she: 'زارت', we: 'زرنا', they: 'زاروا', youmale: 'زرت', youfemale: 'زرتي', youplural: 'زرتوا' }, 
                 present: { i: 'أزور', he: 'يزور', she: 'تزور', we: 'نزور', they: 'يزوروا', youmale: 'تزور', youfemale: 'تزوري', youplural: 'تزوروا' }, 
-                future: { i: 'بدي أزور', he: 'بدو يزور', she: 'بدها تزور', we: 'بدنا نزور', they: 'بدهم يزوروا', youmale: 'بدك تزور', youfemale: 'بدك تزوري', youplural: 'بدكم تزوروا' } 
+                future: { i: 'بدي أزور', he: 'بدو يزور', she: 'بدها تزور', we: 'بدنا نزور', they: 'بدهن يزوروا', youmale: 'بدك تزور', youfemale: 'بدك تزوري', youplural: 'بدكن تزوروا' } 
             },
             99: { 
-                past: { i: 'سحبت', he: 'سحب', she: 'سحبت', we: 'سحبنا', they: 'سحبوا', youmale: 'سحبت', youfemale: 'سحبت', youplural: 'سحبتتم' }, 
-                present: { i: 'أَسحب', he: 'يسحب', she: 'تسحب', we: 'نسحب', they: 'يسحبوا', youmale: 'تسحب', youfemale: 'تسحبي', youplural: 'تسحبوا' }, 
-                future: { i: 'بدي أسحب', he: 'بدو يسحب', she: 'بدها تسحب', we: 'بدنا نسحب', they: 'بدهم يسحبوا', youmale: 'بدك تسحب', youfemale: 'بدك تسحبي', youplural: 'بدكم تسحبوا' } 
+                past: { i: 'سحبت', he: 'سحب', she: 'سحبت', we: 'سحبنا', they: 'سحبوا', youmale: 'سحبت', youfemale: 'سحبتي', youplural: 'سحبتوا' }, 
+                present: { i: 'أسحب', he: 'يسحب', she: 'تسحب', we: 'نسحب', they: 'يسحبوا', youmale: 'تسحب', youfemale: 'تسحبي', youplural: 'تسحبوا' }, 
+                future: { i: 'بدي أسحب', he: 'بدو يسحب', she: 'بدها تسحب', we: 'بدنا نسحب', they: 'بدهن يسحبوا', youmale: 'بدك تسحب', youfemale: 'بدك تسحبي', youplural: 'بدكن تسحبوا' } 
             },
             100: { 
-                past: { i: 'طرت', he: 'طار', she: 'طارت', we: 'طرنا', they: 'طاروا', youmale: 'طرت', youfemale: 'طرت', youplural: 'طرتم' }, 
-                present: { i: 'أطير', he: 'يُطير', she: 'تطير', we: 'نطير', they: 'يُطيروا', youmale: 'تطير', youfemale: 'تطيري', youplural: 'تطيروا' }, 
-                future: { i: 'بدي أطير', he: 'بدو يطير', she: 'بدها تطير', we: 'بدنا نطير', they: 'بدهم يطيروا', youmale: 'بدك تطير', youfemale: 'بدك تطيري', youplural: 'بدكم تطيروا' } 
+                past: { i: 'طرت', he: 'طار', she: 'طارت', we: 'طرنا', they: 'طاروا', youmale: 'طرت', youfemale: 'طرتي', youplural: 'طرتوا' }, 
+                present: { i: 'أطير', he: 'يطير', she: 'تطير', we: 'نطير', they: 'يطيروا', youmale: 'تطير', youfemale: 'تطيري', youplural: 'تطيروا' }, 
+                future: { i: 'بدي أطير', he: 'بدو يطير', she: 'بدها تطير', we: 'بدنا نطير', they: 'بدهن يطيروا', youmale: 'بدك تطير', youfemale: 'بدك تطيري', youplural: 'بدكن تطيروا' } 
             }
         };
 
