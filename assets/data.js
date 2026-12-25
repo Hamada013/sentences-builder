@@ -3647,7 +3647,7 @@ const ADVANCED_REFERENCE_DB = {
         },
         7: { // Subgroup 7
         1: {
-            title: "ولد مع قطة",
+            title: "ولد معو قطة",
             slots: [
                 getDbItem('01 subject', 1, 'ولد'),
                 getDbItem('08 linking', 14, 'مع'),
@@ -3655,7 +3655,7 @@ const ADVANCED_REFERENCE_DB = {
             ]
         },
         2: {
-            title: "بنت مع كلب",
+            title: "بنت معها كلب",
             slots: [
                 getDbItem('01 subject', 2, 'بنت'),
                 getDbItem('08 linking', 14, 'مع'),
@@ -3663,7 +3663,7 @@ const ADVANCED_REFERENCE_DB = {
             ]
         },
         3: {
-            title: "اولاد مع تفاح",
+            title: "اولاد معهن تفاح",
             slots: [
                 getDbItem('01 subject', 4, 'اولاد'),
                 getDbItem('08 linking', 14, 'مع'),
@@ -3671,7 +3671,7 @@ const ADVANCED_REFERENCE_DB = {
             ]
         },
         4: {
-            title: "بنات مع بالون",
+            title: "بنات معهن بالون",
             slots: [
                 getDbItem('01 subject', 9, 'بنات'),
                 getDbItem('08 linking', 14, 'مع'),
@@ -3679,7 +3679,7 @@ const ADVANCED_REFERENCE_DB = {
             ]
         },
         5: {
-            title: "بابا مع مفاتيح",
+            title: "بابا معو مفاتيح",
             slots: [
                 getDbItem('01 subject', 5, 'بابا'),
                 getDbItem('08 linking', 14, 'مع'),
@@ -3687,7 +3687,7 @@ const ADVANCED_REFERENCE_DB = {
             ]
         },
         6: {
-            title: "ماما مع عسل",
+            title: "ماما معها عسل",
             slots: [
                 getDbItem('01 subject', 6, 'ماما'),
                 getDbItem('08 linking', 14, 'مع'),
@@ -3695,7 +3695,7 @@ const ADVANCED_REFERENCE_DB = {
             ]
         },
         7: {
-            title: "انا مع طاقية",
+            title: "انا معي طاقية",
             slots: [
                 getDbItem('07 Pronoun', 1, 'انا'),
                 getDbItem('08 linking', 14, 'مع'),
@@ -3703,7 +3703,7 @@ const ADVANCED_REFERENCE_DB = {
             ]
         },
         8: {
-            title: "انت مع كتاب",
+            title: "انت معك كتاب",
             slots: [
                 getDbItem('07 Pronoun', 7, 'انت') ,
                 getDbItem('08 linking', 14, 'مع'),
@@ -3711,7 +3711,7 @@ const ADVANCED_REFERENCE_DB = {
             ]
         },
         9: {
-            title: "انتِ مع قلم",
+            title: "انتِ معك قلم",
             slots: [
                 getDbItem('07 Pronoun', 8, 'انتِ'),
                 getDbItem('08 linking', 14, 'مع'),
@@ -3719,7 +3719,7 @@ const ADVANCED_REFERENCE_DB = {
             ]
         },
         10: {
-            title: "نحن مع تفاحة",
+            title: "نحن معنا تفاحة",
             slots: [
                 getDbItem('07 Pronoun', 10, 'نحن'),
                 getDbItem('08 linking', 14, 'مع'),
@@ -3727,7 +3727,7 @@ const ADVANCED_REFERENCE_DB = {
             ]
         },
         11: {
-            title: "هم مع سيارة",
+            title: "هم معهن سيارة",
             slots: [
                 getDbItem('07 Pronoun', 6, 'هم'),
                 getDbItem('08 linking', 14, 'مع'),
@@ -3735,7 +3735,7 @@ const ADVANCED_REFERENCE_DB = {
             ]
         },
         12: {
-            title: "هم مع طيارة",
+            title: "هم معهن طيارة",
             slots: [
                 getDbItem('07 Pronoun', 6, 'هم'),
                 getDbItem('08 linking', 14, 'مع'),
@@ -3743,7 +3743,7 @@ const ADVANCED_REFERENCE_DB = {
             ]
         },
         13: {
-            title: "زرافة مع تفاحة",
+            title: "زرافة معها تفاحة",
             slots: [
                 getDbItem('01 subject', 111, 'زرافة'),
                 getDbItem('08 linking', 14, 'مع'),
@@ -3751,7 +3751,7 @@ const ADVANCED_REFERENCE_DB = {
             ]
         },
         14: {
-            title: "ذئب مع دجاجة",
+            title: "ذئب معو دجاجة",
             slots: [
                 getDbItem('01 subject', 114, 'ذئب'),
                 getDbItem('08 linking', 14, 'مع'),
@@ -3759,7 +3759,7 @@ const ADVANCED_REFERENCE_DB = {
             ]
         },
         15: {
-            title: "فارة مع جبنة",
+            title: "فارة معها جبنة",
             slots: [
                 getDbItem('01 subject', 77, 'فارة'),
                 getDbItem('08 linking', 14, 'مع'),
@@ -3767,7 +3767,7 @@ const ADVANCED_REFERENCE_DB = {
             ]
         },
         16: {
-            title: "جدو مع كتاب",
+            title: "جدو معو كتاب",
             slots: [
                 getDbItem('01 subject', 13, 'جدو'),
                 getDbItem('08 linking', 14, 'مع'),
@@ -3775,7 +3775,7 @@ const ADVANCED_REFERENCE_DB = {
             ]
         },
         17: {
-            title: "رسام مع الوان",
+            title: "رسام معو الوان",
             slots: [
                 getDbItem('01 subject', 53, 'رسام'),
                 getDbItem('08 linking', 14, 'مع'),
@@ -3783,7 +3783,7 @@ const ADVANCED_REFERENCE_DB = {
             ]
         },
         18: {
-            title: "ولد مع دفتر",
+            title: "ولد معو دفتر",
             slots: [
                 getDbItem('01 subject', 1, 'ولد'),
                 getDbItem('08 linking', 14, 'مع'),
@@ -3791,7 +3791,7 @@ const ADVANCED_REFERENCE_DB = {
             ]
         },
         19: {
-            title: "اولاد مع بالون",
+            title: "اولاد معهن بالون",
             slots: [
                 getDbItem('01 subject', 4, 'اولاد'),
                 getDbItem('08 linking', 14, 'مع'),
@@ -3799,7 +3799,7 @@ const ADVANCED_REFERENCE_DB = {
             ]
         },
         20: {
-            title: "دودة مع قلم",
+            title: "دودة معها قلم",
             slots: [
                 getDbItem('01 subject', 86, 'دودة'),
                 getDbItem('08 linking', 14, 'مع'),
@@ -3807,7 +3807,7 @@ const ADVANCED_REFERENCE_DB = {
             ]
         },
         21: {
-            title: "اولاد مع موبايل",
+            title: "اولاد معهن موبايل",
             slots: [
                 getDbItem('01 subject', 4, 'اولاد'),
                 getDbItem('08 linking', 14, 'مع'),
@@ -3815,7 +3815,7 @@ const ADVANCED_REFERENCE_DB = {
             ]
         },
         22: {
-            title: "طلاب مع اقلام",
+            title: "طلاب معهن اقلام",
             slots: [
                 getDbItem('01 subject', 20, 'طلاب'),
                 getDbItem('08 linking', 14, 'مع'),
@@ -3823,7 +3823,7 @@ const ADVANCED_REFERENCE_DB = {
             ]
         },
         23: {
-            title: "بيبي مع ملعقة",
+            title: "بيبي معو ملعقة",
             slots: [
                 getDbItem('01 subject', 7, 'بيبي'),
                 getDbItem('08 linking', 14, 'مع'),
@@ -3831,7 +3831,7 @@ const ADVANCED_REFERENCE_DB = {
             ]
         },
         24: {
-            title: "بيبي مع وردة",
+            title: "بيبي معو وردة",
             slots: [
                 getDbItem('01 subject', 7, 'بيبي'),
                 getDbItem('08 linking', 14, 'مع'),
