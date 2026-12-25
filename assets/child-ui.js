@@ -38,10 +38,10 @@
                 const row = rename.closest('.suite-account-row'), box = row.querySelector('.suite-account-select'), form = document.createElement('form'), field = document.createElement('input'), saveButton = document.createElement('button');
                 form.className = 'account-rename-form'; field.value = child.name; field.maxLength = 60; field.dir = 'auto'; field.required = true; field.setAttribute('aria-label', 'الاسم الجديد'); saveButton.type = 'submit'; saveButton.textContent = 'حفظ';
                 form.append(field, saveButton); box.replaceWith(form); field.focus(); field.select();
-                form.onsubmit = event => { event.preventDefault(); if (P.rename(child.id, field.value)) { update(); redraw(); } else { field.setCustomValidity('هذا الاسم مستخدم أو فارغ'); field.reportValidity(); } };
+                form.onsubmit = event => { event.preventDefault(); if (P.rename(child.id, field.value)) { window.ChildVoice.rename(child.name, field.value); update(); redraw(); } else { field.setCustomValidity('هذا الاسم مستخدم أو فارغ'); field.reportValidity(); } };
                 field.oninput = () => field.setCustomValidity(''); field.onkeydown = event => { if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); redraw(); } };
             };
-            return [level, rename];
+            return [level, window.ChildVoice.toggle(child), rename];
         }
         const enter = name => {
             name = String(name || '').normalize('NFKC').trim().replace(/\s+/g, ' ').slice(0, 60);

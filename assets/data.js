@@ -228,7 +228,7 @@
                 { id: 49, title: 'شعر', gender: 'male' }, { id: 50, title: 'هامبرغر', gender: 'male' },
                 { id: 51, title: 'مطرقّة', gender: 'female' }, { id: 52, title: 'ايد', gender: 'female' },
                 { id: 53, title: 'طاقية', gender: 'female' }, { id: 54, title: 'عسل', gender: 'male' },
-                { id: 55, title: 'خرطوم', gender: 'male' }, { id: 56, title: 'ايس كريم', gender: 'female' },
+                { id: 55, title: 'خرطوم', gender: 'male' }, { id: 56, title: 'ايس كريم', gender: 'male' },
                 { id: 57, title: 'ايباد', gender: 'male' }, { id: 58, title: 'جاكيت', gender: 'male' },
                 { id: 59, title: 'عصير', gender: 'male' }, { id: 60, title: 'مفاتيح', gender: 'female' },
                 { id: 61, title: 'سكين', gender: 'female' }, { id: 62, title: 'سلم', gender: 'male' },
@@ -2085,10 +2085,10 @@ const ADVANCED_REFERENCE_DB = {
             ]
         },
         18: {
-            title: "ايس كريم باردة",
+            title: "ايس كريم بارد",
             slots: [
-                getDbItem('03 object', 56, 'بوظة'),
-                getDbItem('05 adjectives', 11, 'باردة')
+                getDbItem('03 object', 56, 'ايس كريم'),
+                getDbItem('05 adjectives', 11, 'بارد')
             ]
         },
         19: {
@@ -3589,10 +3589,10 @@ const ADVANCED_REFERENCE_DB = {
             ]
         },
         18: {
-            title: "ايس بني بارد",
+            title: "ايس كريم بني بارد",
             slots: [
-                getDbItem('03 object', 56, 'ايس كريم') ,
-                getDbItem('03 object', 31, 'شوكولا'),
+                getDbItem('03 object', 56, 'ايس كريم'),
+                getDbItem('10 colors', 4, 'بني'),
                 getDbItem('05 adjectives', 11, 'بارد')
             ]
         },
