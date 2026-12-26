@@ -5,6 +5,7 @@
     <script defer src="assets/welcome.js" data-app="senb"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <script src="assets/suite-child.js"></script>
     <title>جملة - بناء الجمل للتخاطب</title>
     <meta name="theme-color" content="#0284c7">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -170,7 +171,7 @@
                 <button id="homeTasksBtn" class="home-menu-card app-home-action" onclick="openActivitySetup('repetition')">
                     <span class="app-home-action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4M3 11V8a2 2 0 0 1 2-2h16M7 22l-4-4 4-4m14-1v3a2 2 0 0 1-2 2H3"/></svg></span><span>مهام التكرار</span>
                 </button>
-                <button id="homeTestBtn" class="home-menu-card app-home-action" onclick="openActivitySetup('test')">
+                <button id="homeTestBtn" data-family-hide class="home-menu-card app-home-action" onclick="openActivitySetup('test')">
                     <span class="app-home-action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6m-6 5 2 2 4-4"/></svg></span><span>اختبار الطفل</span>
                 </button>
                 <button id="homeGameBtn" class="home-menu-card app-home-action" onclick="openActivitySetup('game')">
