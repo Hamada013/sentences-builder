@@ -1,7 +1,7 @@
 // Render Arabic with the browser's shaping engine, then embed the page in a PDF.
 // This keeps exports available offline without a font or PDF service dependency.
 const SENBReport = (() => {
-    const clinicianName = 'SLP.AHMAD GHANEM';
+    const clinicianName = 'اختصاصي الكلام واللغة أحمد غانم';
     const formatDate = date => new Intl.DateTimeFormat('ar', { dateStyle: 'medium', timeStyle: 'short' }).format(date);
     function wordFindings(summary) {
         const describe = types => types.map(type => `${type.label} (${type.percentage}%)`).join('، ');
@@ -66,7 +66,7 @@ const SENBReport = (() => {
             pages.push(canvas);
             text('جملة', 1160, 80, 34, '#0284c7', 'right', true);
             text(expressive ? 'تقرير اختبار التعبير' : 'تقرير اختبار الفهم', 1160, 145, 44, '#075985', 'right', true);
-            text(clinicianName, 1160, 210, 28, '#334155', 'right', true, 'ltr');
+            text(clinicianName, 1160, 210, 28, '#334155', 'right', true);
             text(`تاريخ الاختبار: ${formatDate(date)}`, 1160, 260, 25);
             text(`${folder} كلمات · ${summary.trials} محاولة`, 1160, 310, 26);
             y = 365;

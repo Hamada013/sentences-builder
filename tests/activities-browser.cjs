@@ -132,7 +132,7 @@ async function run(browserType, name) {
             page.on('pageerror', error => errors.push(error.message));
             await page.goto(`http://127.0.0.1:${server.address().port}/index.html`, { waitUntil: 'domcontentloaded' });
             assert.equal(await page.locator('.home-menu-card').count(), 4);
-            assert.deepEqual(await page.locator('#homeFooter p').allTextContents(), ['SPEECH AND LANGUAGE PATHOLOGY', 'Ahmad Ghanem', 'Latakia - Syria', 'slp.ahmadghanem@gmail.com']);
+            assert.deepEqual(await page.locator('#homeFooter p').allTextContents(), ['SPEECH AND LANGUAGE PATHOLOGY', 'SLP. Ahmad Ghanem', 'Latakia - Syria', 'اختصاصي الكلام واللغةأحمد غانم', 'slp.ahmadghanem@gmail.com']);
             assert.deepEqual(await page.locator('.brand-logo, .home-logo').evaluateAll(nodes => nodes.map(node => {
                 const style = getComputedStyle(node);
                 return [style.borderTopWidth, style.backgroundColor, style.backgroundImage, style.boxShadow, style.paddingTop];
@@ -359,7 +359,7 @@ async function run(browserType, name) {
             assert.equal(await page.locator('[data-result-subgroup="1"] td').first().textContent(), '1');
             assert.equal(await page.locator('[data-word-type],.activity-word-findings').count(),0,'Sentence reports omit word details');
             assert.equal(await page.evaluate(() => activity.reportDate.toISOString()), testStartedAt, 'The report uses the test start date');
-            assert.match(await page.locator('.activity-report-meta').allTextContents().then(lines => lines.join(' ')), /SLP\.AHMAD GHANEM/);
+            assert.match(await page.locator('.activity-report-meta').allTextContents().then(lines => lines.join(' ')), /اختصاصي الكلام واللغة أحمد غانم/);
             if (viewport.width === 320 || viewport.width === 768) {
                 await page.screenshot({ path: `/private/tmp/senb-${name}-${viewport.width}-mlu-report.png`, fullPage: true });
                 await page.evaluate(() => {
@@ -371,7 +371,7 @@ async function run(browserType, name) {
                 await page.locator('#downloadActivityResultsBtn').click();
                 await (await sampleDownload).saveAs(`/private/tmp/senb-${name}-${viewport.width}-mlu-report.pdf`);
                 const drawnText = await page.evaluate(() => reportText.join(' '));
-                assert.match(drawnText, /SLP\.AHMAD GHANEM/);
+                assert.match(drawnText, /اختصاصي الكلام واللغة أحمد غانم/);
                 assert.match(drawnText, /تاريخ الاختبار:/);
                 assert.match(drawnText, /MLU = 1/);
                 assert.match(drawnText, /فعل حاضر/);

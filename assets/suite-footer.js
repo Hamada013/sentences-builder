@@ -139,7 +139,7 @@
         const anchor = cfg.card ? one(cfg.card) : document.querySelector('a[href^="mailto:slp.ahmadghanem"]')?.closest('footer,p,div,section');
         if (!anchor) return;
         const box = document.createElement('section'); box.className = 'suite-card'; box.dir = 'rtl'; box.setAttribute('aria-label', 'المعالج');
-        box.innerHTML = `<p class="suite-card-name" dir="ltr">SLP. AhmadGhanem<small>Speech-language therapist</small></p>
+        box.innerHTML = `<p class="suite-card-name" dir="rtl">اختصاصي الكلام واللغة<br>أحمد غانم</p>
             <a href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener" aria-label="واتساب +963 988 451 245" title="واتساب">${ICON.chat}</a>
             <a href="${SITE}" target="_blank" rel="noopener" aria-label="الموقع ahmadghanem-slp.pages.dev" title="الموقع">${ICON.globe}</a>`;
         if (cfg.cardInside !== undefined) anchor.append(box); else anchor.before(box);
