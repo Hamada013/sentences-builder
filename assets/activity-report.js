@@ -1,7 +1,7 @@
 // Render Arabic with the browser's shaping engine, then embed the page in a PDF.
 // This keeps exports available offline without a font or PDF service dependency.
 const SENBReport = (() => {
-    const clinicianName = 'اختصاصي الكلام واللغة أحمد غانم';
+    const clinicianName = window.SuiteChild?.clinician?.('اختصاصي الكلام واللغة أحمد غانم') || 'اختصاصي الكلام واللغة أحمد غانم';
     const formatDate = date => new Intl.DateTimeFormat('ar', { dateStyle: 'medium', timeStyle: 'short' }).format(date);
     function wordFindings(summary) {
         const describe = types => types.map(type => `${type.label} (${type.percentage}%)`).join('، ');
