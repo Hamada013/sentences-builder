@@ -1,16 +1,15 @@
-// Generate install icons from the app's WebP logo. Requires Sharp.
-const sharp = require(process.env.SENB_SHARP || 'sharp');
-const path = require('node:path');
+// Phone icons from the app's own transparent logo. Requires Sharp (SENB_SHARP may point to it).
+const sharp = require(process.env.SENB_SHARP || 'sharp'), path = require('node:path');
+const root = path.resolve(__dirname, '..'), CLEAR = { r: 0, g: 0, b: 0, alpha: 0 }, SOFT = '#e3f4ea';
 (async () => {
-  const dir = path.resolve(__dirname, '../assets/icons');
-  for (const [filename, size, scale] of [
-    ['icon-192.png', 192, .85], ['icon-512.png', 512, .85],
-    ['apple-touch-icon.png', 180, .85]
+  // Clear background for the app and the boards, the app's soft colour for the two icons a phone cuts to its own shape.
+  for (const [name, size, scale, background] of [
+    ['icon-192', 192, .98, CLEAR], ['icon-512', 512, .98, CLEAR], ['apple-touch-icon', 180, .86, SOFT], ['maskable-512', 512, .7, SOFT]
   ]) {
     const inset = Math.round(size * scale);
-    const logo = await sharp(path.join(dir, 'logo.webp')).resize(inset, inset, { fit: 'inside' }).png().toBuffer();
-    await sharp({ create: { width: size, height: size, channels: 3, background: '#f8fafc' } })
-      .composite([{ input: logo, gravity: 'center' }]).png().toFile(path.join(dir, filename));
+    const logo = await sharp(path.join(root, 'assets/icons/logo.webp')).trim().resize(inset, inset, { fit: 'inside' }).png().toBuffer();
+    await sharp({ create: { width: size, height: size, channels: 4, background } })
+      .composite([{ input: logo, gravity: 'center' }]).png().toFile(path.join(root, 'assets/icons', name + '.png'));
   }
-  console.log('Generated app install icons.');
+  console.log('Built app icons.');
 })().catch(error => { console.error(error); process.exitCode = 1; });
