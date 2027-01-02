@@ -29,10 +29,9 @@
     const completion = document.createElement('dialog');
     completion.className = 'suite-dialog'; completion.id = 'sessionCompletion';
     completion.setAttribute('aria-labelledby','sessionCompletionTitle');
-    completion.innerHTML = '<h2 id="sessionCompletionTitle">نكمل بالألعاب؟</h2><footer class="suite-text-actions"><button id="sessionPlayAgain" type="button">يلا نلعب</button><button id="sessionParents" type="button">رسالة الأهل</button><button id="sessionKeepPracticing" type="button">عودة للتدريب</button></footer>';
+    completion.innerHTML = '<h2 id="sessionCompletionTitle">نكمل بالألعاب؟</h2><footer class="suite-text-actions"><button id="sessionPlayAgain" type="button">يلا نلعب</button><button id="sessionKeepPracticing" type="button">عودة للتدريب</button></footer>';
     document.body.append(completion);
     completion.querySelector('#sessionPlayAgain').onclick=()=>{completion.close();startAutomation();};
-    completion.querySelector('#sessionParents').onclick=()=>{completion.close();window.SessionHomework?.open();};
     completion.querySelector('#sessionKeepPracticing').onclick=()=>completion.close();
     function status(message, error = false) { $('#sessionStatus').textContent = message; $('#sessionStatus').classList.toggle('error',error); }
     function wait(ms, ticket = token) { return new Promise(resolve => { const timer = setTimeout(() => { delays.delete(timer); resolve(ticket === token); },ms); delays.set(timer,resolve); }); }
@@ -767,8 +766,8 @@
     function renderFinished() {
         base('أحسنت! انتهت الجلسة');$('#sessionReplay').hidden=true;$('#sessionPause').hidden=true;$('#sessionStop').hidden=true;setProgress(1,1);
         const p=document.createElement('p');p.className='session-question';p.textContent=`${run.worked.length} ${run.worked.length===1?'جملة':'جمل'} · اكتمل التدريب`;$('#sessionBoard').append(p);
-        $('#sessionActions').innerHTML=button('sessionReport','report','تقرير التقدم PDF')+button('sessionFamily','parents','درس البيت للأهل')+button('sessionHome','home','الرئيسية');
-        $('#sessionReport').onclick=()=>window.SenbSessionReports?.openReport();$('#sessionFamily').onclick=()=>window.SenbSessionReports?.openLesson({sentences:run.worked,sessionIds:run.sessionIds});$('#sessionHome').onclick=()=>navigateTo('home');
+        $('#sessionActions').innerHTML=button('sessionReport','report','تقرير التقدم PDF')+button('sessionHome','home','الرئيسية');
+        $('#sessionReport').onclick=()=>window.SenbSessionReports?.openReport();$('#sessionHome').onclick=()=>navigateTo('home');
     }
     function pause() {
         if(!run||['paused','finished'].includes(run.phase))return;
@@ -798,10 +797,10 @@
     const startButton=document.createElement('button');startButton.type='button';startButton.id='workplaceDynamicTest';startButton.className='senb-session-icon';startButton.setAttribute('aria-label','اختبار الجملة');startButton.title='اختبار الجملة';startButton.innerHTML=svg('test');startButton.onclick=()=>start('test');$('#workplaceHeaderToolbar').append(startButton);
     const practiceButton=document.createElement('button');practiceButton.type='button';practiceButton.id='workplacePractice';practiceButton.className='senb-session-icon';practiceButton.setAttribute('aria-label','تدريب الجملة');practiceButton.title='تدريب الجملة';practiceButton.innerHTML=svg('repeat');practiceButton.onclick=()=>{window.AppNavigation?.closeSettings();start('practice');};$('#workplaceHeaderToolbar').append(practiceButton);
     const playButton=$('#sequencePlayBtn');playButton.onclick=promptAutomation;playButton.innerHTML=svg('route');playButton.setAttribute('aria-label','تشغيل التدريب التلقائي');playButton.title='تشغيل التدريب التلقائي';
-    const resume=document.createElement('button');resume.id='resumeSenbSession';resume.type='button';resume.className='senb-session-icon';resume.setAttribute('aria-label','متابعة الجلسة المحفوظة');resume.title='متابعة الجلسة المحفوظة';resume.innerHTML=svg('play');$('#homeHeaderTools').append(resume);
+    const resume=document.createElement('button');resume.id='resumeSenbSession';resume.type='button';resume.className='senb-session-icon';resume.dataset.short='متابعة';resume.setAttribute('aria-label','متابعة الجلسة المحفوظة');resume.title='متابعة الجلسة المحفوظة';resume.innerHTML=svg('play');$('#workplaceHeaderToolbar').append(resume);
     function updateResume(){resume.hidden=!P.draft();}
     resume.onclick=()=>{cancel();run=P.draft();if(!run)return;if(run.phase==='selecting'){navigateTo('workplace');return;}run.resumePhase=run.phase==='paused'?run.resumePhase:run.phase;run.phase='paused';enter();render();};updateResume();
-    window.addEventListener('senb-profile-memorychange',()=>{cancel();run=null;state.basicLearnedFilter=null;state.advancedLearnedFilter=null;document.querySelectorAll('.picker-learned-button').forEach(button=>button.setAttribute('aria-pressed','false'));initializeWorkplace();renderWorkplace();updateResume();navigateTo('home');});
+    window.addEventListener('senb-profile-memorychange',()=>{cancel();run=null;state.basicLearnedFilter=null;state.advancedLearnedFilter=null;document.querySelectorAll('.picker-learned-button').forEach(button=>button.setAttribute('aria-pressed','false'));initializeWorkplace();updateResume();navigateTo('workplace');});
     document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});window.addEventListener('pagehide',pause);window.addEventListener('senb-profile-open',pause);window.addEventListener('senb-profile-beforechange',()=>{pause();cancel();automationPrompt.close();if(automationSelection)closeAdvancedModal();automationSelection=null;});
     document.addEventListener('keydown',event=>{if(state.currentView==='session'&&event.key==='Escape'&&!document.querySelector('dialog[open]')){event.preventDefault();pause();}});
     // ---- Help mode (2026-12-20): the hand shows everything by itself, from the sentences on the workplace to the end of

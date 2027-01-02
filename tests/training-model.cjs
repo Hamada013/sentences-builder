@@ -13,7 +13,3 @@ for(let f=2;f<=6;f++)for(let g=1;g<=8;g++)for(let i=1;i<=24;i++){
   const foils=SenbTraining.foils(s,2);if(foils.length)close++;for(const o of foils){assert.notEqual(o.title,s.title,name);assert.notEqual(o.imgPath,s.imgPath,name);assert.ok(exists(o.imgPath)&&exists(o.soundPath),name);}
 }
 assert.ok(none<=2);console.log(`PASS training model: 960 sentences, ${asked} questions, ${close} with a checked close picture.`);
-const H=require('../assets/home-ideas.js'),TRACK_IDS=['S1.1','S1.5','S2.1','S3.1','S3.2','S3.3','S3.4','S3.5','S3.6','S3.7','S3.8'];
-for(const goalId of TRACK_IDS)for(let turn=0;turn<6;turn++){const text=H.message({name:'ليان',goalId,items:[{key:'2/8/1',title:'فوق الشجرة'}],turn});
-  assert.match(text,/الهدف: .+/);assert.match(text,/«فوق الشجرة»/);assert.equal(new Set(text.match(/^\d\. .+$/gm)).size,3);assert.doesNotMatch(text,/[%٪]|undefined/);}
-assert.equal(H.themeOf(null,['s:3/8/1','s:3/8/2']),'place');assert.equal(H.themeOf('S3.7',[]),'own');console.log('PASS parents message: goal, sentences, three different real-life activities, no percentages.');

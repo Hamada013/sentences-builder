@@ -142,8 +142,6 @@
             if (practice.length) lines.push(`ولسه عم أتعلّم وبحتاج مساعدتكم بـ: ${practice.join('، ')}.`);
             if (unseen.length) lines.push(`ما سجّلنا نتيجة بهالمهارة لـ: ${unseen.join('، ')}.`);
         }
-        const activity = root.SessionHomework?.homeActivity || (typeof module !== 'undefined' ? require('./session-homework.js').homeActivity : null);
-        lines.push('', 'ماما وبابا، خلّونا نلعب شوي بالبيت!', activity('senb', items.map(item=>({label:item.title,entity:item.entity}))), 'اعطوني وقت أنفّذ أو أشير؛ مو ضروري أحكي.');
         return lines.join('\n');
     }
     const api = { periods, domains, presentations, percent, periodStart, summarize, acquisition, lessonText };
@@ -255,14 +253,13 @@
         lessonDialog.querySelector('h2').focus();
         lessonDialog.querySelector('textarea').scrollTop = 0;
     }
-    function mountButtons(host, options = {}) {
+    function mountButtons(host) { // messages for the family are written in the app itself (assets/clinic.js)
         if (typeof host === 'string') host = document.querySelector(host);
         if (!host) return;
         host.querySelectorAll('[data-senb-report-buttons]').forEach(node => node.remove());
         const controls = document.createElement('div'); controls.className = 'senb-report-actions'; controls.dataset.senbReportButtons = '';
-        controls.innerHTML = `${button('report', 'تقرير التقدم', 'report')}${button('lesson', 'درس البيت للأهل', 'family')}`;
+        controls.innerHTML = `${button('report', 'تقرير التقدم', 'report')}`;
         controls.querySelector('[data-report-action=report]').onclick = openReport;
-        controls.querySelector('[data-report-action=lesson]').onclick = () => openLesson(options);
         host.append(controls);
         return controls;
     }

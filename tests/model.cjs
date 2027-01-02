@@ -1,0 +1,20 @@
+/* Lessons, goals, recordings and pictures without a browser. node tests/model.cjs */
+const assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), root = path.join(__dirname, '..'), A = path.join(root, 'assets'), read = f => fs.readFileSync(path.join(A, f), 'utf8'), { sample, day, test, LESSONS } = require('./sample.cjs');
+// The goal file runs alone: the boards load it without the app.
+const w = {}; new Function('globalThis', 'window', 'self', 'module', read('intervention-goals.js'))(w, w, w, undefined); const G = w.InterventionGoals, ids = G.GOALS.flatMap(l => l.short.map(s => s.id)); assert.equal(new Set(ids).size, ids.length); assert.equal(G.ACHIEVED, 80);
+for (const l of G.GOALS) { for (const s of l.sources) assert.ok(G.SOURCES[s], s); for (const s of l.short) assert.ok(s.text && s.where, s.id); } for (const p of G.PLANS) for (const id of p.goals) assert.ok(G.short(id), id);
+for (const lang of ['ar', 'en']) assert.deepEqual(G.STOPS[lang], LESSONS[lang].stations.map(s => [s.id, s.level, s.name, s.goal]), 'goals and lessons are the same');
+for (const id of ['S1.1', 'S2.4', 'S3.1', 'S6.3']) assert.ok(G.short(id)?.old, 'a goal from before 2027: ' + id);
+// Percentages: old sessions move old goals, new ones move the stop of their own language.
+const kid = sample('ar')['sentences-builder-v1'].children[0], E = G.estimate(kid); assert.ok(E['S1.1'].percent > 50 && E.a1.percent > 70 && E['en-e1'].percent > 70); assert.ok(E.a1.achieved && !E.where.achieved); assert.deepEqual(G.estimate({}), {}); assert.deepEqual(G.estimate({ senb: {} }), {});
+const some = list => G.estimate({ senb: { sessions: list } }); assert.ok(!some([day('ar', 'a1', 0, 3, 10), day('ar', 'a1', 1, 2, 10)]).a1.achieved, 'two days are not the whole stop'); assert.ok(some([0, 1, 2].map(d => day('ar', 'a1', d, 3 - d, 10))).a1.achieved); assert.ok(some([test('ar', 'a1', 1, 4)]).a1.achieved, 'the test alone'); assert.ok(!some([test('ar', 'a1', 1, 1)]).a1.achieved);
+// Every sentence, card and line has its picture and its recording; what is tested is never practised.
+const snd = { ar: new Set(fs.readdirSync(A + '/snd/ar')), en: new Set(fs.readdirSync(A + '/snd/en')) }, used = { ar: new Set(), en: new Set() }; let n = 0;
+for (const lang of ['ar', 'en']) { const L = LESSONS[lang], voice = (c, m) => { assert.ok(snd[lang].has(c + '.m4a'), `${lang} ${m} ${c}`); used[lang].add(c + '.m4a'); }, picture = p => { p = p.split('+')[0]; assert.ok(fs.existsSync(path.join(root, p.startsWith('x/') ? `images/advanced/${p.slice(2)}.webp` : `assets/img/${p}.webp`)), p); };
+    for (const s of L.stations) { picture(s.pic); assert.ok(s.s.filter(x => x.test).length >= 3, s.id); s.s.forEach((x, i) => { n++; picture(x.pic); voice(x.c, x.t); for (const c of x.cards || []) assert.ok(L.cards[c], c); assert.equal(s.days.some(d => [...d.meet, ...d.build, ...d.swap.flatMap(q => q.set.map(o => o[0]))].includes(i)) && !!x.test, false, 'tested and practised: ' + x.t); }); for (const d of s.days) for (const i of d.build) assert.ok(s.s[i].cards, `${s.id} ${i}`); }
+    for (const [k, c] of Object.entries(L.cards)) { voice(c.c, k); if (c.p) picture(c.p); } for (const [k, l] of Object.entries(L.lines)) { voice(l[1], k); if (l[3]) voice(l[3], k); } }
+for (const lang of ['ar', 'en']) { const spare = [...snd[lang]].filter(f => !used[lang].has(f)); if (spare.length) console.log('never played', lang, spare.join(' ').slice(0, 300)); }
+// The English of the shared files has no Arabic; the app never links back to the website or the boards.
+const en = {}; new Function('globalThis', 'window', read('lang-en-data.js'))(en, en); assert.ok([...en.EN_DATA.ui, ...en.EN_DATA.patterns].every(x => !/[\u0600-\u06ff]/.test(x[1])));
+for (const f of ['../index.html', '../board.html', ...fs.readdirSync(A).filter(f => /\.(js|css)$/.test(f))]) assert.ok(!/speech-website|hamada013\.github\.io\/tools|tools\.html|href="\.\.\//.test(read(f)), f + ' links back');
+console.log('ok model', ids.length, 'goals', n, 'sentences');

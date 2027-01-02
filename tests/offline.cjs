@@ -1,39 +1,12 @@
-const fs = require('node:fs');
-const path = require('node:path');
-const vm = require('node:vm');
-const crypto = require('node:crypto');
-const assert = require('node:assert/strict');
-const { currentContext } = require('./regression.cjs');
-const root = path.resolve(__dirname, '..');
-const hash = body => crypto.createHash('sha256').update(body).digest('hex');
-const catalog = JSON.parse(fs.readFileSync(path.join(root, 'assets/offline-assets.json'), 'utf8'));
-function walk(directory) {
-    return fs.readdirSync(path.join(root, directory), { withFileTypes: true }).flatMap(entry => entry.isDirectory() ? walk(`${directory}/${entry.name}`) : [`${directory}/${entry.name}`]);
-}
-const physical = new Set([...walk('images'), ...walk('sounds')]);
-const context = currentContext();
-const basic = vm.runInContext('Object.entries(ITEMS_DATABASE).flatMap(([categoryId, items]) => items.map(item => getBasicImagePath({ ...item, categoryId })))', context);
-for (const url of basic) assert.ok(physical.has(url), `Case-sensitive basic image path: ${url}`);
-assert.equal(context.getBasicImagePath({ customImgPath: 'images/01 subject/1.png' }), 'images/01 subject/1.webp');
-assert.equal(context.getBasicImagePath({ customImgPath: 'data:image/png;base64,abcd' }), 'data:image/png;base64,abcd');
-for (const entry of catalog.assets) {
-    assert.ok(physical.has(entry.url), `Case-sensitive catalog path: ${entry.url}`);
-    const body = fs.readFileSync(path.join(root, entry.url));
-    assert.equal(body.length, entry.bytes);
-    assert.equal(hash(body), entry.revision);
-    if (entry.url.endsWith('.webp')) assert.equal(body.subarray(8, 12).toString(), 'WEBP');
-    if (entry.url.endsWith('.m4a')) assert.equal(body.subarray(4, 8).toString(), 'ftyp');
-}
-assert.equal(catalog.totalBytes, catalog.assets.reduce((sum, entry) => sum + entry.bytes, 0));
-// Every media file is in the catalog except the never-played future verb clips
-// (future speech is present "want" + present verb).
-assert.equal(catalog.assets.length, [...physical].filter(url => /\.(webp|png|m4a)$/.test(url) && !url.startsWith('sounds/verbs/future/')).length);
-assert.ok(!catalog.assets.some(entry => entry.url.startsWith('sounds/verbs/future/')), 'Unused future clips are not downloaded');
-const release = require('./module-release.cjs')('senb');
-for (const file of release.shell) {
-    assert.ok(fs.existsSync(path.join(root,file)),file);
-    assert.equal(release.integrity[file], `sha256-${crypto.createHash('sha256').update(fs.readFileSync(path.join(root,file))).digest('base64')}`);
-}
-assert.ok(!release.shell.some(file=>file.endsWith('.m4a')),'Media remains opt-in');
-
-require('./offline-download.cjs');
+/* The offline copy: after the first visit the whole app opens and plays without internet, the sentence board too once it was opened,
+ * and what the app before 2027 had saved for offline is cleared. node tests/offline.cjs (Chromium; run after npm run build) */
+const assert = require('node:assert/strict'), { playwright, serve } = require('./serve.cjs'), { sample } = require('./sample.cjs');
+serve().then(async ({ server, port }) => { const browser = await playwright.chromium.launch(); try {
+    const context = await browser.newContext({ reducedMotion: 'reduce' }), page = await context.newPage(), errors = [], U = `http://localhost:${port}/`; page.on('pageerror', e => errors.push(e.message)); await page.route(/gstatic|googleapis/, r => r.abort());
+    await page.goto(U + 'assets/lang.js'); await page.evaluate(v => { for (const k in v) localStorage.setItem(k, typeof v[k] === 'string' ? v[k] : JSON.stringify(v[k])); return caches.open('sentences-builder:/old'); }, sample('ar')); await page.goto(U);
+    const fill = (what, more) => page.evaluate(([what, more]) => new Promise((ok, no) => { setTimeout(() => no(Error('the copy was not finished in 100 seconds')), 100000); navigator.serviceWorker.addEventListener('message', e => { if (e.data.offline >= e.data.of && e.data.of > more) ok(e.data); }); navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(r => r.active.postMessage(what)); }), [what, more]);
+    const one = await fill('FILL', 900); assert.ok(one.of < 2000, 'the board is not fetched before it is opened'); assert.deepEqual((await page.evaluate(() => caches.keys())).filter(k => !/^senb-(shell|media)-/.test(k)), []); await page.goto(U + 'board.html'); const two = await fill('FILL_BOARD', 3000); await page.goto(U);
+    await context.setOffline(true); server.closeAllConnections(); server.close(); await page.reload(); await page.waitForSelector('.foot'); for (const n of [0, 1, 2]) { await page.click(`[data-level="${n}"]`); await page.waitForTimeout(400); assert.ok(await page.evaluate(() => [...document.images].every(i => i.complete && i.naturalWidth)), 'pictures of level ' + n); }
+    for (const file of ['assets/snd/ar/a1-1.m4a', 'assets/snd/en/e1-1.m4a', 'assets/vendor/jspdf.umd.min.js', 'images/advanced/5/6/3.webp', encodeURI('images/12 questions/1.webp'), 'sounds/verbs/past/he/1.m4a']) { const [status, size] = await page.evaluate(async f => { const r = await fetch(f, { headers: { range: 'bytes=0-99' } }); return [r.status, (await r.arrayBuffer()).byteLength]; }, file).catch(e => [String(e)]); assert.deepEqual([status, size], [206, 100], file); }
+    await page.goto(U + 'board.html'); await page.waitForFunction(() => window.SenbSession); await page.waitForTimeout(500); assert.ok(await page.evaluate(() => [...document.images].every(i => !i.getAttribute('src') || i.complete && i.naturalWidth)), 'pictures of the board');
+    assert.deepEqual(errors, []); console.log('ok offline', one.of, 'pictures and voices,', two.of, 'for the board'); } catch (error) { console.error('FAIL offline', error.message); process.exitCode = 1; } await browser.close(); process.exit(); });

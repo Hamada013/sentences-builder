@@ -2,14 +2,14 @@
   "id": "./",
   "name": "جملة",
   "short_name": "جملة",
-  "description": "جملة — بناء الجمل للتخاطب",
+  "description": "بناء الجمل: من كلمتين إلى حكاية، بالعربية والإنجليزية",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f8fafc",
-  "theme_color": "#0284c7",
+  "background_color": "#eaf5fc",
+  "theme_color": "#eaf5fc",
   "categories": [
     "education",
     "kids"

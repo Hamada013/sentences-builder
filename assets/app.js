@@ -1,6 +1,6 @@
 // SENB interface, interaction, and audio playback.
 let state = {
-    currentView: 'home',
+    currentView: 'workplace',
     deleteMode: false,
     slotCount: 4,
     isMultiline: false, // Legacy saved boards; new workplace uses a metronome row.
@@ -30,20 +30,18 @@ let workplaceInitialized = false;
 let expandedAdvancedFolder = null;
 
 function navigateTo(viewName) {
+    if (viewName === 'home') { location.href = './'; return; } // this page is only the board: home is the app itself
     if(viewName!=='workplace')state.deleteMode=false;
     syncWorkplaceDeleteMode();
     if (typeof clearComprehensionHeader === 'function') clearComprehensionHeader();
     if (typeof stopActivityPlayback === 'function') stopActivityPlayback();
     else stopAllPlayback();
     state.currentView = viewName;
-    document.body.classList.toggle('app-home-shell', viewName === 'home');
-    document.getElementById('homeView').classList.toggle('hidden', viewName !== 'home');
     document.getElementById('workplaceView').classList.toggle('hidden', viewName !== 'workplace');
     document.getElementById('activityView').classList.toggle('hidden', viewName !== 'activity');
     document.getElementById('workplaceHeaderToolbar').classList.toggle('hidden', viewName !== 'workplace');
     document.getElementById('clearBoardBtn').classList.toggle('hidden', viewName !== 'workplace');
-    document.getElementById('activityHomeBtn').classList.toggle('hidden', viewName !== 'activity');
-    document.getElementById('homeHeaderTools').classList.toggle('hidden', viewName !== 'home');
+    document.getElementById('activityHomeBtn').classList.remove('hidden');
     if (viewName === 'workplace') renderWorkplace();
     window.SenbSplit?.orientation();
 }
@@ -977,7 +975,6 @@ function openPicker(id) {
     const modal = document.getElementById(id);
     modal.classList.remove('hidden');
     document.querySelector('header').inert = true;
-    document.getElementById('homeView').inert = true;
     document.getElementById('workplaceView').inert = true;
     modal.querySelector('button[aria-label="إغلاق"]').focus();
 }
@@ -985,7 +982,6 @@ function openPicker(id) {
 function closePicker(id) {
     document.getElementById(id).classList.add('hidden');
     document.querySelector('header').inert = false;
-    document.getElementById('homeView').inert = false;
     document.getElementById('workplaceView').inert = false;
     const previousFocus = pickerRestoreFocus;
     pickerRestoreFocus = null;
@@ -1066,7 +1062,7 @@ window.visualViewport?.addEventListener('resize', updateViewportHeight, { passiv
 updateViewportHeight();
 installLearnedPickerControls();
 initializeWorkplace();
-navigateTo('home');
+navigateTo('workplace');
 syncToolbar();
 
 document.addEventListener('visibilitychange', () => { if (document.hidden && (workplaceMetronomePlaying || workplaceWordsPlaying || state.isPlayingSequence)) stopAllPlayback(); });
